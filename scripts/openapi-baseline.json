@@ -1,7 +1,7 @@
 {
-    "spec": "https://github.com/discord/discord-api-spec/blob/3a21a01249a763cd47f1dfec3da91c5ba71bb974/specs/openapi_preview.json",
-    "commit": "3a21a01249a763cd47f1dfec3da91c5ba71bb974",
-    "date": "2026-11-06",
+    "spec": "https://github.com/discord/discord-api-spec/blob/654230017d4f5ee3e6a59a769ffc40cf61001e3f/specs/openapi_preview.json",
+    "commit": "654230017d4f5ee3e6a59a769ffc40cf61001e3f",
+    "date": "2026-11-24",
     "unimplemented": {
         "GET /channels/{channel_id}/pins": "Deprecated. DiscordPHP pins through the /channels/{channel_id}/messages/pins routes that replace it.",
         "PUT /channels/{channel_id}/pins/{message_id}": "Deprecated. DiscordPHP pins through the /channels/{channel_id}/messages/pins routes that replace it.",
