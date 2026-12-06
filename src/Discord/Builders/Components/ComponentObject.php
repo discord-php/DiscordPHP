@@ -61,6 +61,7 @@ abstract class ComponentObject extends Component
         ComponentObject::TYPE_RADIO_GROUP => RadioGroup::class,
         ComponentObject::TYPE_CHECKBOX_GROUP => CheckboxGroup::class,
         ComponentObject::TYPE_CHECKBOX => Checkbox::class,
+        ComponentObject::TYPE_COLLAPSIBLE => Collapsible::class,
     ];
 
     /** Container to display a row of interactive components. */
@@ -111,6 +112,8 @@ abstract class ComponentObject extends Component
     public const TYPE_CHECKBOX_GROUP = 22;
     /** Single checkbox for binary choice. */
     public const TYPE_CHECKBOX = 23;
+    /** Expandable group of components. */
+    public const TYPE_COLLAPSIBLE = 24;
 
     /**
      * The type of the component.

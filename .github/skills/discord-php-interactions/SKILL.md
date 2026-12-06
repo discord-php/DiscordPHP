@@ -84,7 +84,7 @@ mentions with `MessageBuilder::new()->setAllowedMentions(AllowedMentions::new()-
 
 Available builders (`Discord\Builders\Components\*`): `Container`, `TextDisplay`,
 `Separator`, `Section`, `ActionRow`, `Button`, `StringSelect` (+ `Option`),
-`MediaGallery`, `Thumbnail`, `File`. Compose:
+`MediaGallery`, `Thumbnail`, `File`, `Collapsible` (+ `CollapsibleItem`). Compose:
 
 ```php
 $builder->addComponent(
