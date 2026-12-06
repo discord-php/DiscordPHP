@@ -1021,6 +1021,126 @@ Search.appendIndex(
             "summary": "List\u0020of\u0020options\u0020to\u0020render\u0020within\u0020a\u0020Checkbox\u0020Group.",
             "url": "classes/Discord-Builders-Components-CheckboxGroupOption.html"
         },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Collapsible",
+            "name": "Collapsible",
+            "summary": "A\u0020Collapsible\u0020is\u0020a\u0020layout\u0020component\u0020that\u0020expands\u0020or\u0020collapses\u0020to\u0020show\u0020or\u0020hide\u0020its\u0020child\u0020components.",
+            "url": "classes/Discord-Builders-Components-Collapsible.html"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Collapsible\u003A\u003Anew\u0028\u0029",
+            "name": "new",
+            "summary": "Creates\u0020a\u0020new\u0020collapsible.",
+            "url": "classes/Discord-Builders-Components-Collapsible.html#method_new"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Collapsible\u003A\u003AaddItem\u0028\u0029",
+            "name": "addItem",
+            "summary": "Adds\u0020an\u0020item\u0020to\u0020the\u0020collapsible.",
+            "url": "classes/Discord-Builders-Components-Collapsible.html#method_addItem"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Collapsible\u003A\u003AaddItems\u0028\u0029",
+            "name": "addItems",
+            "summary": "Adds\u0020multiple\u0020items\u0020to\u0020the\u0020collapsible.",
+            "url": "classes/Discord-Builders-Components-Collapsible.html#method_addItems"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Collapsible\u003A\u003AsetItems\u0028\u0029",
+            "name": "setItems",
+            "summary": "Replaces\u0020the\u0020items\u0020of\u0020the\u0020collapsible.",
+            "url": "classes/Discord-Builders-Components-Collapsible.html#method_setItems"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Collapsible\u003A\u003AgetItems\u0028\u0029",
+            "name": "getItems",
+            "summary": "Returns\u0020all\u0020the\u0020items\u0020in\u0020the\u0020collapsible.",
+            "url": "classes/Discord-Builders-Components-Collapsible.html#method_getItems"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Collapsible\u003A\u003AjsonSerialize\u0028\u0029",
+            "name": "jsonSerialize",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-Collapsible.html#method_jsonSerialize"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Collapsible\u003A\u003AUSAGE",
+            "name": "USAGE",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-Collapsible.html#constant_USAGE"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Collapsible\u003A\u003A\u0024type",
+            "name": "type",
+            "summary": "Component\u0020type.",
+            "url": "classes/Discord-Builders-Components-Collapsible.html#property_type"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Collapsible\u003A\u003A\u0024items",
+            "name": "items",
+            "summary": "Items\u0020displayed\u0020in\u0020the\u0020collapsible.",
+            "url": "classes/Discord-Builders-Components-Collapsible.html#property_items"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem",
+            "name": "CollapsibleItem",
+            "summary": "Represents\u0020an\u0020item\u0020in\u0020a\u0020collapsible\u0020component.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003Anew\u0028\u0029",
+            "name": "new",
+            "summary": "Creates\u0020a\u0020new\u0020collapsible\u0020item.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#method_new"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003AsetLabel\u0028\u0029",
+            "name": "setLabel",
+            "summary": "Sets\u0020the\u0020item\u0027s\u0020title.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#method_setLabel"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003AgetLabel\u0028\u0029",
+            "name": "getLabel",
+            "summary": "Returns\u0020the\u0020item\u0027s\u0020title.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#method_getLabel"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003AsetDescription\u0028\u0029",
+            "name": "setDescription",
+            "summary": "Sets\u0020the\u0020item\u0027s\u0020description.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#method_setDescription"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003AgetDescription\u0028\u0029",
+            "name": "getDescription",
+            "summary": "Returns\u0020the\u0020item\u0027s\u0020description.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#method_getDescription"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003AsetExpanded\u0028\u0029",
+            "name": "setExpanded",
+            "summary": "Sets\u0020whether\u0020the\u0020item\u0020is\u0020expanded\u0020by\u0020default.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#method_setExpanded"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003AisExpanded\u0028\u0029",
+            "name": "isExpanded",
+            "summary": "Returns\u0020whether\u0020the\u0020item\u0020is\u0020expanded\u0020by\u0020default.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#method_isExpanded"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003AaddComponent\u0028\u0029",
+            "name": "addComponent",
+            "summary": "Adds\u0020a\u0020component\u0020shown\u0020when\u0020the\u0020item\u0020is\u0020expanded.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#method_addComponent"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003AgetComponents\u0028\u0029",
+            "name": "getComponents",
+            "summary": "Returns\u0020the\u0020components\u0020shown\u0020when\u0020the\u0020item\u0020is\u0020expanded.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#method_getComponents"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003AjsonSerialize\u0028\u0029",
+            "name": "jsonSerialize",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#method_jsonSerialize"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003A\u0024label",
+            "name": "label",
+            "summary": "The\u0020item\u0027s\u0020title.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#property_label"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003A\u0024description",
+            "name": "description",
+            "summary": "Optional\u0020description\u0020for\u0020the\u0020item.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#property_description"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\CollapsibleItem\u003A\u003A\u0024expanded",
+            "name": "expanded",
+            "summary": "Whether\u0020the\u0020item\u0020is\u0020expanded\u0020by\u0020default.",
+            "url": "classes/Discord-Builders-Components-CollapsibleItem.html#property_expanded"
+        },                {
             "fqsen": "\\Discord\\Builders\\Components\\Component",
             "name": "Component",
             "summary": "Components\u0020are\u0020a\u0020new\u0020field\u0020on\u0020the\u0020message\u0020object,\u0020so\u0020you\u0020can\u0020use\u0020them\u0020whether\nyou\u0027re\u0020sending\u0020messages\u0020or\u0020responding\u0020to\u0020a\u0020slash\u0020command\u0020or\u0020other\u0020interaction.",
@@ -1280,6 +1400,11 @@ Search.appendIndex(
             "name": "TYPE_CHECKBOX",
             "summary": "Single\u0020checkbox\u0020for\u0020binary\u0020choice.",
             "url": "classes/Discord-Builders-Components-ComponentObject.html#constant_TYPE_CHECKBOX"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ComponentObject\u003A\u003ATYPE_COLLAPSIBLE",
+            "name": "TYPE_COLLAPSIBLE",
+            "summary": "Expandable\u0020group\u0020of\u0020components.",
+            "url": "classes/Discord-Builders-Components-ComponentObject.html#constant_TYPE_COLLAPSIBLE"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\ComponentObject\u003A\u003A\u0024type",
             "name": "type",
@@ -7545,6 +7670,36 @@ Search.appendIndex(
             "name": "fillable",
             "summary": "The\u0020parts\u0020fillable\u0020attributes.",
             "url": "classes/Discord-Parts-Channel-Message-CheckboxGroup.html#property_fillable"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\Collapsible",
+            "name": "Collapsible",
+            "summary": "A\u0020Collapsible\u0020is\u0020a\u0020layout\u0020component\u0020that\u0020expands\u0020or\u0020collapses\u0020to\u0020show\u0020or\u0020hide\u0020its\u0020child\u0020components.",
+            "url": "classes/Discord-Parts-Channel-Message-Collapsible.html"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\Collapsible\u003A\u003AgetItemsAttribute\u0028\u0029",
+            "name": "getItemsAttribute",
+            "summary": "",
+            "url": "classes/Discord-Parts-Channel-Message-Collapsible.html#method_getItemsAttribute"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\Collapsible\u003A\u003A\u0024fillable",
+            "name": "fillable",
+            "summary": "",
+            "url": "classes/Discord-Parts-Channel-Message-Collapsible.html#property_fillable"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\CollapsibleItem",
+            "name": "CollapsibleItem",
+            "summary": "An\u0020item\u0020in\u0020a\u0020collapsible\u0020component.",
+            "url": "classes/Discord-Parts-Channel-Message-CollapsibleItem.html"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\CollapsibleItem\u003A\u003AgetComponentsAttribute\u0028\u0029",
+            "name": "getComponentsAttribute",
+            "summary": "Gets\u0020the\u0020components\u0020shown\u0020when\u0020the\u0020item\u0020is\u0020expanded.",
+            "url": "classes/Discord-Parts-Channel-Message-CollapsibleItem.html#method_getComponentsAttribute"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\CollapsibleItem\u003A\u003A\u0024fillable",
+            "name": "fillable",
+            "summary": "The\u0020parts\u0020fillable\u0020attributes.",
+            "url": "classes/Discord-Parts-Channel-Message-CollapsibleItem.html#property_fillable"
         },                {
             "fqsen": "\\Discord\\Parts\\Channel\\Message\\Component",
             "name": "Component",
