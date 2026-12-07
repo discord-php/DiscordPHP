@@ -343,7 +343,7 @@ class Application extends Part
             return null;
         }
 
-        static $allowed = ['png', 'jpg', 'webp'];
+        static $allowed = ['png', 'jpg', 'webp', 'avif'];
         if (! in_array(strtolower($format), $allowed)) {
             $format = 'webp';
         }
@@ -421,7 +421,7 @@ class Application extends Part
             return null;
         }
 
-        static $allowed = ['png', 'jpg', 'webp'];
+        static $allowed = ['png', 'jpg', 'webp', 'avif'];
         if (! in_array(strtolower($format), $allowed)) {
             $format = 'webp';
         }

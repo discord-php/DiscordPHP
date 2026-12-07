@@ -39,9 +39,10 @@ trait GuildTrait
         }
 
         if (isset($format)) {
-            static $allowed = ['png', 'jpg', 'webp', 'gif'];
+            static $allowed = ['png', 'jpg', 'webp', 'avif', 'gif'];
 
-            if (! in_array(strtolower($format), $allowed)) {
+            $format = strtolower($format);
+            if (! in_array($format, $allowed)) {
                 $format = 'webp';
             }
         } elseif (strpos($this->attributes['icon'], 'a_') === 0) {
@@ -50,7 +51,9 @@ trait GuildTrait
             $format = 'webp';
         }
 
-        return "https://cdn.discordapp.com/icons/{$this->id}/{$this->attributes['icon']}.{$format}?size={$size}";
+        $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['icon'], 'a_') === 0) ? '&animated=true' : '';
+
+        return "https://cdn.discordapp.com/icons/{$this->id}/{$this->attributes['icon']}.{$format}?size={$size}{$animated}";
     }
 
     /**
@@ -77,7 +80,7 @@ trait GuildTrait
             return null;
         }
 
-        static $allowed = ['png', 'jpg', 'webp'];
+        static $allowed = ['png', 'jpg', 'webp', 'avif'];
 
         if (! in_array(strtolower($format), $allowed)) {
             $format = 'webp';
