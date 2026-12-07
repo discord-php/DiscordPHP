@@ -196,7 +196,7 @@ class Role extends Part implements Stringable
             return null;
         }
 
-        static $allowed = ['png', 'jpg', 'webp'];
+        static $allowed = ['png', 'jpg', 'webp', 'avif'];
 
         if (! in_array(strtolower($format), $allowed)) {
             $format = 'png';

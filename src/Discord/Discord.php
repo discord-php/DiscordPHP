@@ -137,7 +137,7 @@ class Discord
      *
      * @var string Version.
      */
-    public const VERSION = 'v10.73.0';
+    public const VERSION = 'v10.75.0';
 
     public const REFERRER = 'https://github.com/discord-php/DiscordPHP';
 
