@@ -236,7 +236,7 @@ class User extends Part implements Stringable
         }
 
         if (isset($format)) {
-            static $allowed = ['png', 'jpg', 'webp', 'gif'];
+            static $allowed = ['png', 'jpg', 'webp', 'avif', 'gif'];
             $format = strtolower($format);
             if (! in_array($format, $allowed)) {
                 $format = 'webp';
@@ -251,7 +251,9 @@ class User extends Part implements Stringable
         $size = max(16, min(4096, $size));
         $size = 2 ** (int) round(log($size, 2));
 
-        return "https://cdn.discordapp.com/avatars/{$this->id}/{$this->attributes['avatar']}.{$format}?size={$size}";
+        $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['avatar'], 'a_') === 0) ? '&animated=true' : '';
+
+        return "https://cdn.discordapp.com/avatars/{$this->id}/{$this->attributes['avatar']}.{$format}?size={$size}{$animated}";
     }
 
     /**
@@ -279,9 +281,10 @@ class User extends Part implements Stringable
         }
 
         if (isset($format)) {
-            static $allowed = ['png', 'jpg', 'webp', 'gif'];
+            static $allowed = ['png', 'jpg', 'webp', 'avif', 'gif'];
 
-            if (! in_array(strtolower($format), $allowed)) {
+            $format = strtolower($format);
+            if (! in_array($format, $allowed)) {
                 $format = 'png';
             }
         } elseif (strpos($this->attributes['banner'], 'a_') === 0) {
@@ -290,7 +293,9 @@ class User extends Part implements Stringable
             $format = 'png';
         }
 
-        return "https://cdn.discordapp.com/banners/{$this->id}/{$this->attributes['banner']}.{$format}?size={$size}";
+        $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['banner'], 'a_') === 0) ? '&animated=true' : '';
+
+        return "https://cdn.discordapp.com/banners/{$this->id}/{$this->attributes['banner']}.{$format}?size={$size}{$animated}";
     }
 
     /**

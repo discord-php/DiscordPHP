@@ -15,6 +15,8 @@ declare(strict_types=1);
 namespace Discord\Builders;
 
 use Discord\Builders\Components\ActionRow;
+use Discord\Builders\Components\Collapsible;
+use Discord\Builders\Components\CollapsibleItem;
 use Discord\Builders\Components\ComponentObject;
 use Discord\Builders\Components\Contracts\ComponentV2;
 use Discord\Builders\Components\Interactive;
@@ -631,6 +633,7 @@ class MessageBuilder extends Builder implements JsonSerializable
             $groups = $component instanceof OverflowMenu ? $component->getGroups() : ($data['groups'] ?? []);
 
             $total += $this->countTotalComponents($children);
+            $total += $this->countTotalComponents($this->collapsibleChildren($component, $data));
             if ($accessory !== null) {
                 $total += $this->countTotalComponents([$accessory]);
             }
@@ -668,12 +671,42 @@ class MessageBuilder extends Builder implements JsonSerializable
                 ? $component->getComponents()
                 : ($data['components'] ?? []);
             $accessory = $component instanceof Section ? $component->getAccessory() : ($data['accessory'] ?? null);
-            if ($this->containsOverflowMenu($children) || ($accessory !== null && $this->containsOverflowMenu([$accessory]))) {
+            if ($this->containsOverflowMenu($children) || $this->containsOverflowMenu($this->collapsibleChildren($component, $data)) || ($accessory !== null && $this->containsOverflowMenu([$accessory]))) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /**
+     * Returns the components nested in a collapsible's items, which are not components themselves.
+     *
+     * @param mixed $component Builder, part, or payload array.
+     * @param array $data      Raw attributes of the component.
+     *
+     * @return array
+     */
+    protected function collapsibleChildren($component, array $data): array
+    {
+        $items = $component instanceof Collapsible ? $component->getItems() : ($data['items'] ?? []);
+        if (! is_iterable($items)) {
+            return [];
+        }
+
+        $children = [];
+        foreach ($items as $item) {
+            $components = match (true) {
+                $item instanceof CollapsibleItem => $item->getComponents(),
+                $item instanceof Part => $item->getRawAttributes()['components'] ?? [],
+                default => ((array) $item)['components'] ?? [],
+            };
+            foreach ($components as $child) {
+                $children[] = $child;
+            }
+        }
+
+        return $children;
     }
 
     /** Reject oversized trees, including children added after the parent was attached. */

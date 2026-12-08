@@ -28,10 +28,22 @@ use function Discord\poly_strlen;
  * @property UnfurledMediaItem $media       A url or attachment.
  * @property ?string|null      $description Alt text for the media, max 1024 characters.
  * @property ?bool|null        $spoiler     Whether the thumbnail should be a spoiler (or blurred out). Defaults to false.
+ * @property ?int|null         $size        How big the thumbnail displays, one of the `SIZE_*` constants. Defaults to `SIZE_LARGE_RESPONSIVE`.
  */
 class Thumbnail extends Content implements Contracts\ComponentV2
 {
     public const USAGE = ['Message'];
+
+    /** Large on larger screens, medium on small screens (default). */
+    public const SIZE_LARGE_RESPONSIVE = 0;
+    /** Large (85px). */
+    public const SIZE_LARGE = 1;
+    /** Medium on larger screens, small on small screens. */
+    public const SIZE_MEDIUM_RESPONSIVE = 2;
+    /** Medium (60px). */
+    public const SIZE_MEDIUM = 3;
+    /** Small (40px). */
+    public const SIZE_SMALL = 4;
 
     /**
      * Component type.
@@ -60,6 +72,13 @@ class Thumbnail extends Content implements Contracts\ComponentV2
      * @var bool|null
      */
     protected $spoiler;
+
+    /**
+     * Display size of the thumbnail.
+     *
+     * @var int|null
+     */
+    protected $size;
 
     /**
      * Creates a new thumbnail.
@@ -129,6 +148,28 @@ class Thumbnail extends Content implements Contracts\ComponentV2
     }
 
     /**
+     * Sets how big the thumbnail displays.
+     *
+     * @since 10.76.0
+     *
+     * @param int|null $size One of the `SIZE_*` constants, or null for Discord's default.
+     *
+     * @throws \InvalidArgumentException Unknown size.
+     *
+     * @return self
+     */
+    public function setSize(?int $size = null): self
+    {
+        if ($size !== null && ($size < self::SIZE_LARGE_RESPONSIVE || $size > self::SIZE_SMALL)) {
+            throw new \InvalidArgumentException('Invalid thumbnail size.');
+        }
+
+        $this->size = $size;
+
+        return $this;
+    }
+
+    /**
      * Returns the media item for the thumbnail.
      *
      * @return ?UnfurledMediaItem
@@ -159,6 +200,18 @@ class Thumbnail extends Content implements Contracts\ComponentV2
     }
 
     /**
+     * Returns how big the thumbnail displays.
+     *
+     * @since 10.76.0
+     *
+     * @return int|null
+     */
+    public function getSize(): ?int
+    {
+        return $this->size ?? null;
+    }
+
+    /**
      * @inheritDoc
      */
     public function jsonSerialize(): array
@@ -174,6 +227,10 @@ class Thumbnail extends Content implements Contracts\ComponentV2
 
         if (isset($this->spoiler)) {
             $content['spoiler'] = true;
+        }
+
+        if (isset($this->size)) {
+            $content['size'] = $this->size;
         }
 
         if (isset($this->id)) {

@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 use Discord\Builders\Components\ActionRow;
 use Discord\Builders\Components\Button;
+use Discord\Builders\Components\Collapsible;
 use Discord\Builders\Components\Container;
 use Discord\Builders\Components\Label;
 use Discord\Builders\Components\MenuActionItem;
@@ -163,6 +164,22 @@ final class OverflowMenuTest extends DiscordTestCase
 
         $this->expectException(OverflowException::class);
         $message->addComponent(TextDisplay::new('Too many'));
+    }
+
+    public function testMenuInsideCollapsibleItemCountsFortyThenRejectsFortyOne(): void
+    {
+        $menu = self::menuWithActions(37);
+        $message = MessageBuilder::new()->addComponent(Collapsible::new()->addItem('More', null, false, [$menu]));
+
+        $this->assertSame(40, $message->countTotalComponents());
+        $body = self::encode($message);
+        $this->assertSame(Message::FLAG_IS_COMPONENTS_V2, $body['flags'] & Message::FLAG_IS_COMPONENTS_V2);
+        $this->assertSame(40, $message->countTotalComponents($body['components']));
+        $this->assertSame(25, $body['components'][0]['items'][0]['components'][0]['components'][0]['type']);
+
+        $menu->getGroups()[4]->addComponent(MenuActionItem::new('Too late')->setCustomId('late'));
+        $this->expectException(OverflowException::class);
+        self::encode($message);
     }
 
     public function testOversizedSectionIsRejectedWhenFirstAdded(): void

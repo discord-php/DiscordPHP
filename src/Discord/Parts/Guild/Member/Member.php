@@ -843,7 +843,7 @@ class Member extends Part implements Stringable
         }
 
         if (isset($format)) {
-            static $allowed = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+            static $allowed = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif'];
             $format = strtolower($format);
             if (! in_array($format, $allowed)) {
                 $format = 'webp';
@@ -858,7 +858,9 @@ class Member extends Part implements Stringable
         $size = max(16, min(4096, $size));
         $size = 2 ** (int) round(log($size, 2));
 
-        return "https://cdn.discordapp.com/guilds/{$this->guild_id}/users/{$this->id}/avatars/{$this->attributes['avatar']}.{$format}?size={$size}";
+        $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['avatar'], 'a_') === 0) ? '&animated=true' : '';
+
+        return "https://cdn.discordapp.com/guilds/{$this->guild_id}/users/{$this->id}/avatars/{$this->attributes['avatar']}.{$format}?size={$size}{$animated}";
     }
 
     /**
@@ -886,7 +888,7 @@ class Member extends Part implements Stringable
         }
 
         if (isset($format)) {
-            static $allowed = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+            static $allowed = ['png', 'jpg', 'jpeg', 'webp', 'avif', 'gif'];
             $format = strtolower($format);
             if (! in_array($format, $allowed)) {
                 $format = 'webp';
@@ -901,7 +903,9 @@ class Member extends Part implements Stringable
         $size = max(16, min(4096, $size));
         $size = 2 ** (int) round(log($size, 2));
 
-        return "https://cdn.discordapp.com/guilds/{$this->guild_id}/users/{$this->id}/banners/{$this->attributes['banner']}.{$format}?size={$size}";
+        $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['banner'], 'a_') === 0) ? '&animated=true' : '';
+
+        return "https://cdn.discordapp.com/guilds/{$this->guild_id}/users/{$this->id}/banners/{$this->attributes['banner']}.{$format}?size={$size}{$animated}";
     }
 
     /**
