@@ -1476,6 +1476,16 @@ Search.appendIndex(
             "summary": "Expandable\u0020group\u0020of\u0020components.",
             "url": "classes/Discord-Builders-Components-ComponentObject.html#constant_TYPE_COLLAPSIBLE"
         },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ComponentObject\u003A\u003ATYPE_OVERFLOW_MENU",
+            "name": "TYPE_OVERFLOW_MENU",
+            "summary": "Opens\u0020a\u0020grouped\u0020menu\u0020of\u0020actions.",
+            "url": "classes/Discord-Builders-Components-ComponentObject.html#constant_TYPE_OVERFLOW_MENU"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ComponentObject\u003A\u003ATYPE_MENU_ACTION_ITEM",
+            "name": "TYPE_MENU_ACTION_ITEM",
+            "summary": "An\u0020action\u0020within\u0020an\u0020overflow\u0020menu.",
+            "url": "classes/Discord-Builders-Components-ComponentObject.html#constant_TYPE_MENU_ACTION_ITEM"
+        },                {
             "fqsen": "\\Discord\\Builders\\Components\\ComponentObject\u003A\u003ATYPE_COLOR_PICKER",
             "name": "TYPE_COLOR_PICKER",
             "summary": "Color\u0020picker\u0020for\u0020choosing\u0020a\u0020color\u0020in\u0020a\u0020modal.",
@@ -2016,6 +2026,151 @@ Search.appendIndex(
             "summary": "Component\u0020type.",
             "url": "classes/Discord-Builders-Components-MentionableSelect.html#property_type"
         },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem",
+            "name": "MenuActionItem",
+            "summary": "Builds\u0020one\u0020action\u0020inside\u0020an\u0020overflow\u0020menu\u0020group.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003Anew\u0028\u0029",
+            "name": "new",
+            "summary": "Creates\u0020an\u0020action\u0020with\u0020a\u0020label\u0020and\u0020style.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_new"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AsetId\u0028\u0029",
+            "name": "setId",
+            "summary": "Sets\u0020Discord\u0027s\u0020optional\u0020numeric\u0020component\u0020ID,\u0020not\u0020an\u0020interaction\u0020custom\u0020ID.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_setId"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AgetId\u0028\u0029",
+            "name": "getId",
+            "summary": "Retrieves\u0020the\u0020ID\u0020associated\u0020with\u0020the\u0020interactive\u0020component.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_getId"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AsetCustomId\u0028\u0029",
+            "name": "setCustomId",
+            "summary": "Sets\u0020the\u0020action\u0020identifier\u0020returned\u0020in\u0020Default\u0020and\u0020Danger\u0020interactions.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_setCustomId"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AsetDisabled\u0028\u0029",
+            "name": "setDisabled",
+            "summary": "Sets\u0020whether\u0020the\u0020item\u0020is\u0020disabled.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_setDisabled"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AgetDisabled\u0028\u0029",
+            "name": "getDisabled",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_getDisabled"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AfromPart\u0028\u0029",
+            "name": "fromPart",
+            "summary": "Rebuilds\u0020an\u0020editable\u0020action\u0020from\u0020a\u0020received\u0020message\u0020part.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_fromPart"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AsetLabel\u0028\u0029",
+            "name": "setLabel",
+            "summary": "Sets\u0020the\u0020visible\u0020action\u0020text.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_setLabel"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AgetLabel\u0028\u0029",
+            "name": "getLabel",
+            "summary": "Returns\u0020the\u0020label,\u0020or\u0020null\u0020before\u0020a\u0020label\u0020has\u0020been\u0020set.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_getLabel"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AsetStyle\u0028\u0029",
+            "name": "setStyle",
+            "summary": "Sets\u0020the\u0020action\u0020style.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_setStyle"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AgetStyle\u0028\u0029",
+            "name": "getStyle",
+            "summary": "Returns\u0020the\u0020current\u0020style.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_getStyle"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AsetDescription\u0028\u0029",
+            "name": "setDescription",
+            "summary": "Sets\u0020the\u0020optional\u0020text\u0020shown\u0020with\u0020the\u0020action.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_setDescription"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AgetDescription\u0028\u0029",
+            "name": "getDescription",
+            "summary": "Returns\u0020the\u0020description,\u0020or\u0020null\u0020if\u0020omitted.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_getDescription"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AsetUrl\u0028\u0029",
+            "name": "setUrl",
+            "summary": "Sets\u0020the\u0020link\u0020destination.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_setUrl"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AgetUrl\u0028\u0029",
+            "name": "getUrl",
+            "summary": "Returns\u0020the\u0020URL,\u0020or\u0020null\u0020if\u0020omitted.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_getUrl"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AsetEmoji\u0028\u0029",
+            "name": "setEmoji",
+            "summary": "Sets\u0020or\u0020clears\u0020the\u0020optional\u0020action\u0020emoji.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_setEmoji"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AgetEmoji\u0028\u0029",
+            "name": "getEmoji",
+            "summary": "Returns\u0020the\u0020emoji\u0020in\u0020the\u0020form\u0020passed\u0020to\u0020setEmoji\u0028\u0029,\u0020or\u0020null\u0020if\u0020omitted.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_getEmoji"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003AjsonSerialize\u0028\u0029",
+            "name": "jsonSerialize",
+            "summary": "Builds\u0020the\u0020API\u0020payload\u0020for\u0020this\u0020action\u0020and\u0020omits\u0020unset\u0020optional\u0020fields.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#method_jsonSerialize"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003ASTYLE_DEFAULT",
+            "name": "STYLE_DEFAULT",
+            "summary": "An\u0020ordinary\u0020menu\u0020action.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#constant_STYLE_DEFAULT"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003ASTYLE_DANGER",
+            "name": "STYLE_DANGER",
+            "summary": "A\u0020potentially\u0020destructive\u0020menu\u0020action.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#constant_STYLE_DANGER"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003ASTYLE_LINK",
+            "name": "STYLE_LINK",
+            "summary": "Opens\u0020a\u0020URL\u0020rather\u0020than\u0020running\u0020an\u0020action\u0020callback.",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#constant_STYLE_LINK"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003A\u0024type",
+            "name": "type",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#property_type"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003A\u0024label",
+            "name": "label",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#property_label"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003A\u0024style",
+            "name": "style",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#property_style"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003A\u0024description",
+            "name": "description",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#property_description"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003A\u0024url",
+            "name": "url",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#property_url"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003A\u0024disabled",
+            "name": "disabled",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#property_disabled"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\MenuActionItem\u003A\u003A\u0024emoji",
+            "name": "emoji",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-MenuActionItem.html#property_emoji"
+        },                {
             "fqsen": "\\Discord\\Builders\\Components\\Option",
             "name": "Option",
             "summary": "Option\u0020for\u0020select\u0020menu\u0020component.",
@@ -2101,6 +2256,106 @@ Search.appendIndex(
             "summary": "Whether\u0020the\u0020option\u0020should\u0020be\u0020enabled\u0020as\u0020default.",
             "url": "classes/Discord-Builders-Components-Option.html#property_default"
         },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenu",
+            "name": "OverflowMenu",
+            "summary": "Builds\u0020an\u0020overflow\u0020menu\u0020for\u0020an\u0020action\u0020row\u0020or\u0020a\u0020Section\u0020accessory.",
+            "url": "classes/Discord-Builders-Components-OverflowMenu.html"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenu\u003A\u003Anew\u0028\u0029",
+            "name": "new",
+            "summary": "Creates\u0020an\u0020empty\u0020menu.\u0020Add\u0020at\u0020least\u0020one\u0020group\u0020before\u0020serializing.",
+            "url": "classes/Discord-Builders-Components-OverflowMenu.html#method_new"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenu\u003A\u003AsetId\u0028\u0029",
+            "name": "setId",
+            "summary": "Sets\u0020Discord\u0027s\u0020optional\u0020numeric\u0020component\u0020ID,\u0020not\u0020an\u0020interaction\u0020custom\u0020ID.",
+            "url": "classes/Discord-Builders-Components-OverflowMenu.html#method_setId"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenu\u003A\u003AfromPart\u0028\u0029",
+            "name": "fromPart",
+            "summary": "Rebuilds\u0020an\u0020editable\u0020menu\u0020from\u0020a\u0020received\u0020message\u0020part.",
+            "url": "classes/Discord-Builders-Components-OverflowMenu.html#method_fromPart"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenu\u003A\u003AaddGroup\u0028\u0029",
+            "name": "addGroup",
+            "summary": "Appends\u0020a\u0020group\u0020to\u0020the\u0020menu\u0020in\u0020display\u0020order.",
+            "url": "classes/Discord-Builders-Components-OverflowMenu.html#method_addGroup"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenu\u003A\u003AgetGroups\u0028\u0029",
+            "name": "getGroups",
+            "summary": "Returns\u0020the\u0020menu\u0020groups\u0020in\u0020display\u0020order.",
+            "url": "classes/Discord-Builders-Components-OverflowMenu.html#method_getGroups"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenu\u003A\u003AjsonSerialize\u0028\u0029",
+            "name": "jsonSerialize",
+            "summary": "Builds\u0020the\u0020API\u0020payload\u0020for\u0020this\u0020menu.",
+            "url": "classes/Discord-Builders-Components-OverflowMenu.html#method_jsonSerialize"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenu\u003A\u003AUSAGE",
+            "name": "USAGE",
+            "summary": "Usage\u0020contexts\u0020for\u0020the\u0020component.",
+            "url": "classes/Discord-Builders-Components-OverflowMenu.html#constant_USAGE"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenu\u003A\u003A\u0024type",
+            "name": "type",
+            "summary": "The\u0020type\u0020of\u0020the\u0020component.",
+            "url": "classes/Discord-Builders-Components-OverflowMenu.html#property_type"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenu\u003A\u003A\u0024groups",
+            "name": "groups",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-OverflowMenu.html#property_groups"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenuGroup",
+            "name": "OverflowMenuGroup",
+            "summary": "Builds\u0020an\u0020optionally\u0020labeled\u0020group\u0020of\u0020overflow\u0020menu\u0020actions.",
+            "url": "classes/Discord-Builders-Components-OverflowMenuGroup.html"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenuGroup\u003A\u003Anew\u0028\u0029",
+            "name": "new",
+            "summary": "Creates\u0020an\u0020empty\u0020group.\u0020Add\u0020at\u0020least\u0020one\u0020action\u0020before\u0020serializing.",
+            "url": "classes/Discord-Builders-Components-OverflowMenuGroup.html#method_new"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenuGroup\u003A\u003AfromPart\u0028\u0029",
+            "name": "fromPart",
+            "summary": "Rebuilds\u0020an\u0020editable\u0020group\u0020from\u0020a\u0020received\u0020message\u0020part.",
+            "url": "classes/Discord-Builders-Components-OverflowMenuGroup.html#method_fromPart"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenuGroup\u003A\u003AsetLabel\u0028\u0029",
+            "name": "setLabel",
+            "summary": "Sets\u0020or\u0020clears\u0020the\u0020group\u0020heading.",
+            "url": "classes/Discord-Builders-Components-OverflowMenuGroup.html#method_setLabel"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenuGroup\u003A\u003AgetLabel\u0028\u0029",
+            "name": "getLabel",
+            "summary": "Returns\u0020the\u0020group\u0020heading,\u0020or\u0020null\u0020for\u0020an\u0020unlabeled\u0020group.",
+            "url": "classes/Discord-Builders-Components-OverflowMenuGroup.html#method_getLabel"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenuGroup\u003A\u003AaddComponent\u0028\u0029",
+            "name": "addComponent",
+            "summary": "Appends\u0020an\u0020action\u0020item\u0020in\u0020display\u0020order.",
+            "url": "classes/Discord-Builders-Components-OverflowMenuGroup.html#method_addComponent"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenuGroup\u003A\u003AgetComponents\u0028\u0029",
+            "name": "getComponents",
+            "summary": "Returns\u0020the\u0020actions\u0020in\u0020display\u0020order.",
+            "url": "classes/Discord-Builders-Components-OverflowMenuGroup.html#method_getComponents"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenuGroup\u003A\u003AjsonSerialize\u0028\u0029",
+            "name": "jsonSerialize",
+            "summary": "Builds\u0020the\u0020untyped\u0020group\u0020payload.",
+            "url": "classes/Discord-Builders-Components-OverflowMenuGroup.html#method_jsonSerialize"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenuGroup\u003A\u003A\u0024components",
+            "name": "components",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-OverflowMenuGroup.html#property_components"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\OverflowMenuGroup\u003A\u003A\u0024label",
+            "name": "label",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-OverflowMenuGroup.html#property_label"
+        },                {
             "fqsen": "\\Discord\\Builders\\Components\\RadioGroup",
             "name": "RadioGroup",
             "summary": "A\u0020Radio\u0020Group\u0020is\u0020an\u0020interactive\u0020component\u0020for\u0020selecting\u0020exactly\u0020one\u0020option\u0020from\u0020a\u0020defined\u0020list.\u0020Radio\u0020Groups\u0020are\u0020available\u0020in\u0020modals\u0020and\u0020must\u0020be\u0020placed\u0020inside\u0020a\u0020Label.",
@@ -2153,7 +2408,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\Section",
             "name": "Section",
-            "summary": "Section\u0020components\u0020allow\u0020you\u0020to\u0020define\u0020up\u0020to\u00203\u0020text\u0020display\u0020components\u0020and\u0020add\u0020either\u0020a\u0020thumbnail\u0020or\u0020button\u0020to\u0020the\u0020right\u0020side.",
+            "summary": "Section\u0020components\u0020allow\u0020you\u0020to\u0020define\u0020up\u0020to\u00203\u0020text\u0020display\u0020components\u0020and\u0020add\u0020a\u0020thumbnail,\u0020button,\u0020or\u0020overflow\u0020menu\u0020to\u0020the\u0020right\u0020side.",
             "url": "classes/Discord-Builders-Components-Section.html"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\Section\u003A\u003Anew\u0028\u0029",
@@ -2178,7 +2433,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\Section\u003A\u003AgetAccessory\u0028\u0029",
             "name": "getAccessory",
-            "summary": "Returns\u0020the\u0020accessory\u0020component.",
+            "summary": "Returns\u0020the\u0020accessory\u0020component,\u0020or\u0020null\u0020if\u0020not\u0020yet\u0020set.",
             "url": "classes/Discord-Builders-Components-Section.html#method_getAccessory"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\Section\u003A\u003AjsonSerialize\u0028\u0029",
@@ -2203,7 +2458,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\Section\u003A\u003A\u0024accessory",
             "name": "accessory",
-            "summary": "Accessory\u0020component\u0020\u0028Thumbnail\u0020or\u0020Button\u0029.",
+            "summary": "Accessory\u0020component\u0020\u0028Thumbnail,\u0020Button,\u0020or\u0020OverflowMenu\u0029.",
             "url": "classes/Discord-Builders-Components-Section.html#property_accessory"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\SelectMenu",
@@ -2991,6 +3246,21 @@ Search.appendIndex(
             "summary": "Recursively\u0020counts\u0020the\u0020total\u0020number\u0020of\u0020components,\u0020including\u0020nested\u0020components,\u0020in\u0020the\u0020given\u0020array.",
             "url": "classes/Discord-Builders-MessageBuilder.html#method_countTotalComponents"
         },                {
+            "fqsen": "\\Discord\\Builders\\MessageBuilder\u003A\u003AcontainsOverflowMenu\u0028\u0029",
+            "name": "containsOverflowMenu",
+            "summary": "Finds\u0020an\u0020overflow\u0020menu\u0020in\u0020a\u0020builder\u0020tree\u0020or\u0020a\u0020hydrated\u0020message\u0020payload.",
+            "url": "classes/Discord-Builders-MessageBuilder.html#method_containsOverflowMenu"
+        },                {
+            "fqsen": "\\Discord\\Builders\\MessageBuilder\u003A\u003AcollapsibleChildren\u0028\u0029",
+            "name": "collapsibleChildren",
+            "summary": "Returns\u0020the\u0020components\u0020nested\u0020in\u0020a\u0020collapsible\u0027s\u0020items,\u0020which\u0020are\u0020not\u0020components\u0020themselves.",
+            "url": "classes/Discord-Builders-MessageBuilder.html#method_collapsibleChildren"
+        },                {
+            "fqsen": "\\Discord\\Builders\\MessageBuilder\u003A\u003AassertTotalComponentLimit\u0028\u0029",
+            "name": "assertTotalComponentLimit",
+            "summary": "Reject\u0020oversized\u0020trees,\u0020including\u0020children\u0020added\u0020after\u0020the\u0020parent\u0020was\u0020attached.",
+            "url": "classes/Discord-Builders-MessageBuilder.html#method_assertTotalComponentLimit"
+        },                {
             "fqsen": "\\Discord\\Builders\\MessageBuilder\u003A\u003AgetComponents\u0028\u0029",
             "name": "getComponents",
             "summary": "Returns\u0020all\u0020the\u0020components\u0020in\u0020the\u0020builder.",
@@ -3295,6 +3565,11 @@ Search.appendIndex(
             "name": "jsonSerialize",
             "summary": "",
             "url": "classes/Discord-Builders-ModalBuilder.html#method_jsonSerialize"
+        },                {
+            "fqsen": "\\Discord\\Builders\\ModalBuilder\u003A\u003ArejectOverflowMenuRow\u0028\u0029",
+            "name": "rejectOverflowMenuRow",
+            "summary": "",
+            "url": "classes/Discord-Builders-ModalBuilder.html#method_rejectOverflowMenuRow"
         },                {
             "fqsen": "\\Discord\\Builders\\ModalBuilder\u003A\u003A\u0024type",
             "name": "type",
@@ -8466,6 +8741,21 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Discord-Parts-Channel-Message-MentionableSelect.html#property_fillable"
         },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\MenuActionItem",
+            "name": "MenuActionItem",
+            "summary": "A\u0020received\u0020action\u0020inside\u0020an\u0020overflow\u0020menu\u0020group.",
+            "url": "classes/Discord-Parts-Channel-Message-MenuActionItem.html"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\MenuActionItem\u003A\u003AgetEmojiAttribute\u0028\u0029",
+            "name": "getEmojiAttribute",
+            "summary": "Hydrates\u0020the\u0020optional\u0020partial\u0020emoji\u0020from\u0020the\u0020message\u0020payload.",
+            "url": "classes/Discord-Parts-Channel-Message-MenuActionItem.html#method_getEmojiAttribute"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\MenuActionItem\u003A\u003A\u0024fillable",
+            "name": "fillable",
+            "summary": "The\u0020parts\u0020fillable\u0020attributes.",
+            "url": "classes/Discord-Parts-Channel-Message-MenuActionItem.html#property_fillable"
+        },                {
             "fqsen": "\\Discord\\Parts\\Channel\\Message\\Message",
             "name": "Message",
             "summary": "A\u0020message\u0020which\u0020is\u0020posted\u0020to\u0020a\u0020Discord\u0020text\u0020channel.",
@@ -9336,6 +9626,36 @@ Search.appendIndex(
             "summary": "The\u0020parts\u0020fillable\u0020attributes.",
             "url": "classes/Discord-Parts-Channel-Message-MessageSnapshot.html#property_fillable"
         },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\OverflowMenu",
+            "name": "OverflowMenu",
+            "summary": "A\u0020received\u0020overflow\u0020menu\u0020nested\u0020in\u0020an\u0020action\u0020row\u0020or\u0020section\u0020accessory.",
+            "url": "classes/Discord-Parts-Channel-Message-OverflowMenu.html"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\OverflowMenu\u003A\u003AgetGroupsAttribute\u0028\u0029",
+            "name": "getGroupsAttribute",
+            "summary": "Hydrates\u0020the\u0020message\u0020payload\u0020groups\u0020in\u0020display\u0020order.",
+            "url": "classes/Discord-Parts-Channel-Message-OverflowMenu.html#method_getGroupsAttribute"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\OverflowMenu\u003A\u003A\u0024fillable",
+            "name": "fillable",
+            "summary": "The\u0020parts\u0020fillable\u0020attributes.",
+            "url": "classes/Discord-Parts-Channel-Message-OverflowMenu.html#property_fillable"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\OverflowMenuGroup",
+            "name": "OverflowMenuGroup",
+            "summary": "A\u0020received\u0020group\u0020of\u0020actions\u0020in\u0020an\u0020overflow\u0020menu.",
+            "url": "classes/Discord-Parts-Channel-Message-OverflowMenuGroup.html"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\OverflowMenuGroup\u003A\u003AgetComponentsAttribute\u0028\u0029",
+            "name": "getComponentsAttribute",
+            "summary": "Hydrates\u0020the\u0020received\u0020actions\u0020in\u0020display\u0020order.",
+            "url": "classes/Discord-Parts-Channel-Message-OverflowMenuGroup.html#method_getComponentsAttribute"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\OverflowMenuGroup\u003A\u003A\u0024fillable",
+            "name": "fillable",
+            "summary": "The\u0020parts\u0020fillable\u0020attributes.",
+            "url": "classes/Discord-Parts-Channel-Message-OverflowMenuGroup.html#property_fillable"
+        },                {
             "fqsen": "\\Discord\\Parts\\Channel\\Message\\Poll\\Poll",
             "name": "Poll",
             "summary": "A\u0020message\u0020poll.",
@@ -9613,7 +9933,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Parts\\Channel\\Message\\Section",
             "name": "Section",
-            "summary": "A\u0020Separator\u0020is\u0020a\u0020top\u002Dlevel\u0020layout\u0020component\u0020that\u0020adds\u0020vertical\u0020padding\u0020and\u0020visual\u0020division\u0020between\u0020other\u0020components.",
+            "summary": "A\u0020Section\u0020displays\u0020one\u0020to\u0020three\u0020text\u0020components\u0020alongside\u0020an\u0020accessory\u0020in\u0020a\u0020message.",
             "url": "classes/Discord-Parts-Channel-Message-Section.html"
         },                {
             "fqsen": "\\Discord\\Parts\\Channel\\Message\\Section\u003A\u003AgetAccessoryAttribute\u0028\u0029",

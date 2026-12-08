@@ -329,6 +329,64 @@ assembling the message or modal.</p>
 
     </section>
 
+            <section class="section " id="overflowmenu-preview">
+            <h2><code>OverflowMenu</code>
+ (preview)</h2>
+
+            
+    <p>An overflow menu can sit alongside buttons in an action row or serve as a
+section&#039;s accessory in a Components V2 message. A menu accepts up to eight
+groups, each with up to eight <code>MenuActionItem</code>
+ entries. Group and item labels
+are limited to 80 characters, and item descriptions to 100. The menu and its
+items count toward the message&#039;s 40-component limit; group wrappers do not.
+Use a Text Display for the message text instead of legacy <code>content</code>
+.</p>
+
+            <pre><code class="language-php">use Discord\Builders\Components\ActionRow;
+use Discord\Builders\Components\MenuActionItem;
+use Discord\Builders\Components\OverflowMenu;
+use Discord\Builders\Components\OverflowMenuGroup;
+use Discord\Builders\MessageBuilder;
+
+$menu = OverflowMenu::new()
+    -&gt;addGroup(OverflowMenuGroup::new(&#039;Resources&#039;)
+        -&gt;addComponent(MenuActionItem::new(&#039;Edit&#039;)-&gt;setCustomId(&#039;edit&#039;))
+        -&gt;addComponent(MenuActionItem::new(&#039;Read the guide&#039;, MenuActionItem::STYLE_LINK)
+            -&gt;setUrl(&#039;https://example.com/guide&#039;)));
+
+$menu-&gt;id = 13; // Optional numeric component ID.
+
+$message = MessageBuilder::new()
+    -&gt;setIsComponentsV2Flag()
+    -&gt;addComponent(ActionRow::new()-&gt;addComponent($menu));</code></pre>
+
+            
+    <p>Received menus expose their groups and actions as collections in display
+order. Builders still serialize those groups and actions as JSON lists.</p>
+
+            
+    <p>Default and Danger items require a <code>custom_id</code>
+ of one to 100 characters.
+Link items require a URL, omit <code>custom_id</code>
+, and do not send an interaction.
+Use <code>setDisabled()</code>
+ to disable an item.</p>
+
+            
+    <p>For a Default or Danger selection, handle the existing <code>INTERACTION_CREATE</code>
+
+event and check the message component&#039;s <code>data-&gt;component_type</code>
+ against
+<code>ComponentObject::TYPE_MENU_ACTION_ITEM</code>
+. The data contains the selected
+item&#039;s numeric <code>id</code>
+ and string <code>custom_id</code>
+, not the parent menu&#039;s ID.
+Discord&#039;s preview access requirements still apply.</p>
+
+    </section>
+
             <section class="section " id="button">
             <h2><code>Button</code>
 </h2>
