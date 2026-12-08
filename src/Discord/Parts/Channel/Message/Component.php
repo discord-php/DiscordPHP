@@ -65,6 +65,7 @@ class Component extends Part
         ComponentObject::TYPE_CHECKBOX_GROUP => CheckboxGroup::class,
         ComponentObject::TYPE_CHECKBOX => Checkbox::class,
         ComponentObject::TYPE_COLLAPSIBLE => Collapsible::class,
+        ComponentObject::TYPE_COLOR_PICKER => ColorPicker::class,
     ];
 
     /**

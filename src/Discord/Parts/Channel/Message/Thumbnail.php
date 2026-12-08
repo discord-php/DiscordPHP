@@ -28,6 +28,7 @@ namespace Discord\Parts\Channel\Message;
  * @property UnfurledMediaItem $media       A url or attachment.
  * @property string|null       $description Alt text for the media, max 1024 characters.
  * @property bool              $spoiler     Whether the thumbnail should be a spoiler (or blurred out). Defaults to false.
+ * @property int|null          $size        How big the thumbnail displays (see `Builders\Components\Thumbnail::SIZE_*`).
  */
 class Thumbnail extends Content
 {
@@ -40,6 +41,7 @@ class Thumbnail extends Content
         'media',
         'description',
         'spoiler',
+        'size',
     ];
 
     /**
