@@ -301,7 +301,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Parts/Channel/Message/Thumbnail.php"><a href="files/src-discord-parts-channel-message-thumbnail.html"><abbr title="src/Discord/Parts/Channel/Message/Thumbnail.php">Thumbnail.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">32</span>
+    <span class="phpdocumentor-element-found-in__line">33</span>
 
     </aside>
 
@@ -412,6 +412,12 @@
                         &nbsp;: mixed            </span>
 </dt>
 <dd>Custom script data.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -public">
+    <a class="" href="classes/Discord-Parts-Channel-Message-Thumbnail.html#property_size">$size</a>
+    <span>
+                        &nbsp;: int|null            </span>
+</dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/Discord-Parts-Channel-Message-Thumbnail.html#property_spoiler">$spoiler</a>
@@ -840,6 +846,7 @@ JSON. Used for JsonSerializable.</dd>
     \Discord\Builders\Components\ComponentObject::TYPE_CHECKBOX_GROUP =&gt; \Discord\Parts\Channel\Message\CheckboxGroup::class,
     \Discord\Builders\Components\ComponentObject::TYPE_CHECKBOX =&gt; \Discord\Parts\Channel\Message\Checkbox::class,
     \Discord\Builders\Components\ComponentObject::TYPE_COLLAPSIBLE =&gt; \Discord\Parts\Channel\Message\Collapsible::class,
+    \Discord\Builders\Components\ComponentObject::TYPE_COLOR_PICKER =&gt; \Discord\Parts\Channel\Message\ColorPicker::class,
 ]</span>
 </code>
 
@@ -1148,6 +1155,45 @@ JSON. Used for JsonSerializable.</dd>
             -public
                                                                     "
 >
+    <h4 class="phpdocumentor-element__name" id="property_size">
+        $size
+        <a href="classes/Discord-Parts-Channel-Message-Thumbnail.html#property_size" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Parts/Channel/Message/Thumbnail.php"><a href="files/src-discord-parts-channel-message-thumbnail.html"><abbr title="src/Discord/Parts/Channel/Message/Thumbnail.php">Thumbnail.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">0</span>
+
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
+    <span class="phpdocumentor-signature__name">$size</span>
+    </code>
+
+        <section class="phpdocumentor-description"><p>How big the thumbnail displays (see <code class="prettyprint">Builders\Components\Thumbnail::SIZE_*</code>).</p>
+</section>
+
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -public
+                                                                    "
+>
     <h4 class="phpdocumentor-element__name" id="property_spoiler">
         $spoiler
         <a href="classes/Discord-Parts-Channel-Message-Thumbnail.html#property_spoiler" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1356,7 +1402,7 @@ JSON. Used for JsonSerializable.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Parts/Channel/Message/Thumbnail.php"><a href="files/src-discord-parts-channel-message-thumbnail.html"><abbr title="src/Discord/Parts/Channel/Message/Thumbnail.php">Thumbnail.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">37</span>
+    <span class="phpdocumentor-element-found-in__line">38</span>
 
     </aside>
 
@@ -1366,7 +1412,7 @@ JSON. Used for JsonSerializable.</dd>
         <span class="phpdocumentor-signature__visibility">protected</span>
             <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">$fillable</span>
-     = <span class="phpdocumentor-signature__default-value">[&#039;type&#039;, &#039;id&#039;, &#039;media&#039;, &#039;description&#039;, &#039;spoiler&#039;]</span></code>
+     = <span class="phpdocumentor-signature__default-value">[&#039;type&#039;, &#039;id&#039;, &#039;media&#039;, &#039;description&#039;, &#039;spoiler&#039;, &#039;size&#039;]</span></code>
 
     
     
@@ -2202,7 +2248,7 @@ Without this, isset() is false for every attribute and empty() is true.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Parts/Channel/Message/Component.php"><a href="files/src-discord-parts-channel-message-component.html"><abbr title="src/Discord/Parts/Channel/Message/Component.php">Component.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">91</span>
+    <span class="phpdocumentor-element-found-in__line">92</span>
 
     </aside>
 
@@ -3752,7 +3798,7 @@ ID-only relations should look up their current cached object instead.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Parts/Channel/Message/Component.php"><a href="files/src-discord-parts-channel-message-component.html"><abbr title="src/Discord/Parts/Channel/Message/Component.php">Component.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">83</span>
+    <span class="phpdocumentor-element-found-in__line">84</span>
 
     </aside>
 
@@ -3791,7 +3837,7 @@ ID-only relations should look up their current cached object instead.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Parts/Channel/Message/Thumbnail.php"><a href="files/src-discord-parts-channel-message-thumbnail.html"><abbr title="src/Discord/Parts/Channel/Message/Thumbnail.php">Thumbnail.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">50</span>
+    <span class="phpdocumentor-element-found-in__line">52</span>
 
     </aside>
 
@@ -4031,6 +4077,7 @@ static as we may move it outside this class in future.</p>
                                                     <li class=""><a href="classes/Discord-Parts-Channel-Message-Thumbnail.html#property_id">$id</a></li>
                                                     <li class=""><a href="classes/Discord-Parts-Channel-Message-Thumbnail.html#property_media">$media</a></li>
                                                     <li class="-deprecated"><a href="classes/Discord-Parts-Part.html#property_scriptData">$scriptData</a></li>
+                                                    <li class=""><a href="classes/Discord-Parts-Channel-Message-Thumbnail.html#property_size">$size</a></li>
                                                     <li class=""><a href="classes/Discord-Parts-Channel-Message-Thumbnail.html#property_spoiler">$spoiler</a></li>
                                                     <li class=""><a href="classes/Discord-Parts-Channel-Message-Thumbnail.html#property_type">$type</a></li>
                                                     <li class=""><a href="classes/Discord-Parts-Part.html#property_attributes">$attributes</a></li>

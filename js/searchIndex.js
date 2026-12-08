@@ -1141,6 +1141,76 @@ Search.appendIndex(
             "summary": "Whether\u0020the\u0020item\u0020is\u0020expanded\u0020by\u0020default.",
             "url": "classes/Discord-Builders-Components-CollapsibleItem.html#property_expanded"
         },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker",
+            "name": "ColorPicker",
+            "summary": "A\u0020Color\u0020Picker\u0020is\u0020an\u0020interactive\u0020component\u0020for\u0020choosing\u0020a\u0020color.\u0020Color\u0020Pickers\u0020are\u0020available\u0020in\u0020modals\u0020and\u0020must\u0020be\u0020placed\u0020inside\u0020a\u0020Label.",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "Creates\u0020a\u0020new\u0020color\u0020picker.",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#method___construct"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003Anew\u0028\u0029",
+            "name": "new",
+            "summary": "Creates\u0020a\u0020new\u0020color\u0020picker\u0020component.",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#method_new"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AsetRequired\u0028\u0029",
+            "name": "setRequired",
+            "summary": "Sets\u0020whether\u0020the\u0020color\u0020picker\u0020must\u0020be\u0020filled\u0020in.",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#method_setRequired"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AsetDefault\u0028\u0029",
+            "name": "setDefault",
+            "summary": "Sets\u0020the\u0020default\u0020color.",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#method_setDefault"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AisRequired\u0028\u0029",
+            "name": "isRequired",
+            "summary": "Returns\u0020whether\u0020the\u0020color\u0020picker\u0020is\u0020required.",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#method_isRequired"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AgetDefault\u0028\u0029",
+            "name": "getDefault",
+            "summary": "Returns\u0020the\u0020default\u0020color.",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#method_getDefault"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AjsonSerialize\u0028\u0029",
+            "name": "jsonSerialize",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#method_jsonSerialize"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AUSAGE",
+            "name": "USAGE",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#constant_USAGE"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AMIN_COLOR",
+            "name": "MIN_COLOR",
+            "summary": "Smallest\u0020allowed\u0020color\u0020value.",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#constant_MIN_COLOR"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AMAX_COLOR",
+            "name": "MAX_COLOR",
+            "summary": "Largest\u0020allowed\u0020color\u0020value.",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#constant_MAX_COLOR"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003A\u0024type",
+            "name": "type",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#property_type"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003A\u0024required",
+            "name": "required",
+            "summary": "Whether\u0020the\u0020color\u0020picker\u0020is\u0020required.",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#property_required"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003A\u0024default",
+            "name": "default",
+            "summary": "Default\u0020color.",
+            "url": "classes/Discord-Builders-Components-ColorPicker.html#property_default"
+        },                {
             "fqsen": "\\Discord\\Builders\\Components\\Component",
             "name": "Component",
             "summary": "Components\u0020are\u0020a\u0020new\u0020field\u0020on\u0020the\u0020message\u0020object,\u0020so\u0020you\u0020can\u0020use\u0020them\u0020whether\nyou\u0027re\u0020sending\u0020messages\u0020or\u0020responding\u0020to\u0020a\u0020slash\u0020command\u0020or\u0020other\u0020interaction.",
@@ -1405,6 +1475,11 @@ Search.appendIndex(
             "name": "TYPE_COLLAPSIBLE",
             "summary": "Expandable\u0020group\u0020of\u0020components.",
             "url": "classes/Discord-Builders-Components-ComponentObject.html#constant_TYPE_COLLAPSIBLE"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ComponentObject\u003A\u003ATYPE_COLOR_PICKER",
+            "name": "TYPE_COLOR_PICKER",
+            "summary": "Color\u0020picker\u0020for\u0020choosing\u0020a\u0020color\u0020in\u0020a\u0020modal.",
+            "url": "classes/Discord-Builders-Components-ComponentObject.html#constant_TYPE_COLOR_PICKER"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\ComponentObject\u003A\u003A\u0024type",
             "name": "type",
@@ -2616,6 +2691,11 @@ Search.appendIndex(
             "summary": "Sets\u0020whether\u0020the\u0020thumbnail\u0020is\u0020a\u0020spoiler.",
             "url": "classes/Discord-Builders-Components-Thumbnail.html#method_setSpoiler"
         },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Thumbnail\u003A\u003AsetSize\u0028\u0029",
+            "name": "setSize",
+            "summary": "Sets\u0020how\u0020big\u0020the\u0020thumbnail\u0020displays.",
+            "url": "classes/Discord-Builders-Components-Thumbnail.html#method_setSize"
+        },                {
             "fqsen": "\\Discord\\Builders\\Components\\Thumbnail\u003A\u003AgetMedia\u0028\u0029",
             "name": "getMedia",
             "summary": "Returns\u0020the\u0020media\u0020item\u0020for\u0020the\u0020thumbnail.",
@@ -2631,6 +2711,11 @@ Search.appendIndex(
             "summary": "Returns\u0020whether\u0020the\u0020thumbnail\u0020is\u0020a\u0020spoiler.",
             "url": "classes/Discord-Builders-Components-Thumbnail.html#method_isSpoiler"
         },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Thumbnail\u003A\u003AgetSize\u0028\u0029",
+            "name": "getSize",
+            "summary": "Returns\u0020how\u0020big\u0020the\u0020thumbnail\u0020displays.",
+            "url": "classes/Discord-Builders-Components-Thumbnail.html#method_getSize"
+        },                {
             "fqsen": "\\Discord\\Builders\\Components\\Thumbnail\u003A\u003AjsonSerialize\u0028\u0029",
             "name": "jsonSerialize",
             "summary": "",
@@ -2640,6 +2725,31 @@ Search.appendIndex(
             "name": "USAGE",
             "summary": "",
             "url": "classes/Discord-Builders-Components-Thumbnail.html#constant_USAGE"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Thumbnail\u003A\u003ASIZE_LARGE_RESPONSIVE",
+            "name": "SIZE_LARGE_RESPONSIVE",
+            "summary": "Large\u0020on\u0020larger\u0020screens,\u0020medium\u0020on\u0020small\u0020screens\u0020\u0028default\u0029.",
+            "url": "classes/Discord-Builders-Components-Thumbnail.html#constant_SIZE_LARGE_RESPONSIVE"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Thumbnail\u003A\u003ASIZE_LARGE",
+            "name": "SIZE_LARGE",
+            "summary": "Large\u0020\u002885px\u0029.",
+            "url": "classes/Discord-Builders-Components-Thumbnail.html#constant_SIZE_LARGE"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Thumbnail\u003A\u003ASIZE_MEDIUM_RESPONSIVE",
+            "name": "SIZE_MEDIUM_RESPONSIVE",
+            "summary": "Medium\u0020on\u0020larger\u0020screens,\u0020small\u0020on\u0020small\u0020screens.",
+            "url": "classes/Discord-Builders-Components-Thumbnail.html#constant_SIZE_MEDIUM_RESPONSIVE"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Thumbnail\u003A\u003ASIZE_MEDIUM",
+            "name": "SIZE_MEDIUM",
+            "summary": "Medium\u0020\u002860px\u0029.",
+            "url": "classes/Discord-Builders-Components-Thumbnail.html#constant_SIZE_MEDIUM"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Thumbnail\u003A\u003ASIZE_SMALL",
+            "name": "SIZE_SMALL",
+            "summary": "Small\u0020\u002840px\u0029.",
+            "url": "classes/Discord-Builders-Components-Thumbnail.html#constant_SIZE_SMALL"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\Thumbnail\u003A\u003A\u0024type",
             "name": "type",
@@ -2660,6 +2770,11 @@ Search.appendIndex(
             "name": "spoiler",
             "summary": "Whether\u0020the\u0020thumbnail\u0020is\u0020a\u0020spoiler.",
             "url": "classes/Discord-Builders-Components-Thumbnail.html#property_spoiler"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\Thumbnail\u003A\u003A\u0024size",
+            "name": "size",
+            "summary": "Display\u0020size\u0020of\u0020the\u0020thumbnail.",
+            "url": "classes/Discord-Builders-Components-Thumbnail.html#property_size"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\UnfurledMediaItem",
             "name": "UnfurledMediaItem",
@@ -7700,6 +7815,16 @@ Search.appendIndex(
             "name": "fillable",
             "summary": "The\u0020parts\u0020fillable\u0020attributes.",
             "url": "classes/Discord-Parts-Channel-Message-CollapsibleItem.html#property_fillable"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\ColorPicker",
+            "name": "ColorPicker",
+            "summary": "A\u0020Color\u0020Picker\u0020is\u0020an\u0020interactive\u0020component\u0020for\u0020choosing\u0020a\u0020color.\u0020Color\u0020Pickers\u0020are\u0020available\u0020in\u0020modals\u0020and\u0020must\u0020be\u0020placed\u0020inside\u0020a\u0020Label.",
+            "url": "classes/Discord-Parts-Channel-Message-ColorPicker.html"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\ColorPicker\u003A\u003A\u0024fillable",
+            "name": "fillable",
+            "summary": "The\u0020parts\u0020fillable\u0020attributes.",
+            "url": "classes/Discord-Parts-Channel-Message-ColorPicker.html#property_fillable"
         },                {
             "fqsen": "\\Discord\\Parts\\Channel\\Message\\Component",
             "name": "Component",
