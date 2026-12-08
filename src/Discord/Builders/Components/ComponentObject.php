@@ -62,6 +62,7 @@ abstract class ComponentObject extends Component
         ComponentObject::TYPE_CHECKBOX_GROUP => CheckboxGroup::class,
         ComponentObject::TYPE_CHECKBOX => Checkbox::class,
         ComponentObject::TYPE_COLLAPSIBLE => Collapsible::class,
+        ComponentObject::TYPE_COLOR_PICKER => ColorPicker::class,
     ];
 
     /** Container to display a row of interactive components. */
@@ -114,6 +115,8 @@ abstract class ComponentObject extends Component
     public const TYPE_CHECKBOX = 23;
     /** Expandable group of components. */
     public const TYPE_COLLAPSIBLE = 24;
+    /** Color picker for choosing a color in a modal. */
+    public const TYPE_COLOR_PICKER = 28;
 
     /**
      * The type of the component.

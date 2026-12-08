@@ -48,6 +48,9 @@ class Label extends Layout
      */
     public function getComponentAttribute(): Component
     {
-        return $this->attributePartHelper('component', Component::TYPES[$this->attributes['component']->type ?? 0]);
+        $component = $this->attributes['component'] ?? null;
+        $type = is_array($component) ? ($component['type'] ?? 0) : ($component->type ?? 0);
+
+        return $this->attributePartHelper('component', Component::TYPES[$type] ?? Component::class);
     }
 }
