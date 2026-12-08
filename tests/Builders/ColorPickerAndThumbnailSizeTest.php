@@ -46,6 +46,17 @@ final class ColorPickerAndThumbnailSizeTest extends DiscordTestCase
         $this->assertSame(['type' => 28, 'custom_id' => 'c'], $json);
     }
 
+    public function testColorPickerRequiredDefaultsToTrue()
+    {
+        $this->assertTrue(ColorPicker::new('c')->isRequired());
+        $this->assertFalse(ColorPicker::new('c')->setRequired(false)->isRequired());
+        $this->assertTrue(ColorPicker::new('c')->setRequired(false)->setRequired(null)->isRequired());
+
+        $factory = getMockDiscord()->getFactory();
+        $this->assertTrue($factory->part(ColorPickerPart::class, ['type' => 28, 'custom_id' => 'c'], true)->required);
+        $this->assertFalse($factory->part(ColorPickerPart::class, ['type' => 28, 'custom_id' => 'c', 'required' => false], true)->required);
+    }
+
     public function testColorPickerAcceptsHexStrings()
     {
         $this->assertSame(0xFF0000, ColorPicker::new('a', '#FF0000')->getDefault());
