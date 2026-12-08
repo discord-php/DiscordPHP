@@ -1158,7 +1158,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AsetRequired\u0028\u0029",
             "name": "setRequired",
-            "summary": "Sets\u0020whether\u0020the\u0020color\u0020picker\u0020must\u0020be\u0020filled\u0020in.",
+            "summary": "Sets\u0020whether\u0020a\u0020color\u0020is\u0020required\u0020to\u0020submit\u0020the\u0020modal.",
             "url": "classes/Discord-Builders-Components-ColorPicker.html#method_setRequired"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AsetDefault\u0028\u0029",
@@ -1168,7 +1168,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AisRequired\u0028\u0029",
             "name": "isRequired",
-            "summary": "Returns\u0020whether\u0020the\u0020color\u0020picker\u0020is\u0020required.",
+            "summary": "Returns\u0020whether\u0020a\u0020color\u0020is\u0020required\u0020to\u0020submit\u0020the\u0020modal\u003B\u0020true\u0020unless\u0020set\u0020to\u0020false.",
             "url": "classes/Discord-Builders-Components-ColorPicker.html#method_isRequired"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003AgetDefault\u0028\u0029",
@@ -1203,7 +1203,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003A\u0024required",
             "name": "required",
-            "summary": "Whether\u0020the\u0020color\u0020picker\u0020is\u0020required.",
+            "summary": "Whether\u0020a\u0020color\u0020is\u0020required\u0020to\u0020submit\u0020the\u0020modal.\u0020Null\u0020omits\u0020the\u0020field,\u0020which\u0020Discord\u0020treats\u0020as\u0020true.",
             "url": "classes/Discord-Builders-Components-ColorPicker.html#property_required"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\ColorPicker\u003A\u003A\u0024default",
@@ -8095,6 +8095,11 @@ Search.appendIndex(
             "name": "ColorPicker",
             "summary": "A\u0020Color\u0020Picker\u0020is\u0020an\u0020interactive\u0020component\u0020for\u0020choosing\u0020a\u0020color.\u0020Color\u0020Pickers\u0020are\u0020available\u0020in\u0020modals\u0020and\u0020must\u0020be\u0020placed\u0020inside\u0020a\u0020Label.",
             "url": "classes/Discord-Parts-Channel-Message-ColorPicker.html"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\ColorPicker\u003A\u003AgetRequiredAttribute\u0028\u0029",
+            "name": "getRequiredAttribute",
+            "summary": "Returns\u0020whether\u0020a\u0020color\u0020is\u0020required\u0020to\u0020submit\u0020the\u0020modal,\u0020which\u0020Discord\u0020defaults\u0020to\u0020true.",
+            "url": "classes/Discord-Parts-Channel-Message-ColorPicker.html#method_getRequiredAttribute"
         },                {
             "fqsen": "\\Discord\\Parts\\Channel\\Message\\ColorPicker\u003A\u003A\u0024fillable",
             "name": "fillable",

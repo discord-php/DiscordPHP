@@ -601,7 +601,7 @@
     <span>
                         &nbsp;: bool|null            </span>
 </dt>
-<dd>Whether the color picker is required.</dd>
+<dd>Whether a color is required to submit the modal. Null omits the field, which Discord treats as true.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Builders-Components-ColorPicker.html#property_type">$type</a>
@@ -676,9 +676,9 @@
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Discord-Builders-Components-ColorPicker.html#method_isRequired">isRequired()</a>
     <span>
-                                &nbsp;: bool|null    </span>
+                                &nbsp;: bool    </span>
 </dt>
-<dd>Returns whether the color picker is required.</dd>
+<dd>Returns whether a color is required to submit the modal; true unless set to false.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Discord-Builders-Components-ColorPicker.html#method_jsonSerialize">jsonSerialize()</a>
@@ -712,7 +712,7 @@
     <span>
                                 &nbsp;: self    </span>
 </dt>
-<dd>Sets whether the color picker must be filled in.</dd>
+<dd>Sets whether a color is required to submit the modal.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-Helpers-DynamicPropertyMutatorTrait.html#method_checkForGetMutator">checkForGetMutator()</a>
@@ -1934,7 +1934,7 @@
 
     </aside>
 
-        <p class="phpdocumentor-summary">Whether the color picker is required.</p>
+        <p class="phpdocumentor-summary">Whether a color is required to submit the modal. Null omits the field, which Discord treats as true.</p>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
@@ -2485,11 +2485,11 @@ contract <code class="prettyprint">??</code> already has: only properties with a
 
     </aside>
 
-        <p class="phpdocumentor-summary">Returns whether the color picker is required.</p>
+        <p class="phpdocumentor-summary">Returns whether a color is required to submit the modal; true unless set to false.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">isRequired</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool|null</span></code>
+                    <span class="phpdocumentor-signature__name">isRequired</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2502,7 +2502,7 @@ contract <code class="prettyprint">??</code> already has: only properties with a
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">bool|null</span>
+        <span class="phpdocumentor-signature__response_type">bool</span>
             </section>
 
 </article>
@@ -2773,7 +2773,7 @@ contract <code class="prettyprint">??</code> already has: only properties with a
 
     </aside>
 
-        <p class="phpdocumentor-summary">Sets whether the color picker must be filled in.</p>
+        <p class="phpdocumentor-summary">Sets whether a color is required to submit the modal.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -2790,7 +2790,9 @@ contract <code class="prettyprint">??</code> already has: only properties with a
                 : <span class="phpdocumentor-argument-list__argument__type">bool|null</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">true</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                
+                    <section class="phpdocumentor-description"><p>Null omits the field, which Discord treats as true.</p>
+</section>
+
             </dd>
             </dl>
 
