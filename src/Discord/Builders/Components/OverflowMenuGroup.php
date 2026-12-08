@@ -28,6 +28,8 @@ use JsonSerializable;
  * @property-read list<MenuActionItem> $components Actions in display order.
  *
  * @see OverflowMenuGroupPart For the received group.
+ *
+ * @since 10.77.0
  */
 class OverflowMenuGroup extends Builder implements JsonSerializable
 {

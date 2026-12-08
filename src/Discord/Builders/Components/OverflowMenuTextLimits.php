@@ -17,6 +17,8 @@ namespace Discord\Builders\Components;
 /**
  * Validates the Discord overflow menu text limits in UTF-8 characters.
  * @internal
+ *
+ * @since 10.77.0
  */
 trait OverflowMenuTextLimits
 {

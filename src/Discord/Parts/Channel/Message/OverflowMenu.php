@@ -22,6 +22,8 @@ use Discord\Helpers\ExCollectionInterface;
  * @property      int                                      $type   Component type 25.
  * @property      int|null                                 $id     Optional numeric component ID.
  * @property-read ExCollectionInterface<OverflowMenuGroup> $groups Groups in display order.
+ *
+ * @since 10.77.0
  */
 class OverflowMenu extends Component
 {

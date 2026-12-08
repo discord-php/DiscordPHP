@@ -36,6 +36,8 @@ use Discord\Parts\Part;
  * @property bool|null   $disabled  Whether the action is disabled; null omits the field.
  *
  * @see MenuActionItemPart For the received message component.
+ *
+ * @since 10.77.0
  */
 class MenuActionItem extends Interactive
 {

@@ -130,6 +130,8 @@ class Section extends Layout implements Contracts\ComponentV2
      * Returns the accessory component, or null if not yet set.
      *
      * @return Thumbnail|Button|OverflowMenu|null
+     *
+     * @since 10.77.0
      */
     public function getAccessory(): ?ComponentObject
     {

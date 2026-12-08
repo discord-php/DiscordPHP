@@ -28,6 +28,8 @@ use Discord\Parts\Guild\Emoji;
  * @property string|null $description Optional user-facing description.
  * @property string|null $url         Link destination, when present.
  * @property Emoji|null  $emoji       Partial emoji data, when present.
+ *
+ * @since 10.77.0
  */
 class MenuActionItem extends Interactive
 {

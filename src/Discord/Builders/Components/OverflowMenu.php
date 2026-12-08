@@ -28,6 +28,8 @@ use Discord\Parts\Part;
  * @property-read  list<OverflowMenuGroup> $groups Groups in display order.
  *
  * @see OverflowMenuPart For the received message component.
+ *
+ * @since 10.77.0
  */
 class OverflowMenu extends ComponentObject
 {

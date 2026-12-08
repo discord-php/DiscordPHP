@@ -22,6 +22,8 @@ use Discord\Parts\Part;
  *
  * @property      string|null                           $label      Optional group heading.
  * @property-read ExCollectionInterface<MenuActionItem> $components Actions in display order.
+ *
+ * @since 10.77.0
  */
 class OverflowMenuGroup extends Part
 {
