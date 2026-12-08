@@ -24,7 +24,7 @@ namespace Discord\Parts\Channel\Message;
  * @property int       $type      28 for a color picker.
  * @property int       $id        Unique identifier for component.
  * @property string    $custom_id Developer-defined identifier for the input; 1-100 characters.
- * @property ?bool     $required  Whether the color picker must be filled in.
+ * @property bool      $required  Whether a color is required to submit the modal; defaults to true.
  * @property ?int|null $default   Default color as an integer (0x000000-0xFFFFFF).
  * @property ?int|null $value     The submitted color as an integer (0x000000-0xFFFFFF), in a modal submit.
  */
@@ -41,4 +41,14 @@ class ColorPicker extends Interactive
         'default',
         'value',
     ];
+
+    /**
+     * Returns whether a color is required to submit the modal, which Discord defaults to true.
+     *
+     * @return bool
+     */
+    protected function getRequiredAttribute(): bool
+    {
+        return $this->attributes['required'] ?? true;
+    }
 }

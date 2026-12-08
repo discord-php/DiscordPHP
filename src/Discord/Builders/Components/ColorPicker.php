@@ -26,7 +26,7 @@ namespace Discord\Builders\Components;
  * @property int        $type      28 for a color picker.
  * @property ?int|null  $id        Optional identifier for component.
  * @property string     $custom_id Developer-defined identifier for the input; 1-100 characters.
- * @property ?bool|null $required  Whether the color picker must be filled in.
+ * @property ?bool|null $required  Whether a color is required to submit the modal; Discord defaults to true when omitted.
  * @property ?int|null  $default   Default color as an integer (0x000000-0xFFFFFF).
  */
 class ColorPicker extends Interactive
@@ -48,7 +48,7 @@ class ColorPicker extends Interactive
     protected $type = ComponentObject::TYPE_COLOR_PICKER;
 
     /**
-     * Whether the color picker is required.
+     * Whether a color is required to submit the modal. Null omits the field, which Discord treats as true.
      *
      * @var bool|null
      */
@@ -93,9 +93,9 @@ class ColorPicker extends Interactive
     }
 
     /**
-     * Sets whether the color picker must be filled in.
+     * Sets whether a color is required to submit the modal.
      *
-     * @param bool|null $required
+     * @param bool|null $required Null omits the field, which Discord treats as true.
      *
      * @return self
      */
@@ -138,13 +138,13 @@ class ColorPicker extends Interactive
     }
 
     /**
-     * Returns whether the color picker is required.
+     * Returns whether a color is required to submit the modal; true unless set to false.
      *
-     * @return bool|null
+     * @return bool
      */
-    public function isRequired(): ?bool
+    public function isRequired(): bool
     {
-        return $this->required ?? null;
+        return $this->required ?? true;
     }
 
     /**
