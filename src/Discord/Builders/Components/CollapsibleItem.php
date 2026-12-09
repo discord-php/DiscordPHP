@@ -148,7 +148,7 @@ class CollapsibleItem implements JsonSerializable
      *
      * Interactive components are wrapped in an action row.
      *
-     * @param ActionRow|Interactive|OverflowMenu|Section|TextDisplay|MediaGallery|File|Separator $component Component to add.
+     * @param ActionRow|Interactive|OverflowMenu|Section|SectionV2|TextDisplay|MediaGallery|File|Separator $component Component to add.
      *
      * @throws \InvalidArgumentException Component is not a valid type.
      *
@@ -160,7 +160,7 @@ class CollapsibleItem implements JsonSerializable
             $component = ActionRow::new()->addComponent($component);
         }
 
-        if (! ($component instanceof ActionRow || $component instanceof Section || $component instanceof TextDisplay || $component instanceof MediaGallery || $component instanceof File || $component instanceof Separator)) {
+        if (! ($component instanceof ActionRow || $component instanceof Section || $component instanceof SectionV2 || $component instanceof TextDisplay || $component instanceof MediaGallery || $component instanceof File || $component instanceof Separator)) {
             throw new \InvalidArgumentException('Invalid component type.');
         }
 

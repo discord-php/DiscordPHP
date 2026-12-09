@@ -22,6 +22,7 @@ use Discord\Helpers\ExCollectionInterface;
  * @link https://docs.discord.com/developers/components/reference#section
  *
  * @since 10.11.0
+ * Note: Discord recommends SectionV2 (type 29) for new work. Section keeps working.
  *
  * @property int                                              $type       9 for section component.
  * @property int|null                                         $id         Optional identifier for component.

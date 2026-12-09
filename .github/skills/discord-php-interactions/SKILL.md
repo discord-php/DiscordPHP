@@ -83,7 +83,7 @@ mentions with `MessageBuilder::new()->setAllowedMentions(AllowedMentions::new()-
 ## Components V2
 
 Available builders (`Discord\Builders\Components\*`): `Container`, `TextDisplay`,
-`Separator`, `Section`, `ActionRow`, `Button`, `StringSelect` (+ `Option`),
+`Separator`, `SectionV2` (`setLeadingAccessory(Thumbnail)`, `setTrailingAccessory(Thumbnail|Button|OverflowMenu)`; `Section` v1 still works; prefer v2 for new code), `ActionRow`, `Button`, `StringSelect` (+ `Option`),
 `MediaGallery`, `Thumbnail` (`setSize(Thumbnail::SIZE_*)`), `File`, `Collapsible` (+ `CollapsibleItem`).
 Modal-only inputs go inside a `Label`, e.g. `Label::new('Color', ColorPicker::new('color', '#5865F2'))`. Compose:
 

@@ -23,6 +23,7 @@ use Discord\Builders\Components\Interactive;
 use Discord\Builders\Components\OverflowMenu;
 use Discord\Builders\Components\OverflowMenuGroup;
 use Discord\Builders\Components\Section;
+use Discord\Builders\Components\SectionV2;
 use Discord\Exceptions\FileNotFoundException;
 use Discord\Helpers\Multipart;
 use Discord\Http\Exceptions\RequestFailedException;
@@ -629,14 +630,12 @@ class MessageBuilder extends Builder implements JsonSerializable
             $children = $component instanceof ComponentObject && method_exists($component, 'getComponents')
                 ? $component->getComponents()
                 : ($data['components'] ?? []);
-            $accessory = $component instanceof Section ? $component->getAccessory() : ($data['accessory'] ?? null);
+            $accessories = $this->sectionAccessories($component, $data);
             $groups = $component instanceof OverflowMenu ? $component->getGroups() : ($data['groups'] ?? []);
 
             $total += $this->countTotalComponents($children);
             $total += $this->countTotalComponents($this->collapsibleChildren($component, $data));
-            if ($accessory !== null) {
-                $total += $this->countTotalComponents([$accessory]);
-            }
+            $total += $this->countTotalComponents($accessories);
             foreach ($groups as $group) {
                 $items = match (true) {
                     $group instanceof OverflowMenuGroup => $group->getComponents(),
@@ -670,13 +669,38 @@ class MessageBuilder extends Builder implements JsonSerializable
             $children = $component instanceof ComponentObject && method_exists($component, 'getComponents')
                 ? $component->getComponents()
                 : ($data['components'] ?? []);
-            $accessory = $component instanceof Section ? $component->getAccessory() : ($data['accessory'] ?? null);
-            if ($this->containsOverflowMenu($children) || $this->containsOverflowMenu($this->collapsibleChildren($component, $data)) || ($accessory !== null && $this->containsOverflowMenu([$accessory]))) {
+            $accessories = $this->sectionAccessories($component, $data);
+            if ($this->containsOverflowMenu($children) || $this->containsOverflowMenu($this->collapsibleChildren($component, $data)) || $this->containsOverflowMenu($accessories)) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /**
+     * Returns the accessories of a Section (v1) or Section v2, leading first.
+     *
+     * @param mixed $component Builder, part, or payload array.
+     * @param array $data      Raw attributes of the component.
+     *
+     * @return array
+     */
+    protected function sectionAccessories($component, array $data): array
+    {
+        if ($component instanceof SectionV2) {
+            return $component->getAccessories();
+        }
+
+        if ($component instanceof Section) {
+            return array_filter([$component->getAccessory()]);
+        }
+
+        return array_values(array_filter([
+            $data['accessory'] ?? null,
+            $data['leading_accessory'] ?? null,
+            $data['trailing_accessory'] ?? null,
+        ], fn ($accessory) => $accessory !== null));
     }
 
     /**
