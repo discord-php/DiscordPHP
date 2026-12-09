@@ -68,6 +68,7 @@ class Component extends Part
         ComponentObject::TYPE_OVERFLOW_MENU => OverflowMenu::class,
         ComponentObject::TYPE_MENU_ACTION_ITEM => MenuActionItem::class,
         ComponentObject::TYPE_COLOR_PICKER => ColorPicker::class,
+        ComponentObject::TYPE_SECTION_V2 => SectionV2::class,
     ];
 
     /**

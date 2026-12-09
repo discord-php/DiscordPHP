@@ -13,6 +13,30 @@ or modal, including nested Text Displays. The builder checks the length of
 individual Text Displays. Keep the combined length within the limit when
 assembling the message or modal.
 
+``SectionV2``
+=============
+
+``SectionV2`` (component type 29) shows one to three Text Displays with two
+optional accessories. The leading accessory sits before the text and accepts a
+``Thumbnail``. The trailing accessory sits after the text and accepts a
+``Thumbnail``, ``Button``, or ``OverflowMenu``. Sections require a Components V2
+message.
+
+.. code:: php
+
+   $section = SectionV2::new()
+       ->addComponent('## Bulbasaur')
+       ->addComponent('Grass / Poison')
+       ->setLeadingAccessory(Thumbnail::new('https://example.com/bulbasaur.png'))
+       ->setTrailingAccessory(Button::new(Button::STYLE_SECONDARY, 'dex_1')->setLabel('Details'));
+
+   $builder = MessageBuilder::new()->addComponent(Container::new()->addComponent($section));
+
+The original ``Section`` (type 9, with a single ``accessory``) keeps working,
+but Discord is putting new section features on ``SectionV2`` only. Received
+type 29 components hydrate as ``Discord\Parts\Channel\Message\SectionV2`` with
+``leading_accessory`` and ``trailing_accessory`` attributes.
+
 ``ActionRow``
 =============
 

@@ -22,6 +22,7 @@ use Discord\Builders\ComponentsTrait;
  * @link https://docs.discord.com/developers/components/reference#section
  *
  * @since 10.5.0
+ * Note: Discord recommends SectionV2 for new work, which adds a leading accessory. Section keeps working.
  *
  * @property int                                $type       Component type 9.
  * @property int|null                           $id         Optional component ID.

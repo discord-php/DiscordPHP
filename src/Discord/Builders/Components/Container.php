@@ -100,7 +100,7 @@ class Container extends Layout implements Contracts\ComponentV2
     /**
      * Adds a component to the container.
      *
-     * @param ActionRow|SelectMenu|OverflowMenu|Section|TextDisplay|MediaGallery|File|Separator|Collapsible $component Component to add.
+     * @param ActionRow|SelectMenu|OverflowMenu|Section|SectionV2|TextDisplay|MediaGallery|File|Separator|Collapsible $component Component to add.
      *
      * @throws \InvalidArgumentException Component is not a valid type.
      *
@@ -112,7 +112,7 @@ class Container extends Layout implements Contracts\ComponentV2
             $component = ActionRow::new()->addComponent($component);
         }
 
-        if (! ($component instanceof ActionRow || $component instanceof Section || $component instanceof TextDisplay || $component instanceof MediaGallery || $component instanceof File || $component instanceof Separator || $component instanceof Collapsible)) {
+        if (! ($component instanceof ActionRow || $component instanceof Section || $component instanceof SectionV2 || $component instanceof TextDisplay || $component instanceof MediaGallery || $component instanceof File || $component instanceof Separator || $component instanceof Collapsible)) {
             throw new \InvalidArgumentException('Invalid component type.');
         }
 

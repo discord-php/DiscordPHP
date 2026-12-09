@@ -65,6 +65,7 @@ abstract class ComponentObject extends Component
         ComponentObject::TYPE_OVERFLOW_MENU => OverflowMenu::class,
         ComponentObject::TYPE_MENU_ACTION_ITEM => MenuActionItem::class,
         ComponentObject::TYPE_COLOR_PICKER => ColorPicker::class,
+        ComponentObject::TYPE_SECTION_V2 => SectionV2::class,
     ];
 
     /** Container to display a row of interactive components. */
@@ -85,7 +86,7 @@ abstract class ComponentObject extends Component
     public const TYPE_CHANNEL_SELECT = 8;
 
     // Requires IS_COMPONENTS_V2 flag
-    /** Container to display text alongside an accessory component. */
+    /** Container to display text alongside an accessory component. See also TYPE_SECTION_V2. */
     public const TYPE_SECTION = 9;
     /** Markdown text. */
     public const TYPE_TEXT_DISPLAY = 10;
@@ -123,6 +124,8 @@ abstract class ComponentObject extends Component
     public const TYPE_MENU_ACTION_ITEM = 26;
     /** Color picker for choosing a color in a modal. */
     public const TYPE_COLOR_PICKER = 28;
+    /** Container to display text with optional leading and trailing accessories. */
+    public const TYPE_SECTION_V2 = 29;
 
     /**
      * The type of the component.

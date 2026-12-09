@@ -23,6 +23,7 @@ use Discord\Builders\Components\Interactive;
 use Discord\Builders\Components\OverflowMenu;
 use Discord\Builders\Components\OverflowMenuGroup;
 use Discord\Builders\Components\Section;
+use Discord\Builders\Components\SectionV2;
 use Discord\Exceptions\FileNotFoundException;
 use Discord\Helpers\Multipart;
 use Discord\Http\Exceptions\RequestFailedException;
@@ -629,14 +630,12 @@ class MessageBuilder extends Builder implements JsonSerializable
             $children = $component instanceof ComponentObject && method_exists($component, 'getComponents')
                 ? $component->getComponents()
                 : ($data['components'] ?? []);
-            $accessory = $component instanceof Section ? $component->getAccessory() : ($data['accessory'] ?? null);
+            $accessories = array_filter($this->sectionAccessories($component, $data), fn ($accessory) => $accessory !== null);
             $groups = $component instanceof OverflowMenu ? $component->getGroups() : ($data['groups'] ?? []);
 
             $total += $this->countTotalComponents($children);
             $total += $this->countTotalComponents($this->collapsibleChildren($component, $data));
-            if ($accessory !== null) {
-                $total += $this->countTotalComponents([$accessory]);
-            }
+            $total += $this->countTotalComponents($accessories);
             foreach ($groups as $group) {
                 $items = match (true) {
                     $group instanceof OverflowMenuGroup => $group->getComponents(),
@@ -670,13 +669,50 @@ class MessageBuilder extends Builder implements JsonSerializable
             $children = $component instanceof ComponentObject && method_exists($component, 'getComponents')
                 ? $component->getComponents()
                 : ($data['components'] ?? []);
-            $accessory = $component instanceof Section ? $component->getAccessory() : ($data['accessory'] ?? null);
-            if ($this->containsOverflowMenu($children) || $this->containsOverflowMenu($this->collapsibleChildren($component, $data)) || ($accessory !== null && $this->containsOverflowMenu([$accessory]))) {
+            $accessories = array_filter($this->sectionAccessories($component, $data), fn ($accessory) => $accessory !== null);
+            if ($this->containsOverflowMenu($children) || $this->containsOverflowMenu($this->collapsibleChildren($component, $data)) || $this->containsOverflowMenu($accessories)) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /**
+     * Returns the accessories of a Section (v1) or Section v2, keyed by their payload field.
+     * Unset accessories are null.
+     *
+     * @param mixed      $component                  Builder, part, or payload array.
+     * @param array      $data                       Raw attributes of the component.
+     * @param mixed|null $data['accessory']          Section (v1) accessory: Thumbnail, Button, or OverflowMenu.
+     * @param mixed|null $data['leading_accessory']  Section v2 leading accessory: Thumbnail.
+     * @param mixed|null $data['trailing_accessory'] Section v2 trailing accessory: Thumbnail, Button, or OverflowMenu.
+     *
+     * @return array<string, mixed|null> Keys `accessory`, `leading_accessory`, and `trailing_accessory`.
+     */
+    protected function sectionAccessories($component, array $data): array
+    {
+        if ($component instanceof SectionV2) {
+            return [
+                'accessory' => null,
+                'leading_accessory' => $component->getLeadingAccessory(),
+                'trailing_accessory' => $component->getTrailingAccessory(),
+            ];
+        }
+
+        if ($component instanceof Section) {
+            return [
+                'accessory' => $component->getAccessory(),
+                'leading_accessory' => null,
+                'trailing_accessory' => null,
+            ];
+        }
+
+        return [
+            'accessory' => $data['accessory'] ?? null,
+            'leading_accessory' => $data['leading_accessory'] ?? null,
+            'trailing_accessory' => $data['trailing_accessory'] ?? null,
+        ];
     }
 
     /**
