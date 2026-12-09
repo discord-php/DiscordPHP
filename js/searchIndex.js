@@ -1403,7 +1403,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\ComponentObject\u003A\u003ATYPE_SECTION",
             "name": "TYPE_SECTION",
-            "summary": "Container\u0020to\u0020display\u0020text\u0020alongside\u0020an\u0020accessory\u0020component.",
+            "summary": "Container\u0020to\u0020display\u0020text\u0020alongside\u0020an\u0020accessory\u0020component.\u0020See\u0020also\u0020TYPE_SECTION_V2.",
             "url": "classes/Discord-Builders-Components-ComponentObject.html#constant_TYPE_SECTION"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\ComponentObject\u003A\u003ATYPE_TEXT_DISPLAY",
@@ -1490,6 +1490,11 @@ Search.appendIndex(
             "name": "TYPE_COLOR_PICKER",
             "summary": "Color\u0020picker\u0020for\u0020choosing\u0020a\u0020color\u0020in\u0020a\u0020modal.",
             "url": "classes/Discord-Builders-Components-ComponentObject.html#constant_TYPE_COLOR_PICKER"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\ComponentObject\u003A\u003ATYPE_SECTION_V2",
+            "name": "TYPE_SECTION_V2",
+            "summary": "Container\u0020to\u0020display\u0020text\u0020with\u0020optional\u0020leading\u0020and\u0020trailing\u0020accessories.",
+            "url": "classes/Discord-Builders-Components-ComponentObject.html#constant_TYPE_SECTION_V2"
         },                {
             "fqsen": "\\Discord\\Builders\\Components\\ComponentObject\u003A\u003A\u0024type",
             "name": "type",
@@ -2461,6 +2466,81 @@ Search.appendIndex(
             "summary": "Accessory\u0020component\u0020\u0028Thumbnail,\u0020Button,\u0020or\u0020OverflowMenu\u0029.",
             "url": "classes/Discord-Builders-Components-Section.html#property_accessory"
         },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2",
+            "name": "SectionV2",
+            "summary": "Section\u0020v2\u0020components\u0020allow\u0020you\u0020to\u0020define\u0020up\u0020to\u00203\u0020text\u0020display\u0020components\u0020with\u0020an\u0020optional\nthumbnail\u0020on\u0020the\u0020left\u0020side\u0020and\u0020an\u0020optional\u0020thumbnail,\u0020button,\u0020or\u0020overflow\u0020menu\u0020on\u0020the\u0020right\u0020side.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003Anew\u0028\u0029",
+            "name": "new",
+            "summary": "Creates\u0020a\u0020new\u0020section\u0020v2.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#method_new"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003AaddComponent\u0028\u0029",
+            "name": "addComponent",
+            "summary": "Adds\u0020a\u0020text\u0020display\u0020component\u0020to\u0020the\u0020section.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#method_addComponent"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003AsetLeadingAccessory\u0028\u0029",
+            "name": "setLeadingAccessory",
+            "summary": "Sets\u0020the\u0020leading\u0020accessory,\u0020shown\u0020before\u0020the\u0020text.\u0020Only\u0020a\u0020Thumbnail\u0020is\u0020allowed.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#method_setLeadingAccessory"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003AsetTrailingAccessory\u0028\u0029",
+            "name": "setTrailingAccessory",
+            "summary": "Sets\u0020the\u0020trailing\u0020accessory,\u0020shown\u0020after\u0020the\u0020text.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#method_setTrailingAccessory"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003AgetComponents\u0028\u0029",
+            "name": "getComponents",
+            "summary": "Returns\u0020all\u0020the\u0020text\u0020components\u0020in\u0020the\u0020section.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#method_getComponents"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003AgetLeadingAccessory\u0028\u0029",
+            "name": "getLeadingAccessory",
+            "summary": "Returns\u0020the\u0020leading\u0020accessory,\u0020or\u0020null\u0020if\u0020not\u0020set.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#method_getLeadingAccessory"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003AgetTrailingAccessory\u0028\u0029",
+            "name": "getTrailingAccessory",
+            "summary": "Returns\u0020the\u0020trailing\u0020accessory,\u0020or\u0020null\u0020if\u0020not\u0020set.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#method_getTrailingAccessory"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003AgetAccessories\u0028\u0029",
+            "name": "getAccessories",
+            "summary": "Returns\u0020the\u0020accessories\u0020that\u0020are\u0020set,\u0020leading\u0020first.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#method_getAccessories"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003AjsonSerialize\u0028\u0029",
+            "name": "jsonSerialize",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#method_jsonSerialize"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003AUSAGE",
+            "name": "USAGE",
+            "summary": "",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#constant_USAGE"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003A\u0024type",
+            "name": "type",
+            "summary": "Component\u0020type.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#property_type"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003A\u0024components",
+            "name": "components",
+            "summary": "Array\u0020of\u0020text\u0020display\u0020components.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#property_components"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003A\u0024leading_accessory",
+            "name": "leading_accessory",
+            "summary": "Leading\u0020accessory\u0020component\u0020\u0028Thumbnail\u0029.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#property_leading_accessory"
+        },                {
+            "fqsen": "\\Discord\\Builders\\Components\\SectionV2\u003A\u003A\u0024trailing_accessory",
+            "name": "trailing_accessory",
+            "summary": "Trailing\u0020accessory\u0020component\u0020\u0028Thumbnail,\u0020Button,\u0020or\u0020OverflowMenu\u0029.",
+            "url": "classes/Discord-Builders-Components-SectionV2.html#property_trailing_accessory"
+        },                {
             "fqsen": "\\Discord\\Builders\\Components\\SelectMenu",
             "name": "SelectMenu",
             "summary": "Select\u0020menus\u0020are\u0020interactive\u0020components\u0020that\u0020allow\u0020users\u0020to\u0020select\u0020one\u0020or\nmore\u0020options\u0020from\u0020a\u0020dropdown\u0020list\u0020in\u0020messages.",
@@ -3250,6 +3330,11 @@ Search.appendIndex(
             "name": "containsOverflowMenu",
             "summary": "Finds\u0020an\u0020overflow\u0020menu\u0020in\u0020a\u0020builder\u0020tree\u0020or\u0020a\u0020hydrated\u0020message\u0020payload.",
             "url": "classes/Discord-Builders-MessageBuilder.html#method_containsOverflowMenu"
+        },                {
+            "fqsen": "\\Discord\\Builders\\MessageBuilder\u003A\u003AsectionAccessories\u0028\u0029",
+            "name": "sectionAccessories",
+            "summary": "Returns\u0020the\u0020accessories\u0020of\u0020a\u0020Section\u0020\u0028v1\u0029\u0020or\u0020Section\u0020v2,\u0020keyed\u0020by\u0020their\u0020payload\u0020field.",
+            "url": "classes/Discord-Builders-MessageBuilder.html#method_sectionAccessories"
         },                {
             "fqsen": "\\Discord\\Builders\\MessageBuilder\u003A\u003AcollapsibleChildren\u0028\u0029",
             "name": "collapsibleChildren",
@@ -9950,6 +10035,31 @@ Search.appendIndex(
             "name": "fillable",
             "summary": "",
             "url": "classes/Discord-Parts-Channel-Message-Section.html#property_fillable"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\SectionV2",
+            "name": "SectionV2",
+            "summary": "A\u0020Section\u0020v2\u0020displays\u0020one\u0020to\u0020three\u0020text\u0020components\u0020with\u0020an\u0020optional\u0020leading\u0020thumbnail\nand\u0020an\u0020optional\u0020trailing\u0020thumbnail,\u0020button,\u0020or\u0020overflow\u0020menu.",
+            "url": "classes/Discord-Parts-Channel-Message-SectionV2.html"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\SectionV2\u003A\u003AgetLeadingAccessoryAttribute\u0028\u0029",
+            "name": "getLeadingAccessoryAttribute",
+            "summary": "",
+            "url": "classes/Discord-Parts-Channel-Message-SectionV2.html#method_getLeadingAccessoryAttribute"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\SectionV2\u003A\u003AgetTrailingAccessoryAttribute\u0028\u0029",
+            "name": "getTrailingAccessoryAttribute",
+            "summary": "",
+            "url": "classes/Discord-Parts-Channel-Message-SectionV2.html#method_getTrailingAccessoryAttribute"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\SectionV2\u003A\u003AaccessoryPart\u0028\u0029",
+            "name": "accessoryPart",
+            "summary": "Hydrates\u0020an\u0020accessory\u0020into\u0020its\u0020typed\u0020component\u0020part.",
+            "url": "classes/Discord-Parts-Channel-Message-SectionV2.html#method_accessoryPart"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Message\\SectionV2\u003A\u003A\u0024fillable",
+            "name": "fillable",
+            "summary": "",
+            "url": "classes/Discord-Parts-Channel-Message-SectionV2.html#property_fillable"
         },                {
             "fqsen": "\\Discord\\Parts\\Channel\\Message\\SelectMenu",
             "name": "SelectMenu",

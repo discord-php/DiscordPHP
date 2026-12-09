@@ -286,6 +286,44 @@ assembling the message or modal.</p>
 
     </section>
 
+            <section class="section " id="sectionv2">
+            <h2><code>SectionV2</code>
+</h2>
+
+            
+    <p><code>SectionV2</code>
+ (component type 29) shows one to three Text Displays with two
+optional accessories. The leading accessory sits before the text and accepts a
+<code>Thumbnail</code>
+. The trailing accessory sits after the text and accepts a
+<code>Thumbnail</code>
+, <code>Button</code>
+, or <code>OverflowMenu</code>
+. Sections require a Components V2
+message.</p>
+
+            <pre><code class="language-php">$section = SectionV2::new()
+    -&gt;addComponent(&#039;## Bulbasaur&#039;)
+    -&gt;addComponent(&#039;Grass / Poison&#039;)
+    -&gt;setLeadingAccessory(Thumbnail::new(&#039;https://example.com/bulbasaur.png&#039;))
+    -&gt;setTrailingAccessory(Button::new(Button::STYLE_SECONDARY, &#039;dex_1&#039;)-&gt;setLabel(&#039;Details&#039;));
+
+$builder = MessageBuilder::new()-&gt;addComponent(Container::new()-&gt;addComponent($section));</code></pre>
+
+            
+    <p>The original <code>Section</code>
+ (type 9, with a single <code>accessory</code>
+) keeps working,
+but Discord is putting new section features on <code>SectionV2</code>
+ only. Received
+type 29 components hydrate as <code>Discord\Parts\Channel\Message\SectionV2</code>
+ with
+<code>leading_accessory</code>
+ and <code>trailing_accessory</code>
+ attributes.</p>
+
+    </section>
+
             <section class="section " id="actionrow">
             <h2><code>ActionRow</code>
 </h2>
