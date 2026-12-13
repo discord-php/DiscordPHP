@@ -362,6 +362,45 @@ class Thread extends Part implements Stringable
     }
 
     /**
+     * Checks the bot's cached permissions for editing this thread's `name`,
+     * `archived` or `auto_archive_duration`.
+     *
+     * Every such edit requires `SEND_MESSAGES_IN_THREADS`, and `MANAGE_THREADS`
+     * when the thread is locked. Other than unarchiving, the bot must also have
+     * `MANAGE_THREADS` or be the thread's creator.
+     *
+     * @link https://docs.discord.com/developers/topics/threads#editing-deleting-threads
+     *
+     * @param bool $unarchive Whether the edit only sets `archived` to `false`.
+     *
+     * @return NoPermissionsException|null The error to reject with, or null if the edit is allowed or permissions are unknown.
+     */
+    protected function checkEditPermissions(bool $unarchive = false): ?NoPermissionsException
+    {
+        if (! $botperms = $this->getBotPermissions()) {
+            return null;
+        }
+
+        if (! $botperms->send_messages_in_threads) {
+            return new NoPermissionsException('The bot is missing the SEND_MESSAGES_IN_THREADS permission to edit this thread.');
+        }
+
+        if ($botperms->manage_threads) {
+            return null;
+        }
+
+        if ($this->locked) {
+            return new NoPermissionsException('The bot is missing the MANAGE_THREADS permission to edit this locked thread.');
+        }
+
+        if (! $unarchive && $this->owner_id !== $this->discord->id) {
+            return new NoPermissionsException('The bot is missing the MANAGE_THREADS permission to edit a thread it did not create.');
+        }
+
+        return null;
+    }
+
+    /**
      * Rename the thread.
      *
      * @param string      $name   New thread name.
@@ -374,6 +413,10 @@ class Thread extends Part implements Stringable
         $headers = [];
         if (isset($reason)) {
             $headers['X-Audit-Log-Reason'] = $reason;
+        }
+
+        if ($error = $this->checkEditPermissions()) {
+            return reject($error);
         }
 
         return $this->http->patch(Endpoint::bind(Endpoint::THREAD, $this->id), ['name' => $name], $headers)
@@ -398,6 +441,10 @@ class Thread extends Part implements Stringable
             $headers['X-Audit-Log-Reason'] = $reason;
         }
 
+        if ($error = $this->checkEditPermissions()) {
+            return reject($error);
+        }
+
         return $this->http->patch(Endpoint::bind(Endpoint::THREAD, $this->id), ['archived' => true], $headers)
             ->then(function ($response) {
                 $this->archived = $response->thread_metadata->archived;
@@ -418,6 +465,10 @@ class Thread extends Part implements Stringable
         $headers = [];
         if (isset($reason)) {
             $headers['X-Audit-Log-Reason'] = $reason;
+        }
+
+        if ($error = $this->checkEditPermissions(true)) {
+            return reject($error);
         }
 
         return $this->http->patch(Endpoint::bind(Endpoint::THREAD, $this->id), ['archived' => false], $headers)
@@ -441,6 +492,10 @@ class Thread extends Part implements Stringable
         $headers = [];
         if (isset($reason)) {
             $headers['X-Audit-Log-Reason'] = $reason;
+        }
+
+        if ($error = $this->checkEditPermissions()) {
+            return reject($error);
         }
 
         return $this->http->patch(Endpoint::bind(Endpoint::THREAD, $this->id), ['auto_archive_duration' => $duration], $headers)
