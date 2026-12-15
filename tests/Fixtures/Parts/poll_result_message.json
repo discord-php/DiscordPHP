@@ -1,0 +1,51 @@
+{
+    "id": "1300000000000000046",
+    "channel_id": "290926798999357250",
+    "guild_id": "290926798626357250",
+    "author": {
+        "id": "53908099506183680",
+        "username": "Mason",
+        "discriminator": "0",
+        "global_name": "Mason",
+        "avatar": "a_bab14f271d565501444b2ca3be944b25",
+        "public_flags": 131141
+    },
+    "content": "",
+    "timestamp": "2026-12-14T18:00:00.000000+00:00",
+    "edited_timestamp": null,
+    "tts": false,
+    "mention_everyone": false,
+    "mentions": [
+        {
+            "id": "53908099506183680",
+            "username": "Mason",
+            "discriminator": "0",
+            "global_name": "Mason",
+            "avatar": "a_bab14f271d565501444b2ca3be944b25",
+            "public_flags": 131141
+        }
+    ],
+    "mention_roles": [],
+    "attachments": [],
+    "embeds": [
+        {
+            "type": "poll_result",
+            "fields": [
+                {"name": "poll_question_text", "value": "Pizza or tacos?", "inline": false},
+                {"name": "victor_answer_votes", "value": "3", "inline": false},
+                {"name": "total_votes", "value": "5", "inline": false},
+                {"name": "victor_answer_id", "value": "1", "inline": false},
+                {"name": "victor_answer_text", "value": "Tacos", "inline": false}
+            ]
+        }
+    ],
+    "pinned": false,
+    "type": 46,
+    "flags": 0,
+    "message_reference": {
+        "type": 0,
+        "message_id": "1299999999999999999",
+        "channel_id": "290926798999357250",
+        "guild_id": "290926798626357250"
+    }
+}
