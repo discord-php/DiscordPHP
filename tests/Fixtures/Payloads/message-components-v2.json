@@ -1,0 +1,15 @@
+{
+    "components": [
+        {
+            "type": 17,
+            "components": [
+                {
+                    "type": 10,
+                    "content": "# DiscordPHP"
+                }
+            ],
+            "accent_color": 5793266
+        }
+    ],
+    "flags": 32768
+}

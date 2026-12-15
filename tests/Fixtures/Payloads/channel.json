@@ -1,0 +1,7 @@
+{
+    "name": "general",
+    "type": 0,
+    "topic": "Talk here",
+    "rate_limit_per_user": 5,
+    "nsfw": false
+}

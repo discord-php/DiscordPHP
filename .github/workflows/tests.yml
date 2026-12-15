@@ -1,8 +1,8 @@
 name: Tests
 
 # Runs on every push and pull request, without Discord: the tests answer requests with a mock HTTP
-# driver (getMockHttpDriver() in tests/functions.php), and the few that need the live test channel
-# skip themselves. unit.yml runs the whole suite against Discord, by hand, with the bot's secrets.
+# driver (getMockHttpDriver() in tests/functions.php) and check Discord's payload shapes from recorded
+# fixtures in tests/Fixtures.
 
 on:
   push:

@@ -37,11 +37,6 @@ final class WindowsPipeConnectorTest extends DiscordTestCase
     private array $connections = [];
     private ?IpcClient $client = null;
 
-    protected static function isLive(): bool
-    {
-        return false;
-    }
-
     protected function setUp(): void
     {
         $this->loop = new StreamSelectLoop();

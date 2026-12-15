@@ -1,0 +1,21 @@
+{
+    "id": "41771983423143936",
+    "name": "WE DEM BOYZZ!!!!!!",
+    "color": 3447003,
+    "colors": {
+        "primary_color": 3447003,
+        "secondary_color": null,
+        "tertiary_color": null
+    },
+    "hoist": true,
+    "icon": "cf3ced8600b777c9486c6a8d4ab9f8e4",
+    "unicode_emoji": null,
+    "position": 1,
+    "permissions": "66321471",
+    "managed": false,
+    "mentionable": false,
+    "tags": {
+        "bot_id": "1234"
+    },
+    "flags": 0
+}

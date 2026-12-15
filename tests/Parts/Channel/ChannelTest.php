@@ -12,248 +12,30 @@ declare(strict_types=1);
  * with this source code in the LICENSE.md file.
  */
 
-use Discord\Builders\MessageBuilder;
-use Discord\Discord;
-use Discord\Helpers\Collection;
 use Discord\Parts\Channel\Channel;
-use Discord\Parts\Channel\Message\Message;
-use Discord\Parts\Invite\Invite;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * @covers \Discord\Parts\Channel\Channel
  */
 final class ChannelTest extends DiscordTestCase
 {
-    /**
-     * @covers \Discord\Parts\Channel\Channel::pinMessage
-     * @covers \Discord\Parts\Channel\Channel::getPinnedMessages
-     */
-    public function testCanPinMessageAndGetPinnedMessage()
+    public static function channelKinds(): iterable
     {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->sendMessage('testing pin message')
-                ->then(
-                    fn (Message $message) => $this->channel()->pinMessage($message)
-                        ->then(fn () => $this->channel()->getPinnedMessages())
-                        ->then(function (Collection $messages) use ($message) {
-                            $this->assertGreaterThan(0, $messages->count());
-                            $this->assertTrue(in_array($message->id, $messages->map(fn ($message) => $message->id)->toArray()));
-                        })
-                )
-                ->then($resolve, $resolve);
-        });
+        yield 'text' => [Channel::TYPE_GUILD_TEXT, true, false];
+        yield 'voice' => [Channel::TYPE_GUILD_VOICE, true, true];
+        yield 'stage' => [Channel::TYPE_GUILD_STAGE_VOICE, true, true];
+        yield 'category' => [Channel::TYPE_GUILD_CATEGORY, false, false];
+        yield 'forum' => [Channel::TYPE_GUILD_FORUM, false, false];
     }
 
-    /**
-     * @covers \Discord\Parts\Channel\Channel::pinMessage
-     * @covers \Discord\Parts\Channel\Channel::unpinMessage
-     * @covers \Discord\Parts\Channel\Channel::getPinnedMessages
-     */
-    public function testCanPinAndUnpinMessageAndCheckItIsUnpinned()
+    #[DataProvider('channelKinds')]
+    public function testChannelKindFollowsItsType(int $type, bool $text, bool $voice): void
     {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->sendMessage('testing pin message')
-                ->then(
-                    fn (Message $message) => $this->channel()->pinMessage($message)
-                        ->then(fn () => $this->channel()->unpinMessage($message))
-                        ->then(fn () => $this->channel()->getPinnedMessages())
-                        ->then(fn (Collection $messages) => $this->assertFalse(in_array($message->id, $messages->map(fn ($message) => $message->id)->toArray())))
-                )
-                ->then($resolve, $resolve);
-        });
-    }
+        $channel = getMockDiscord()->getFactory()->part(Channel::class, ['id' => '1', 'guild_id' => '2', 'type' => $type], true);
 
-    /**
-     * @covers \Discord\Parts\Channel\Channel::getMessage
-     */
-    public function testCanGetMessage()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->sendMessage('testing get message')
-                ->then(
-                    fn (Message $message) => $this->channel()->messages->fetch($message->id)
-                        ->then(function (Message $getMessage) use ($message) {
-                            $this->assertEquals($getMessage->id, $message->id);
-                        })
-                )
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @doesNotPerformAssertions
-     * @covers \Discord\Parts\Channel\Channel::createInvitek
-     */
-    public function testCanCreateInvite()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->createInvite()
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @doesNotPerformAssertions
-     * @covers \Discord\Parts\Channel\Channel::deleteMessages
-     */
-    public function testCanDeleteMessagesWithZeroMessages()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->deleteMessages([])
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @doesNotPerformAssertions
-     * @covers \Discord\Parts\Channel\Channel::deleteMessages
-     */
-    public function testCanDeleteMessagesWithOneMessage()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->sendMessage('testing delete one message')
-                ->then(fn (Message $message) => $this->channel()->deleteMessages([$message]))
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @doesNotPerformAssertions
-     * @covers \Discord\Parts\Channel\Channel::deleteMessages
-     */
-    public function testCanDeleteMessagesWithMultipleMessages()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->sendMessage('testing delete 1/2 message')
-                ->then(fn (Message $m1) => $this->channel()->sendMessage('testing delete 2/2 message')
-                ->then(fn (Message $m2) => $this->channel()->deleteMessages([$m1, $m2])))
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @doesNotPerformAssertions
-     * @covers \Discord\Parts\Channel\Channel::limitDelete
-     */
-    public function testCanLimitDeleteMessages()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->limitDelete(5)
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @covers \Discord\Parts\Channel\Channel::getMessageHistory
-     */
-    public function testCanGetMessageHistory()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->getMessageHistory([])
-                ->then(function ($messages) {
-                    $this->assertInstanceOf(Collection::class, $messages);
-
-                    if ($messages->count() < 1) {
-                        $this->markTestSkipped('no messages were present when gettign message history - could not check if collection contained message objects.');
-
-                        return;
-                    }
-
-                    foreach ($messages as $message) {
-                        $this->assertInstanceOf(Message::class, $message);
-                    }
-                })
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @covers \Discord\Repository\Channel\InviteRepository::freshen
-     */
-    public function testCanGetInvites()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->invites->freshen()
-                ->then(function (Collection $invites) {
-                    $this->assertInstanceOf(Collection::class, $invites);
-
-                    if ($invites->count() < 1) {
-                        $this->markTestSkipped('no invites were present when getting invites - could not check if collection contained invite objects.');
-
-                        return;
-                    }
-
-                    foreach ($invites as $invite) {
-                        $this->assertInstanceOf(Invite::class, $invite);
-                    }
-                })
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @covers \Discord\Parts\Channel\Channel::editMessage
-     */
-    public function testCanEditMessageThroughChannel()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->sendMessage('testing edit through channel')
-                ->then(
-                    fn (Message $message) => $message->edit(MessageBuilder::new()->setContent('new content'))
-                    ->then(function (Message $updatedMessage) use ($message) {
-                        $this->assertEquals('new content', $updatedMessage->content);
-                        $this->assertEquals($message->id, $updatedMessage->id);
-                    })
-                )
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @covers \Discord\Parts\Channel\Channel::sendFile
-     */
-    public function testCanSendFile()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            // upload readme
-            $baseDir = dirname(dirname(dirname((new ReflectionClass(Discord::class))->getFileName())));
-            $this->channel()->sendMessage(MessageBuilder::new()->addFile($baseDir.DIRECTORY_SEPARATOR.'README.md'))
-                ->then(fn (Message $message) => $this->assertEquals(1, count($message->attachments)))
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @doesNotPerformAssertions
-     * @covers \Discord\Parts\Channel\Channel::broadcastTyping
-     */
-    public function testCanBroadcastTyping()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this->channel()->broadcastTyping()
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @covers \Discord\Parts\Channel\Channel::isTextBased
-     */
-    public function testTextChannelIsTextBased()
-    {
-        $this->assertTrue($this->channel()->isTextBased());
-    }
-
-    /**
-     * @covers \Discord\Parts\Channel\Channel::isVoiceBased
-     */
-    public function testVoiceChannelIsVoiceBased()
-    {
-        /**
-         * @var Channel
-         */
-        $vc = $this->channel()->guild->channels->filter(fn ($channel) => $channel->type === Channel::TYPE_GUILD_VOICE)->first();
-
-        $this->assertTrue($vc->isVoiceBased());
+        $this->assertSame($text, $channel->isTextBased());
+        $this->assertSame($voice, $channel->isVoiceBased());
     }
 
     public function testChannelPayloadReplacesPermissionOverwrites(): void

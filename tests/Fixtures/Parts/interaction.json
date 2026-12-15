@@ -1,0 +1,41 @@
+{
+    "id": "786008729715212338",
+    "application_id": "775799577604522054",
+    "type": 2,
+    "data": {
+        "id": "771825006014889984",
+        "name": "roll",
+        "type": 1,
+        "options": [
+            {"name": "sides", "type": 4, "value": 6}
+        ]
+    },
+    "guild_id": "290926798626357999",
+    "channel_id": "645027906669510667",
+    "member": {
+        "user": {
+            "id": "53908232506183680",
+            "username": "Mason",
+            "discriminator": "0",
+            "avatar": "a_d5efa99b3eeaa7dd43acca82f5692432",
+            "public_flags": 131141
+        },
+        "roles": ["539082325061836999"],
+        "premium_since": null,
+        "permissions": "2147483647",
+        "pending": false,
+        "nick": null,
+        "mute": false,
+        "joined_at": "2017-03-13T19:19:14.040000+00:00",
+        "deaf": false
+    },
+    "token": "A_UNIQUE_TOKEN",
+    "version": 1,
+    "app_permissions": "442368",
+    "locale": "en-US",
+    "guild_locale": "en-US",
+    "entitlements": [],
+    "authorizing_integration_owners": {"0": "290926798626357999"},
+    "context": 0,
+    "attachment_size_limit": 26214400
+}

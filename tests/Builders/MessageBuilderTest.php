@@ -12,52 +12,111 @@ declare(strict_types=1);
  * with this source code in the LICENSE.md file.
  */
 
+use Discord\Builders\ChannelBuilder;
+use Discord\Builders\CommandBuilder;
+use Discord\Builders\Components\ActionRow;
+use Discord\Builders\Components\Button;
+use Discord\Builders\Components\Container;
+use Discord\Builders\Components\Label;
+use Discord\Builders\Components\Option as SelectOption;
+use Discord\Builders\Components\StringSelect;
+use Discord\Builders\Components\TextDisplay;
+use Discord\Builders\Components\TextInput;
 use Discord\Builders\MessageBuilder;
+use Discord\Builders\ModalBuilder;
 use Discord\Discord;
+use Discord\Parts\Application\Command\Command;
+use Discord\Parts\Application\Command\Option;
+use Discord\Parts\Channel\Channel;
+use Discord\Parts\Channel\Message\Embed\Embed;
 use Discord\Parts\Channel\Message\Message;
 use Discord\Parts\Channel\Message\MessageReference;
+use PHPUnit\Framework\Attributes\DataProvider;
 
+/**
+ * Builders serialize to the request bodies Discord documents.
+ *
+ * Each case compares the whole body with a recorded payload in tests/Fixtures/Payloads, so a change
+ * to what DiscordPHP sends shows up as a fixture diff. Set DPHP_RECORD_PAYLOADS=1 to rewrite the
+ * fixtures after an intended change, and review the diff.
+ */
 final class MessageBuilderTest extends DiscordTestCase
 {
-    public function testSendMessageReplyAndForwardUsingMessageReference()
+    public static function builders(): iterable
     {
-        return wait(function (Discord $discord, $resolve) {
-            // Send an initial message
-            $this->channel()->sendMessage(MessageBuilder::new()->setContent('MessageBuilder integration test'))
-                ->then(function (Message $original) use ($resolve) {
-                    $this->assertInstanceOf(Message::class, $original);
+        yield 'message-with-embed-and-components' => [static function (Discord $discord) {
+            $embed = (new Embed($discord))
+                ->setTitle('Testing Embed')
+                ->setAuthor('DiscordPHP Bot')
+                ->setDescription('Embed Description')
+                ->setColor(0x00AAFF)
+                ->setURL('https://discordphp.org')
+                ->addField(['name' => 'Field 1', 'value' => 'Value 1', 'inline' => true])
+                ->addField(['name' => 'Field 2', 'value' => 'Value 2', 'inline' => false])
+                ->setFooter('Footer Value');
 
-                    $original->getDiscord()->getLogger()->debug('Send a reply using setMessageReference with default type');
+            return MessageBuilder::new()
+                ->setContent('hello')
+                ->setTts(false)
+                ->addEmbed($embed)
+                ->setAllowedMentions(['parse' => ['users']])
+                ->addComponent(ActionRow::new()->addComponent(Button::new(Button::STYLE_PRIMARY, 'ok')->setLabel('OK')));
+        }];
 
-                    $replyBuilder = MessageBuilder::new()
-                        ->setContent('Reply to message')
-                        ->setMessageReference($original, MessageReference::TYPE_DEFAULT, false);
+        yield 'message-reply' => [static fn (Discord $discord) => MessageBuilder::new()
+            ->setContent('Reply to message')
+            ->setMessageReference(self::original($discord), MessageReference::TYPE_DEFAULT, false)];
 
-                    $original->getDiscord()->getLogger()->debug('Reply: '.json_encode($replyBuilder));
+        yield 'message-forward' => [static fn (Discord $discord) => MessageBuilder::new()
+            ->setContent('Dropped: a forward carries only its reference')
+            ->setMessageReference(self::original($discord), MessageReference::TYPE_FORWARD, false)];
 
-                    $this->channel()->sendMessage($replyBuilder)
-                        ->then(function (Message $reply) use ($original, $resolve) {
-                            $this->assertNotNull($reply->message_reference);
-                            $this->assertSame($original->id, $reply->message_reference->message_id);
-                            $this->assertSame(MessageReference::TYPE_DEFAULT, $reply->message_reference->type);
+        yield 'message-components-v2' => [static fn () => MessageBuilder::new()
+            ->setFlags(Message::FLAG_IS_COMPONENTS_V2)
+            ->addComponent(Container::new()->setAccentColor(0x5865F2)->addComponent(TextDisplay::new('# DiscordPHP')))];
 
-                            $original->getDiscord()->getLogger()->debug('Send a forward using setMessageReference with forward type');
-                            $forwardBuilder = MessageBuilder::new()
-                                ->setContent('Forward of message') // Should be dropped
-                                ->setMessageReference($original, MessageReference::TYPE_FORWARD, false);
+        yield 'slash-command' => [static fn (Discord $discord) => CommandBuilder::new()
+            ->setName('roll')
+            ->setDescription('Roll some dice')
+            ->addOption((new Option($discord))
+                ->setType(Option::INTEGER)
+                ->setName('sides')
+                ->setDescription('How many sides')
+                ->setRequired(true)
+                ->setMinValue(2)
+                ->setMaxValue(100))];
 
-                            $original->getDiscord()->getLogger()->debug('Forward: '.json_encode($forwardBuilder));
+        yield 'user-command' => [static fn () => CommandBuilder::new()->setType(Command::USER)->setName('Inspect')];
 
-                            $this->channel()->sendMessage($forwardBuilder)
-                                ->then(function (Message $forward) use ($original, $resolve) {
-                                    $this->assertNotNull($forward->message_reference);
-                                    $this->assertSame($original->id, $forward->message_reference->message_id);
-                                    $this->assertSame(MessageReference::TYPE_FORWARD, $forward->message_reference->type);
+        yield 'modal' => [static fn () => ModalBuilder::new('Feedback', 'feedback', [
+            Label::new('Your name', TextInput::new(null, TextInput::STYLE_SHORT, 'name')->setRequired(true)),
+            Label::new('Rating', StringSelect::new('rating')->addOption(SelectOption::new('Good', 'good'))->addOption(SelectOption::new('Bad', 'bad'))),
+        ])];
 
-                                    $resolve(true);
-                                }, $resolve);
-                        }, $resolve);
-                }, $resolve);
-        }, 15);
+        yield 'channel' => [static fn () => ChannelBuilder::new('general')
+            ->setType(Channel::TYPE_GUILD_TEXT)
+            ->setTopic('Talk here')
+            ->setRateLimitPerUser(5)
+            ->setNsfw(false)];
+    }
+
+    #[DataProvider('builders')]
+    public function testBuilderSerializesToTheRecordedPayload(callable $build): void
+    {
+        $name = $this->dataName();
+        $path = __DIR__.'/../Fixtures/Payloads/'.$name.'.json';
+        $actual = json_decode(json_encode($build(getMockDiscord()), JSON_THROW_ON_ERROR), true);
+
+        if (getenv('DPHP_RECORD_PAYLOADS')) {
+            file_put_contents($path, json_encode($actual, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE).PHP_EOL);
+        }
+
+        $this->assertFileExists($path, "Record the payload with DPHP_RECORD_PAYLOADS=1 and review it.");
+        $this->assertSame(json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR), $actual);
+    }
+
+    private static function original(Discord $discord): Message
+    {
+        return $discord->getFactory()->part(Message::class, ['id' => '1', 'channel_id' => '2', 'guild_id' => '3'], true);
     }
 }

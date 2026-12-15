@@ -19,11 +19,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /** @SuppressWarnings(PHPMD.StaticAccess) Tests the stateless wire encoder. */
 final class FrameDecoderTest extends DiscordTestCase
 {
-    protected static function isLive(): bool
-    {
-        return false;
-    }
-
     public function testFragmentedAndCoalescedFrames(): void
     {
         $frame = FrameDecoder::encode(1, '{"cmd":"DISPATCH","evt":"READY"}');

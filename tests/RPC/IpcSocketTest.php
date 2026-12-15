@@ -32,11 +32,6 @@ final class IpcSocketTest extends DiscordTestCase
     private ?\Closure $respond = null;
     private array $frames = [];
 
-    protected static function isLive(): bool
-    {
-        return false;
-    }
-
     protected function setUp(): void
     {
         if (! in_array('unix', stream_get_transports(), true)) {

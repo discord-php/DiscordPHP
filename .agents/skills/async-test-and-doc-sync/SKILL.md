@@ -47,7 +47,7 @@ Tests and docs in this repo are not afterthoughts. They form a contract surface:
 
 - PHPDoc `@property` and `@property-read` annotations on parts are how IDEs and users discover magic properties. If code adds a fillable field or getter mutator without updating the docblock, the property is effectively invisible to consumers.
 - Unit tests extend `DiscordTestCase`; use `$this->getMockBuilder()` for isolated class dependencies and `getMockDiscord()` when a lightweight real client is needed.
-- Integration tests extending `DiscordTestCase` prove that async flows work against real Discord infrastructure. These require environment variables and a live bot token.
+- Shape tests check Discord's payloads offline: recorded fixtures go into Parts, and builders serialize to recorded request bodies. Nothing in the suite needs a bot token.
 - Guide pages in `guide/` and Gatsby pages in `docs/` describe recommended patterns. They should only change when public behavior or preferred usage actually changes — not for internal refactors.
 
 If a change touches public behavior but skips one of these surfaces, the contract is incomplete.
@@ -64,15 +64,16 @@ All unit-test classes must extend `DiscordTestCase`, including tests for logic i
 - part attribute hydration from raw arrays using `getMockDiscord()`
 - serialization shape from `jsonSerialize()` on builders
 
-Use `$this->getMockBuilder()` for isolated class dependencies and `getMockDiscord()` when a lightweight real client is needed. `DiscordTestCase` supplies the shared test lifecycle and skips cleanly when Discord integration is unavailable.
+Use `$this->getMockBuilder()` for isolated class dependencies and `getMockDiscord()` when a lightweight real client is needed. `DiscordTestCase` supplies the shared test lifecycle.
 
 Example: `tests/Builders/ModalBuilderTest.php` uses `$this->expectException(\LogicException::class)` and `str_repeat('a', 101)` to verify title length validation.
 
-### Integration tests
+### Shape tests, not live tests
 
-Use `wait()` and return the `wait()` call when the test must interact with real Discord infrastructure — sending/editing/deleting messages, pinning, creating invites, fetching message history, verifying embed hydration, or testing repository `fetch()`/`freshen()` against live API.
+The suite never talks to Discord. Discord's behaviour changes rarely and mostly with API versions; what the suite guards is the shape of the data and DiscordPHP's own logic.
 
-These tests require `DISCORD_TOKEN`, `TEST_CHANNEL`, and `TEST_CHANNEL_NAME` in `.env` or environment. `DiscordSingleton` shares a single connected client across the suite. Reach the live channel only through `$this->channel()`: it skips the test when there is no token, so the rest of the class still runs offline. A test that needs Discord some other way should check `self::isLive()` and skip itself.
+- Inbound shape: add a payload as Discord sends it to `tests/Fixtures/Parts/` and a row to `tests/Parts/PartShapeTest.php` naming the type each field reads as. The test checks that the Part keeps every field, casts it, survives a partial payload, and serializes it back.
+- Outbound shape: add a builder case to `tests/Builders/MessageBuilderTest.php`, run it once with `DPHP_RECORD_PAYLOADS=1` to record `tests/Fixtures/Payloads/<case>.json`, and review the recorded body against Discord's docs.
 
 A test that sends a request should not need Discord at all: set `getMockHttpDriver()` on a `getMockDiscord()` client and assert on the requests it records, as `tests/Parts/Guild/GuildRequestsTest.php` does. Those run in CI on every push and pull request (`.github/workflows/tests.yml`).
 
@@ -111,24 +112,21 @@ function wait(callable $callback, float $timeout = TIMEOUT, ?callable $timeoutFn
 
 It works by scheduling `$callback` on the ReactPHP loop via `futureTick()`, passing a `$resolve` callable that stops the loop and captures the result, adding a timeout timer (default 10s), running the loop synchronously, and re-throwing any captured exception after loop stops.
 
-### Common assertion patterns in integration tests
+### Common assertion patterns
 
-**Promise chain with assertion then resolve:**
+**Promise chain against a mock driver, with assertion then resolve:**
 
 ```php
 return wait(function (Discord $discord, $resolve) {
-    $this->channel()->sendMessage('test content')
-        ->then(fn (Message $m) => $this->assertEquals('test content', $m->content))
+    $mock = getMockDiscord();
+    $driver = getMockHttpDriver(fn () => null);
+    $mock->getHttpClient()->setDriver($driver);
+    $message = $mock->getFactory()->part(Message::class, ['id' => '1', 'channel_id' => '2'], true);
+
+    $message->react('🔥')
+        ->then(fn () => $this->assertSame('PUT', $driver->requests[0]['method']))
         ->then($resolve, $resolve);
 });
-```
-
-**Custom timeout with fallback:**
-
-```php
-return wait(function (Discord $discord, $resolve) {
-    // ... async work ...
-}, 10, fn () => $this->markTestIncomplete('Hit rate limit.'));
 ```
 
 Key rules:
@@ -211,9 +209,9 @@ Docs should **not** change when:
 | Compare with Discord's live OpenAPI description | `composer openapi` |
 | Docs site build | `cd docs && yarn install && yarn build` |
 
-### Integration test environment
+### Test environment
 
-Integration tests require `.env` or shell variables: `DISCORD_TOKEN` (bot token), `TEST_CHANNEL` (channel ID), `TEST_CHANNEL_NAME` (channel name). When absent, `DiscordSingleton` falls back to `getMockDiscord()`, the tests that use `$this->channel()` skip, and every other test runs.
+The suite needs no token or channel. `DiscordSingleton` always hands `wait()` an offline `getMockDiscord()` client.
 
 ### Running subsets
 

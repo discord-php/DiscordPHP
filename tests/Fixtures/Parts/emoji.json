@@ -1,0 +1,16 @@
+{
+    "id": "41771983429993937",
+    "name": "LUL",
+    "roles": ["41771983429993000", "41771983429993111"],
+    "user": {
+        "username": "Luigi",
+        "discriminator": "0",
+        "id": "53908099506183680",
+        "avatar": "a_bab14f271d565501444b2ca3be944b25",
+        "public_flags": 131141
+    },
+    "require_colons": true,
+    "managed": false,
+    "animated": false,
+    "available": true
+}
