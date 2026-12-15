@@ -6,6 +6,5 @@
         "channel_id": "2",
         "guild_id": "3",
         "fail_if_not_exists": false
-    },
-    "components": []
+    }
 }

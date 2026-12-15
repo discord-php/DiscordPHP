@@ -164,6 +164,17 @@ class MessageBuilder extends Builder implements JsonSerializable
      *
      * @return static
      */
+    /**
+     * Creates a new message builder.
+     *
+     * Components start unset, so a message or edit leaves them out of the request unless they are
+     * added, or cleared on purpose with `setComponents([])`.
+     */
+    public function __construct()
+    {
+        $this->components = null;
+    }
+
     public static function new(): static
     {
         return new static();
