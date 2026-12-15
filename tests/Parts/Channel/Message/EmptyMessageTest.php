@@ -40,5 +40,4 @@ final class EmptyMessageTest extends DiscordTestCase
         $this->assertNull($starter->referenced_message);
         $this->assertSame($original, $channel->messages->get('id', $original->id));
     }
-
 }

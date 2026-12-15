@@ -111,7 +111,7 @@ final class MessageBuilderTest extends DiscordTestCase
             file_put_contents($path, json_encode($actual, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE).PHP_EOL);
         }
 
-        $this->assertFileExists($path, "Record the payload with DPHP_RECORD_PAYLOADS=1 and review it.");
+        $this->assertFileExists($path, 'Record the payload with DPHP_RECORD_PAYLOADS=1 and review it.');
         $this->assertSame(json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR), $actual);
     }
 
