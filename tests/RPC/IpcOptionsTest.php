@@ -18,11 +18,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /** @SuppressWarnings(PHPMD.StaticAccess) Tests the stateless local-path discovery API. */
 final class IpcOptionsTest extends DiscordTestCase
 {
-    protected static function isLive(): bool
-    {
-        return false;
-    }
-
     public function testDefaultsAndOverridesPreserveTypesAndValues(): void
     {
         $defaults = (new IpcOptions())->values();

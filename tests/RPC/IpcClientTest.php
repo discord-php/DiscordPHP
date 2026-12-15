@@ -44,11 +44,6 @@ final class IpcClientTest extends DiscordTestCase
     private IpcClient $client;
     private FakeRpcConnection $connection;
 
-    protected static function isLive(): bool
-    {
-        return false;
-    }
-
     protected function setUp(): void
     {
         $this->ticks = $this->timers = $this->paths = [];

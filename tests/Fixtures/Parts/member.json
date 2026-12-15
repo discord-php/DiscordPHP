@@ -1,0 +1,21 @@
+{
+    "user": {
+        "id": "80351110224678912",
+        "username": "Nelly",
+        "discriminator": "0",
+        "global_name": "Nelly",
+        "avatar": "8342729096ea3675442027381ff50dfe"
+    },
+    "nick": "NOT API SUPPORT",
+    "avatar": null,
+    "banner": null,
+    "roles": ["41771983423143936"],
+    "joined_at": "2015-04-26T06:26:56.936000+00:00",
+    "premium_since": null,
+    "deaf": false,
+    "mute": false,
+    "flags": 0,
+    "pending": false,
+    "communication_disabled_until": null,
+    "guild_id": "197038439483310086"
+}

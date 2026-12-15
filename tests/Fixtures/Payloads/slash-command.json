@@ -1,0 +1,24 @@
+{
+    "name": "roll",
+    "description": "Roll some dice",
+    "type": 1,
+    "options": [
+        {
+            "type": 4,
+            "name": "sides",
+            "name_localizations": null,
+            "description": "How many sides",
+            "description_localizations": null,
+            "required": true,
+            "choices": [],
+            "options": [],
+            "channel_types": null,
+            "min_value": 2,
+            "max_value": 100,
+            "min_length": null,
+            "max_length": null,
+            "autocomplete": null,
+            "file_types": null
+        }
+    ]
+}

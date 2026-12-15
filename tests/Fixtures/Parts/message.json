@@ -1,0 +1,75 @@
+{
+    "id": "334385199974967042",
+    "channel_id": "290926798999357250",
+    "author": {
+        "id": "53908099506183680",
+        "username": "Mason",
+        "discriminator": "0",
+        "global_name": "Mason",
+        "avatar": "a_bab14f271d565501444b2ca3be944b25",
+        "public_flags": 131141
+    },
+    "content": "Supa Hot",
+    "timestamp": "2017-07-11T17:27:07.299000+00:00",
+    "edited_timestamp": null,
+    "tts": false,
+    "mention_everyone": false,
+    "mentions": [],
+    "mention_roles": [],
+    "attachments": [
+        {
+            "id": "1",
+            "filename": "readme.txt",
+            "size": 12,
+            "url": "https://cdn.discordapp.com/attachments/1/1/readme.txt",
+            "proxy_url": "https://media.discordapp.net/attachments/1/1/readme.txt",
+            "content_type": "text/plain"
+        }
+    ],
+    "embeds": [
+        {
+            "type": "rich",
+            "title": "Testing Embed",
+            "description": "Embed Description",
+            "color": 43775,
+            "author": {
+                "name": "DiscordPHP Bot"
+            },
+            "footer": {
+                "text": "Footer Value"
+            },
+            "fields": [
+                {"name": "Field 1", "value": "Value 1", "inline": true},
+                {"name": "Field 2", "value": "Value 2", "inline": false}
+            ]
+        }
+    ],
+    "reactions": [
+        {
+            "count": 1,
+            "count_details": {"burst": 0, "normal": 1},
+            "me": false,
+            "me_burst": false,
+            "emoji": {"id": null, "name": "🔥"},
+            "burst_colors": []
+        }
+    ],
+    "nonce": "1234567890",
+    "pinned": false,
+    "type": 19,
+    "flags": 0,
+    "message_reference": {
+        "type": 0,
+        "message_id": "306588351130107906",
+        "channel_id": "290926798999357250",
+        "guild_id": "290926798626357250"
+    },
+    "components": [
+        {
+            "type": 1,
+            "components": [
+                {"type": 2, "style": 1, "label": "OK", "custom_id": "ok"}
+            ]
+        }
+    ]
+}

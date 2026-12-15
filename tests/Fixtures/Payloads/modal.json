@@ -1,0 +1,37 @@
+{
+    "type": 9,
+    "data": {
+        "custom_id": "feedback",
+        "title": "Feedback",
+        "components": [
+            {
+                "type": 18,
+                "label": "Your name",
+                "component": {
+                    "type": 4,
+                    "custom_id": "name",
+                    "style": 1,
+                    "required": true
+                }
+            },
+            {
+                "type": 18,
+                "label": "Rating",
+                "component": {
+                    "type": 3,
+                    "custom_id": "rating",
+                    "options": [
+                        {
+                            "label": "Good",
+                            "value": "good"
+                        },
+                        {
+                            "label": "Bad",
+                            "value": "bad"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

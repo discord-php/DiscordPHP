@@ -35,7 +35,7 @@ use function React\Promise\reject;
  * @property      string         $id            The unique identifier of the role.
  * @property      string         $name          The name of the role.
  * @property      int            $color         (deprecated) Integer representation of hexadecimal color code.
- * @property      Colors         $colors        The role's colors.
+ * @property      ?Colors        $colors        The role's colors, or null on a partial role.
  * @property      bool           $hoist         If this role is pinned in the user listing
  * @property      ?string|null   $icon          The URL to the role icon.
  * @property-read string|null    $icon_hash     The icon hash for the role.
@@ -109,12 +109,16 @@ class Role extends Part implements Stringable
     /**
      * Gets the colors attribute.
      *
-     * @return Colors The role's colors.
+     * @return Colors|null The role's colors, or null on a partial role.
      *
      * @since 10.18.1
      */
-    protected function getColorsAttribute(): Colors
+    protected function getColorsAttribute(): ?Colors
     {
+        if (! isset($this->attributes['colors'])) {
+            return null;
+        }
+
         return $this->createOf(Colors::class, $this->attributes['colors']);
     }
 
@@ -127,7 +131,7 @@ class Role extends Part implements Stringable
      */
     protected function getPermissionsAttribute(): RolePermission
     {
-        return $this->createOf(RolePermission::class, ['bitwise' => $this->attributes['permissions']]);
+        return $this->createOf(RolePermission::class, ['bitwise' => $this->attributes['permissions'] ?? 0]);
     }
 
     /**

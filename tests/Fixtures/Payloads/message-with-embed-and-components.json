@@ -1,0 +1,52 @@
+{
+    "content": "hello",
+    "tts": false,
+    "embeds": [
+        {
+            "title": "Testing Embed",
+            "author": {
+                "name": "DiscordPHP Bot",
+                "url": null,
+                "icon_url": null,
+                "proxy_icon_url": null
+            },
+            "description": "Embed Description",
+            "color": 43775,
+            "url": "https://discordphp.org",
+            "fields": [
+                {
+                    "name": "Field 1",
+                    "value": "Value 1",
+                    "inline": true
+                },
+                {
+                    "name": "Field 2",
+                    "value": "Value 2",
+                    "inline": false
+                }
+            ],
+            "footer": {
+                "text": "Footer Value",
+                "icon_url": null
+            }
+        }
+    ],
+    "allowed_mentions": {
+        "parse": [
+            "users"
+        ]
+    },
+    "components": [
+        {
+            "type": 1,
+            "components": [
+                {
+                    "type": 2,
+                    "style": 1,
+                    "label": "OK",
+                    "custom_id": "ok"
+                }
+            ]
+        }
+    ]
+}

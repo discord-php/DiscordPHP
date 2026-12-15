@@ -1,0 +1,27 @@
+{
+    "id": "80351110224678912",
+    "username": "Nelly",
+    "discriminator": "0",
+    "global_name": "Nelly",
+    "avatar": "8342729096ea3675442027381ff50dfe",
+    "bot": false,
+    "system": false,
+    "mfa_enabled": true,
+    "banner": "06c16474723fe537c283b8efa61a30c8",
+    "accent_color": 16711680,
+    "locale": "en-US",
+    "verified": true,
+    "flags": 64,
+    "premium_type": 1,
+    "public_flags": 64,
+    "avatar_decoration_data": {
+        "asset": "a_fed43ab12698df65902ba06727e20c0e",
+        "sku_id": "1144058844004233369"
+    },
+    "primary_guild": {
+        "identity_guild_id": "1234647491267808778",
+        "identity_enabled": true,
+        "tag": "DISC",
+        "badge": "7d1734ae5a615e82bc7a4033b98fade8"
+    }
+}

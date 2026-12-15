@@ -14,72 +14,57 @@ declare(strict_types=1);
 
 use Discord\Discord;
 use Discord\Parts\Channel\Message\Message;
+use PHPUnit\Framework\Attributes\DataProvider;
 
+/**
+ * The reaction routes DiscordPHP builds, answered by a mock driver instead of Discord.
+ */
 final class RemoveReactionTest extends DiscordTestCase
 {
-    /**
-     * @doesNotPerformAssertions
-     * @covers \Discord\Parts\Channel\Message\Message::deleteAllReactions
-     */
-    public function testDeleteAllReactions()
+    public static function reactionRequests(): iterable
+    {
+        yield 'react' => [fn (Message $m) => $m->react('🤪'), 'PUT', '/channels/2/messages/1/reactions/%F0%9F%A4%AA/@me'];
+        yield 'delete all' => [fn (Message $m) => $m->deleteAllReactions(), 'DELETE', '/channels/2/messages/1/reactions'];
+        yield 'delete own' => [fn (Message $m) => $m->deleteOwnReaction('🤪'), 'DELETE', '/channels/2/messages/1/reactions/%F0%9F%A4%AA/@me'];
+        yield 'delete user' => [fn (Message $m) => $m->deleteUserReaction('🤪', '99'), 'DELETE', '/channels/2/messages/1/reactions/%F0%9F%A4%AA/99'];
+        yield 'delete emoji' => [fn (Message $m) => $m->deleteEmojiReactions('🤪'), 'DELETE', '/channels/2/messages/1/reactions/%F0%9F%A4%AA'];
+    }
+
+    #[DataProvider('reactionRequests')]
+    public function testReactionRequestTargetsTheDocumentedRoute(callable $call, string $method, string $path)
+    {
+        return wait(function (Discord $discord, $resolve) use ($call, $method, $path) {
+            $mock = getMockDiscord();
+            $driver = getMockHttpDriver(fn () => null);
+            $mock->getHttpClient()->setDriver($driver);
+            $message = $mock->getFactory()->part(Message::class, ['id' => '1', 'channel_id' => '2'], true);
+
+            $call($message)
+                ->then(function () use ($driver, $method, $path) {
+                    $this->assertCount(1, $driver->requests);
+                    $this->assertSame($method, $driver->requests[0]['method']);
+                    $this->assertStringEndsWith($path, $driver->requests[0]['url']);
+                })
+                ->then($resolve, $resolve);
+        });
+    }
+
+    public function testDeletingAReactionWithoutAnEmojiIsRefusedBeforeAnyRequest()
     {
         return wait(function (Discord $discord, $resolve) {
-            $this
-                ->channel()
-                ->sendMessage('testing delete all reactions')
+            $mock = getMockDiscord();
+            $driver = getMockHttpDriver(fn () => null);
+            $mock->getHttpClient()->setDriver($driver);
+            $message = $mock->getFactory()->part(Message::class, ['id' => '1', 'channel_id' => '2'], true);
+
+            $message->deleteEmojiReactions(null)
                 ->then(
-                    fn (Message $message) => \React\Promise\all([$message->react('😝'), $message->react('🤪')])
-                        ->then(fn () => $message)
+                    fn () => $this->fail('An emoji is required.'),
+                    function (\Throwable $e) use ($driver) {
+                        $this->assertInstanceOf(\DomainException::class, $e);
+                        $this->assertSame([], $driver->requests);
+                    },
                 )
-                ->then(fn (Message $message) => $message->deleteAllReactions(Message::REACT_DELETE_ALL))
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @doesNotPerformAssertions
-     * @covers \Discord\Parts\Channel\Message\Message::deleteOwnReaction
-     */
-    public function testDeleteSelfReaction()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this
-                ->channel()
-                ->sendMessage('testing deleting self reaction')
-                ->then(fn (Message $message) => $message->react('🤪')->then(fn () => $message))
-                ->then(fn (Message $message) => $message->deleteOwnReaction('🤪'))
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @doesNotPerformAssertions
-     * @covers \Discord\Parts\Channel\Message\Message::deleteUserReaction
-     */
-    public function testDeleteReactionOfUser()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this
-                ->channel()
-                ->sendMessage('testing deleting reaction of user')
-                ->then(fn (Message $message) => $message->react('🤪')->then(fn () => $message))
-                ->then(fn (Message $message) => $message->deleteUserReaction('🤪', $discord->id))
-                ->then($resolve, $resolve);
-        });
-    }
-
-    /**
-     * @doesNotPerformAssertions
-     * @covers \Discord\Parts\Channel\Message\Message::deleteEmojiReactions
-     */
-    public function testDeleteAllReactionsForEmoji()
-    {
-        return wait(function (Discord $discord, $resolve) {
-            $this
-                ->channel()
-                ->sendMessage('testing deleting of single reaction')
-                ->then(fn (Message $message) => $message->react('🤪')->then(fn () => $message))
-                ->then(fn (Message $message) => $message->deleteEmojiReactions('🤪'))
                 ->then($resolve, $resolve);
         });
     }
