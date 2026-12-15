@@ -29,7 +29,7 @@ use Discord\Parts\Part;
  * @property int|null    $type               Type of reference (0 = DEFAULT, 1 = FORWARD).
  * @property string|null $message_id         ID of the originating message.
  * @property string|null $channel_id         ID of the originating message's channel.
- * @property string|null $guild_id           ID of the originating message's guild.
+ * @property string|null $guild_id           ID of the originating message's guild (also sent on poll result messages from a guild).
  * @property bool|null   $fail_if_not_exists Whether to error if the referenced message doesn't exist (default true).
  *
  * @property-read Message|null        $message The originating message.

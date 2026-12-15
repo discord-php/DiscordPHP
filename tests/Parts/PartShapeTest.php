@@ -18,6 +18,7 @@ use Discord\Helpers\CollectionInterface;
 use Discord\Parts\Channel\Channel;
 use Discord\Parts\Channel\Message\ActionRow;
 use Discord\Parts\Channel\Message\Attachment;
+use Discord\Parts\Channel\Message\Embed\EmbedPollResult;
 use Discord\Parts\Channel\Message\Embed\EmbedRich;
 use Discord\Parts\Channel\Message\Message;
 use Discord\Parts\Channel\Message\MessageReference;
@@ -105,6 +106,15 @@ final class PartShapeTest extends DiscordTestCase
             'components' => Collection::class.'<'.ActionRow::class.'>',
         ]];
 
+        // A poll result message (type 46) points back at the poll; guild_id is present when the poll is in a guild.
+        yield 'poll result message' => ['poll_result_message', Message::class, [
+            'id' => 'string', 'channel_id' => 'string', 'guild_id' => 'string', 'author' => User::class, 'content' => 'string',
+            'timestamp' => Carbon::class, 'edited_timestamp' => 'null', 'tts' => 'bool', 'mention_everyone' => 'bool',
+            'mentions' => Collection::class.'<'.User::class.'>', 'mention_roles' => Collection::class, 'attachments' => Collection::class,
+            'embeds' => Collection::class.'<'.EmbedPollResult::class.'>', 'pinned' => 'bool', 'type' => 'int', 'flags' => 'int',
+            'message_reference' => MessageReference::class,
+        ]];
+
         yield 'guild' => ['guild', Guild::class, [
             'id' => 'string', 'name' => 'string', 'icon' => 'string', 'splash' => 'null', 'discovery_splash' => 'null',
             'owner_id' => 'string', 'afk_channel_id' => 'null', 'afk_timeout' => 'int', 'widget_enabled' => 'bool',
@@ -179,6 +189,12 @@ final class PartShapeTest extends DiscordTestCase
         $this->assertTrue($message->embeds->first()->fields->first()->inline);
         $this->assertSame('ok', $message->components->first()->components->first()->custom_id);
         $this->assertSame(1, $message->reactions->first()->count);
+
+        $pollResult = self::part(Message::class, self::fixture('poll_result_message'));
+        $this->assertSame(Message::TYPE_POLL_RESULT, $pollResult->type);
+        $this->assertSame('1299999999999999999', $pollResult->message_reference->message_id);
+        $this->assertSame('290926798999357250', $pollResult->message_reference->channel_id);
+        $this->assertSame('290926798626357250', $pollResult->message_reference->guild_id);
 
         $role = self::part(Role::class, self::fixture('role'));
         $this->assertSame(66321471, (int) $role->permissions->bitwise);
