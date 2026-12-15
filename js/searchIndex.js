@@ -3168,7 +3168,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Builders\\ComponentsTrait\u003A\u003AsetComponents\u0028\u0029",
             "name": "setComponents",
-            "summary": "Sets\u0020the\u0020components\u0020of\u0020the\u0020builder.",
+            "summary": "Sets\u0020the\u0020components\u0020of\u0020the\u0020builder.\u0020An\u0020empty\u0020array\u0020or\u0020null\u0020clears\u0020them\u003A\u0020on\u0020a\u0020message\u0020edit,\nthat\u0020removes\u0020the\u0020message\u0027s\u0020existing\u0020components.",
             "url": "classes/Discord-Builders-ComponentsTrait.html#method_setComponents"
         },                {
             "fqsen": "\\Discord\\Builders\\ComponentsTrait\u003A\u003AaddComponents\u0028\u0029",
@@ -3183,7 +3183,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Builders\\ComponentsTrait\u003A\u003A\u0024components",
             "name": "components",
-            "summary": "Components\u0020of\u0020the\u0020builder.",
+            "summary": "Components\u0020of\u0020the\u0020builder.\u0020A\u0020builder\u0020may\u0020leave\u0020them\u0020unset\u0020\u0028null\u0029\u0020until\u0020one\u0020is\u0020added.",
             "url": "classes/Discord-Builders-ComponentsTrait.html#property_components"
         },                {
             "fqsen": "\\Discord\\Builders\\MessageBuilder",
@@ -3191,9 +3191,14 @@ Search.appendIndex(
             "summary": "Helper\u0020class\u0020used\u0020to\u0020build\u0020messages.",
             "url": "classes/Discord-Builders-MessageBuilder.html"
         },                {
+            "fqsen": "\\Discord\\Builders\\MessageBuilder\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "Creates\u0020a\u0020new\u0020message\u0020builder.",
+            "url": "classes/Discord-Builders-MessageBuilder.html#method___construct"
+        },                {
             "fqsen": "\\Discord\\Builders\\MessageBuilder\u003A\u003Anew\u0028\u0029",
             "name": "new",
-            "summary": "Creates\u0020a\u0020new\u0020message\u0020builder.",
+            "summary": "",
             "url": "classes/Discord-Builders-MessageBuilder.html#method_new"
         },                {
             "fqsen": "\\Discord\\Builders\\MessageBuilder\u003A\u003Acreate\u0028\u0029",
@@ -10410,6 +10415,11 @@ Search.appendIndex(
             "name": "removeMember",
             "summary": "Attempts\u0020to\u0020remove\u0020a\u0020user\u0020from\u0020the\u0020thread.",
             "url": "classes/Discord-Parts-Channel-Thread-Thread.html#method_removeMember"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Channel\\Thread\\Thread\u003A\u003AcheckEditPermissions\u0028\u0029",
+            "name": "checkEditPermissions",
+            "summary": "Checks\u0020the\u0020bot\u0027s\u0020cached\u0020permissions\u0020for\u0020editing\u0020this\u0020thread\u0027s\u0020\u0060name\u0060,\n\u0060archived\u0060\u0020or\u0020\u0060auto_archive_duration\u0060.",
+            "url": "classes/Discord-Parts-Channel-Thread-Thread.html#method_checkEditPermissions"
         },                {
             "fqsen": "\\Discord\\Parts\\Channel\\Thread\\Thread\u003A\u003Arename\u0028\u0029",
             "name": "rename",

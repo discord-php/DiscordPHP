@@ -330,9 +330,9 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Builders-ComponentsTrait.html#property_components">$components</a>
     <span>
-                        &nbsp;: array&lt;string|int, <a href="classes/Discord-Builders-Components-ComponentObject.html"><abbr title="\Discord\Builders\Components\ComponentObject">ComponentObject</abbr></a>&gt;            </span>
+                        &nbsp;: array&lt;string|int, <a href="classes/Discord-Builders-Components-ComponentObject.html"><abbr title="\Discord\Builders\Components\ComponentObject">ComponentObject</abbr></a>&gt;|null            </span>
 </dt>
-<dd>Components of the builder.</dd>
+<dd>Components of the builder. A builder may leave them unset (null) until one is added.</dd>
 
     </dl>
 
@@ -361,7 +361,8 @@
     <span>
                                 &nbsp;: self    </span>
 </dt>
-<dd>Sets the components of the builder.</dd>
+<dd>Sets the components of the builder. An empty array or null clears them: on a message edit,
+that removes the message&#039;s existing components.</dd>
 
     </dl>
 
@@ -398,12 +399,12 @@
 
     </aside>
 
-        <p class="phpdocumentor-summary">Components of the builder.</p>
+        <p class="phpdocumentor-summary">Components of the builder. A builder may leave them unset (null) until one is added.</p>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__type">array&lt;string|int, <a href="classes/Discord-Builders-Components-ComponentObject.html"><abbr title="\Discord\Builders\Components\ComponentObject">ComponentObject</abbr></a>&gt;</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, <a href="classes/Discord-Builders-Components-ComponentObject.html"><abbr title="\Discord\Builders\Components\ComponentObject">ComponentObject</abbr></a>&gt;|null</span>
     <span class="phpdocumentor-signature__name">$components</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -437,7 +438,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Builders/ComponentsTrait.php"><a href="files/src-discord-builders-componentstrait.html"><abbr title="src/Discord/Builders/ComponentsTrait.php">ComponentsTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">85</span>
+    <span class="phpdocumentor-element-found-in__line">86</span>
 
     </aside>
 
@@ -517,7 +518,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Builders/ComponentsTrait.php"><a href="files/src-discord-builders-componentstrait.html"><abbr title="src/Discord/Builders/ComponentsTrait.php">ComponentsTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">64</span>
+    <span class="phpdocumentor-element-found-in__line">65</span>
 
     </aside>
 
@@ -597,11 +598,12 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Builders/ComponentsTrait.php"><a href="files/src-discord-builders-componentstrait.html"><abbr title="src/Discord/Builders/ComponentsTrait.php">ComponentsTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">45</span>
+    <span class="phpdocumentor-element-found-in__line">46</span>
 
     </aside>
 
-        <p class="phpdocumentor-summary">Sets the components of the builder.</p>
+        <p class="phpdocumentor-summary">Sets the components of the builder. An empty array or null clears them: on a message edit,
+that removes the message&#039;s existing components.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
