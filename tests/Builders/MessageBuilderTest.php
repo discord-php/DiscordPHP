@@ -115,6 +115,36 @@ final class MessageBuilderTest extends DiscordTestCase
         $this->assertSame(json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR), $actual);
     }
 
+    public function testAnEmptyMessageIsRefused(): void
+    {
+        $this->expectException(\Discord\Http\Exceptions\RequestFailedException::class);
+
+        json_encode(MessageBuilder::new(), JSON_THROW_ON_ERROR);
+    }
+
+    public function testAnEditThatSetsNoComponentsLeavesThemAlone(): void
+    {
+        // Sending "components": [] on an edit removes the message's buttons and menus.
+        $this->assertArrayNotHasKey('components', MessageBuilder::new()->setContent('edited')->jsonSerialize());
+    }
+
+    public function testClearingComponentsSendsAnEmptyList(): void
+    {
+        $builder = MessageBuilder::new()
+            ->addComponent(ActionRow::new()->addComponent(Button::new(Button::STYLE_PRIMARY, 'ok')->setLabel('OK')))
+            ->setComponents([]);
+
+        $this->assertSame(['components' => []], $builder->jsonSerialize());
+    }
+
+    public function testRemovingTheLastComponentStillSendsTheEmptyList(): void
+    {
+        $row = ActionRow::new()->addComponent(Button::new(Button::STYLE_PRIMARY, 'ok')->setLabel('OK'));
+        $builder = MessageBuilder::new()->setContent('x')->addComponent($row)->removeComponent($row);
+
+        $this->assertSame(['content' => 'x', 'components' => []], $builder->jsonSerialize());
+    }
+
     private static function original(Discord $discord): Message
     {
         return $discord->getFactory()->part(Message::class, ['id' => '1', 'channel_id' => '2', 'guild_id' => '3'], true);

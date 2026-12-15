@@ -24,14 +24,15 @@ use Discord\Builders\Components\ComponentObject;
 trait ComponentsTrait
 {
     /**
-     * Components of the builder.
+     * Components of the builder. A builder may leave them unset (null) until one is added.
      *
-     * @var ComponentObject[]
+     * @var ComponentObject[]|null
      */
     protected $components = [];
 
     /**
-     * Sets the components of the builder.
+     * Sets the components of the builder. An empty array or null clears them: on a message edit,
+     * that removes the message's existing components.
      *
      * @since 10.42.0
      *
