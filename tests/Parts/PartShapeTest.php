@@ -230,6 +230,7 @@ final class PartShapeTest extends DiscordTestCase
         $ready = self::part(VoiceReady::class, self::fixture('voice_ready'));
         $this->assertSame(1, $ready->ssrc);
         $this->assertSame(2, $ready->streams[0]->ssrc);
+        $this->assertSame(2, $ready->stream_ssrc);
         $this->assertSame(3, $ready->rtx_ssrc);
 
         $sessionDescription = self::part(VoiceSessionDescription::class, self::fixture('voice_session_description'));
