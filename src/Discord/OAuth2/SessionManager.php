@@ -16,8 +16,10 @@ namespace Discord\OAuth2;
 
 use Discord\Discord;
 use Discord\Http\Endpoint;
+use Discord\Http\Exceptions\BadRequestException;
 use Discord\Http\Http;
 use Discord\OAuth2\TokenStore\TokenStoreInterface;
+use React\Promise\Deferred;
 use React\Promise\PromiseInterface;
 
 use function React\Promise\reject;
@@ -37,6 +39,9 @@ use function React\Promise\resolve;
  * token, and refreshing an expired token all authenticate as the application
  * instead, and need the `clientSecret` option.
  *
+ * Linking a Discord account — by authorization code, or by device code on a
+ * console — and merging a provisional account into it also happen here.
+ *
  * @since 10.59.0
  *
  * @link https://docs.discord.com/developers/discord-social-sdk/development-guides/provisional-accounts/overview
@@ -45,6 +50,9 @@ class SessionManager
 {
     /** How many keyed sessions to keep in memory. */
     public const DEFAULT_LIMIT = 1000;
+
+    /** POST. Not in `Discord\Http\Endpoint` yet. */
+    protected const OAUTH2_DEVICE_AUTHORIZE = 'oauth2/device/authorize';
 
     /**
      * Keyed sessions, least recently used first.
@@ -123,25 +131,196 @@ class SessionManager
      *
      * @link https://docs.discord.com/developers/topics/oauth2#authorization-code-grant
      *
-     * @param string      $code         The authorization code returned by Discord.
-     * @param string      $redirect_uri The exact redirect URI used for the authorization request.
-     * @param string|null $key          What to store the token under; not stored if omitted.
+     * @param string      $code          The authorization code returned by Discord.
+     * @param string      $redirect_uri  The exact redirect URI used for the authorization request.
+     * @param string|null $key           What to store the token under; not stored if omitted.
+     * @param string|null $code_verifier The PKCE code verifier, when the authorization request sent a code challenge,
+     *                                   such as one from the Social SDK's `Client::Authorize`.
      *
      * @return PromiseInterface<Session>
      *
-     * @since 10.67.0
+     * @since 10.67.0 `$code_verifier` since 10.79.0.
      */
-    public function exchangeAuthorizationCode(string $code, string $redirect_uri, ?string $key = null): PromiseInterface
+    public function exchangeAuthorizationCode(string $code, string $redirect_uri, ?string $key = null, ?string $code_verifier = null): PromiseInterface
     {
-        return $this->withCredentials(function (string $client_id, string $client_secret) use ($code, $redirect_uri, $key) {
-            $http = new Http('Basic '.base64_encode("{$client_id}:{$client_secret}"), $this->discord->getLoop(), $this->discord->getLogger(), $this->discord->getHttpClient()->getDriver());
+        return $this->exchangeGrant(array_filter([
+            'grant_type' => 'authorization_code',
+            'code' => $code,
+            'redirect_uri' => $redirect_uri,
+            'code_verifier' => $code_verifier,
+        ], static fn ($value) => null !== $value), $key);
+    }
 
-            return $http->post(
-                Endpoint::OAUTH2_TOKEN,
-                http_build_query(['grant_type' => 'authorization_code', 'code' => $code, 'redirect_uri' => $redirect_uri]),
-                ['Content-Type' => 'application/x-www-form-urlencoded']
-            )->then(fn ($response) => $this->open(AccessToken::fromResponse($response, origin: AccessToken::ORIGIN_OAUTH2), $key));
+    /**
+     * Merges a player's provisional account into the Discord account they just authorized, and opens a session as it.
+     *
+     * The player authorizes as usual, such as with the Social SDK's `Client::Authorize`, and the game sends
+     * your backend the code, the PKCE code verifier, the redirect URI and the provisional account's external
+     * token. The returned token is an ordinary OAuth2 token for the Discord account, and can be refreshed.
+     * Discord moves the provisional account's friends, DMs and lobbies over asynchronously after this resolves.
+     *
+     * Requires `clientSecret`.
+     *
+     * @link https://docs.discord.com/developers/discord-social-sdk/development-guides/provisional-accounts/merging-accounts#merging-provisional-accounts-for-servers
+     *
+     * @param string      $code                The authorization code returned by Discord.
+     * @param string      $redirect_uri        The exact redirect URI used for the authorization request.
+     * @param string      $external_auth_type  The provisional account's provider type, such as `OIDC`, or
+     *                                         `DISCORD_BOT_ISSUED_ACCESS_TOKEN` for one made with {@see createProvisionalAccount()}.
+     * @param string      $external_auth_token The provider's token, or for `DISCORD_BOT_ISSUED_ACCESS_TOKEN` the provisional
+     *                                         account's access token (not its external user id).
+     * @param string|null $code_verifier       The PKCE code verifier, when the authorization request sent a code challenge.
+     * @param string|null $key                 What to store the token under; not stored if omitted.
+     *
+     * @return PromiseInterface<Session>
+     *
+     * @since 10.79.0
+     */
+    public function mergeProvisionalAccount(string $code, string $redirect_uri, string $external_auth_type, string $external_auth_token, ?string $code_verifier = null, ?string $key = null): PromiseInterface
+    {
+        return $this->exchangeGrant(array_filter([
+            'grant_type' => 'authorization_code',
+            'code' => $code,
+            'redirect_uri' => $redirect_uri,
+            'code_verifier' => $code_verifier,
+            'external_auth_type' => $external_auth_type,
+            'external_auth_token' => $external_auth_token,
+        ], static fn ($value) => null !== $value), $key);
+    }
+
+    /**
+     * Starts linking a Discord account on a console or another device without a browser.
+     *
+     * Show the player the returned user code and verification URI, then call
+     * {@see waitForDeviceAuthorization()} to get their token once they approve it on another device.
+     * Requires `clientSecret`.
+     *
+     * @link https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-consoles#manual-device-authorization-flow
+     *
+     * @param string[]|string $scopes The scopes to request, such as `['sdk.social_layer']` or `['openid', 'sdk.social_layer_presence']`.
+     *
+     * @return PromiseInterface<DeviceAuthorization>
+     *
+     * @since 10.79.0
+     */
+    public function authorizeDevice(array|string $scopes = ['sdk.social_layer']): PromiseInterface
+    {
+        $scope = is_array($scopes) ? implode(' ', $scopes) : $scopes;
+
+        return $this->withCredentials(fn (string $client_id, string $client_secret) => $this->basicHttp($client_id, $client_secret)->post(
+            self::OAUTH2_DEVICE_AUTHORIZE,
+            http_build_query(['scope' => $scope]),
+            ['Content-Type' => 'application/x-www-form-urlencoded']
+        )->then(static fn ($response) => DeviceAuthorization::fromResponse($response)));
+    }
+
+    /**
+     * Exchanges a device code for the player's token once, and opens a session as them.
+     *
+     * Until the player approves, Discord refuses with `authorization_pending`; see
+     * {@see waitForDeviceAuthorization()} to poll until they do. Give an external provider's type and
+     * token to merge the player's provisional account into the Discord account at the same time.
+     * Requires `clientSecret`.
+     *
+     * @link https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-consoles#step-4-exchange-device-code-for-access-token
+     * @link https://docs.discord.com/developers/discord-social-sdk/development-guides/provisional-accounts/merging-accounts#console
+     *
+     * @param DeviceAuthorization|string $device         The authorization from {@see authorizeDevice()}, or its device code.
+     * @param string|null                $key            What to store the token under; not stored if omitted.
+     * @param array{string, string}|null $merge_identity The provisional account's `[external_auth_type, external_auth_token]`, to merge it.
+     *
+     * @return PromiseInterface<Session>
+     *
+     * @since 10.79.0
+     */
+    public function exchangeDeviceCode(DeviceAuthorization|string $device, ?string $key = null, ?array $merge_identity = null): PromiseInterface
+    {
+        $form = [
+            'grant_type' => 'urn:ietf:params:oauth:grant-type:device_code',
+            'device_code' => $device instanceof DeviceAuthorization ? $device->device_code : $device,
+        ];
+
+        if (null !== $merge_identity) {
+            [$form['external_auth_type'], $form['external_auth_token']] = array_values($merge_identity);
+        }
+
+        return $this->exchangeGrant($form, $key);
+    }
+
+    /**
+     * Polls for the player's approval of a device authorization, and opens a session as them once they approve.
+     *
+     * Waits `interval` seconds between attempts, and five seconds more each time Discord asks it to slow
+     * down. Rejects with a {@see \DomainException} once the codes expire, and with Discord's error if the
+     * player denies the request or anything else goes wrong. Cancelling the returned promise stops polling.
+     * Requires `clientSecret`.
+     *
+     * @link https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-consoles#step-3-poll-for-users-authorization
+     * @link https://www.rfc-editor.org/rfc/rfc8628#section-3.5
+     *
+     * @param DeviceAuthorization        $device         The authorization from {@see authorizeDevice()}.
+     * @param string|null                $key            What to store the token under; not stored if omitted.
+     * @param array{string, string}|null $merge_identity The provisional account's `[external_auth_type, external_auth_token]`, to merge it.
+     *
+     * @return PromiseInterface<Session>
+     *
+     * @since 10.79.0
+     */
+    public function waitForDeviceAuthorization(DeviceAuthorization $device, ?string $key = null, ?array $merge_identity = null): PromiseInterface
+    {
+        $loop = $this->discord->getLoop();
+        $timer = null;
+        $cancelled = false;
+        $interval = $device->interval;
+
+        $deferred = new Deferred(static function () use (&$timer, &$cancelled, $loop) {
+            $cancelled = true;
+
+            if (null !== $timer) {
+                $loop->cancelTimer($timer);
+            }
+
+            throw new \RuntimeException('Waiting for the device authorization was cancelled.');
         });
+
+        $attempt = function () use (&$attempt, &$timer, &$cancelled, &$interval, $loop, $deferred, $device, $key, $merge_identity) {
+            $timer = null;
+
+            if ($cancelled) {
+                return;
+            }
+
+            if ($device->isExpired()) {
+                $deferred->reject(new \DomainException('The device authorization expired before the player approved it. Call authorizeDevice() again.'));
+
+                return;
+            }
+
+            $this->exchangeDeviceCode($device, $key, $merge_identity)->then(
+                static fn (Session $session) => $deferred->resolve($session),
+                function (\Throwable $error) use (&$attempt, &$timer, &$cancelled, &$interval, $loop, $deferred) {
+                    if ($cancelled) {
+                        return;
+                    }
+
+                    $code = self::oauthErrorCode($error);
+
+                    if ('slow_down' === $code) {
+                        $interval += 5;
+                    } elseif ('authorization_pending' !== $code) {
+                        $deferred->reject($error);
+
+                        return;
+                    }
+
+                    $timer = $loop->addTimer($interval, $attempt);
+                }
+            );
+        };
+
+        $timer = $loop->addTimer($interval, $attempt);
+
+        return $deferred->promise();
     }
 
     /**
@@ -166,7 +345,7 @@ class SessionManager
     public function revoke(Session $session): PromiseInterface
     {
         return $this->withCredentials(function (string $client_id, string $client_secret) use ($session) {
-            $http = new Http('Basic '.base64_encode("{$client_id}:{$client_secret}"), $this->discord->getLoop(), $this->discord->getLogger(), $this->discord->getHttpClient()->getDriver());
+            $http = $this->basicHttp($client_id, $client_secret);
 
             return $http->post(
                 Endpoint::OAUTH2_TOKEN_REVOKE,
@@ -249,7 +428,7 @@ class SessionManager
         }
 
         return $this->withCredentials(function (string $client_id, string $client_secret) use ($session, $refresh_token, $token) {
-            $http = new Http('Basic '.base64_encode("{$client_id}:{$client_secret}"), $this->discord->getLoop(), $this->discord->getLogger(), $this->discord->getHttpClient()->getDriver());
+            $http = $this->basicHttp($client_id, $client_secret);
 
             return $http->post(
                 Endpoint::OAUTH2_TOKEN,
@@ -388,6 +567,51 @@ class SessionManager
             'child_application_id' => $child_application_id,
             'parent_client_secret' => $client_secret,
         ])->then(fn ($response) => $this->open(AccessToken::fromResponse($response, origin: AccessToken::ORIGIN_CHILD), $key)));
+    }
+
+    /**
+     * Posts a grant to `oauth2/token` as the application, and opens a session with the OAuth2 token it returns.
+     *
+     * @param array<string, string> $form The grant's form fields.
+     * @param string|null           $key  What to store the token under; not stored if omitted.
+     *
+     * @return PromiseInterface<Session>
+     */
+    protected function exchangeGrant(array $form, ?string $key): PromiseInterface
+    {
+        return $this->withCredentials(fn (string $client_id, string $client_secret) => $this->basicHttp($client_id, $client_secret)->post(
+            Endpoint::OAUTH2_TOKEN,
+            http_build_query($form),
+            ['Content-Type' => 'application/x-www-form-urlencoded']
+        )->then(fn ($response) => $this->open(AccessToken::fromResponse($response, origin: AccessToken::ORIGIN_OAUTH2), $key)));
+    }
+
+    /**
+     * A client that authenticates as the application with HTTP Basic authentication, sharing the bot's driver.
+     */
+    protected function basicHttp(string $client_id, string $client_secret): Http
+    {
+        return new Http('Basic '.base64_encode("{$client_id}:{$client_secret}"), $this->discord->getLoop(), $this->discord->getLogger(), $this->discord->getHttpClient()->getDriver());
+    }
+
+    /**
+     * The OAuth2 `error` code of a refused token request, such as `authorization_pending`, if it has one.
+     */
+    protected static function oauthErrorCode(\Throwable $error): ?string
+    {
+        if (! $error instanceof BadRequestException) {
+            return null;
+        }
+
+        $message = $error->getMessage();
+
+        if (false === $start = strpos($message, '{')) {
+            return null;
+        }
+
+        $body = json_decode(substr($message, $start));
+
+        return is_object($body) && isset($body->error) && is_string($body->error) ? $body->error : null;
     }
 
     /**

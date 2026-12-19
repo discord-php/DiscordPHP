@@ -104,8 +104,16 @@ class Op
     public const VOICE_CLIENT_CONNECT = 11;
     /** A client has disconnected from the voice channel. */
     public const VOICE_CLIENT_DISCONNECT = 13;
-    /** Undocumented. */
-    public const VOICE_CLIENT_UNKNOWN_15 = 15;
+    /**
+     * Which users' voice data the client wants to receive. Sent by the client and the server.
+     *
+     * @link https://docs.discord.com/developers/topics/voice-connections#media-sink-wants
+     *
+     * @since 10.79.0
+     */
+    public const VOICE_MEDIA_SINK_WANTS = 15;
+    /** @deprecated 10.79.0 Use `Op::VOICE_MEDIA_SINK_WANTS`. */
+    public const VOICE_CLIENT_UNKNOWN_15 = self::VOICE_MEDIA_SINK_WANTS;
     /** Undocumented. */
     public const VOICE_CLIENT_UNKNOWN_18 = 18;
     /** Undocumented. Assumed to be the platform type in which the user is. */

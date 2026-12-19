@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 use Discord\Discord;
 use Discord\OAuth2\AccessToken;
+use Discord\OAuth2\DeviceAuthorization;
 use Discord\OAuth2\Session;
 use Discord\OAuth2\SessionManager;
 use Discord\OAuth2\TokenStore\ArrayTokenStore;
@@ -599,6 +600,175 @@ final class SessionManagerTest extends DiscordTestCase
                 })
                 ->then(fn ($stored) => $this->assertSame($old, $stored))
                 ->then(fn () => $this->assertCount(1, $driver->requests))
+                ->then($resolve, $resolve);
+        });
+    }
+
+    public function testAnAuthorizationCodeSendsItsPkceVerifier()
+    {
+        return wait(function (Discord $discord, $resolve) {
+            [$manager, $driver] = $this->managerWith(fn () => ['access_token' => 'linked', 'expires_in' => 3600]);
+
+            $manager->exchangeAuthorizationCode('code', 'http://127.0.0.1/callback', null, 'verifier')
+                ->then(function () use ($driver) {
+                    parse_str($driver->requests[0]['raw'], $form);
+                    $this->assertSame([
+                        'grant_type' => 'authorization_code', 'code' => 'code',
+                        'redirect_uri' => 'http://127.0.0.1/callback', 'code_verifier' => 'verifier',
+                    ], $form);
+                })
+                ->then($resolve, $resolve);
+        });
+    }
+
+    public function testAProvisionalAccountIsMergedThroughTheAuthorizationCodeGrant()
+    {
+        return wait(function (Discord $discord, $resolve) {
+            [$manager, $driver, $store] = $this->managerWith(fn () => [
+                'access_token' => 'merged', 'refresh_token' => 'refresh', 'expires_in' => 604800,
+                'token_type' => 'Bearer', 'scope' => 'sdk.social_layer',
+            ]);
+
+            $manager->mergeProvisionalAccount('code', 'http://127.0.0.1/callback', 'DISCORD_BOT_ISSUED_ACCESS_TOKEN', 'provisional-access', 'verifier', 'player-1')
+                ->then(function (Session $session) use ($driver, $store) {
+                    $request = $driver->requests[0];
+                    $this->assertStringEndsWith('/oauth2/token', $request['url']);
+                    $this->assertSame('Basic '.base64_encode('7:secret'), $request['headers']['Authorization']);
+                    parse_str($request['raw'], $form);
+                    $this->assertSame([
+                        'grant_type' => 'authorization_code', 'code' => 'code',
+                        'redirect_uri' => 'http://127.0.0.1/callback', 'code_verifier' => 'verifier',
+                        'external_auth_type' => 'DISCORD_BOT_ISSUED_ACCESS_TOKEN', 'external_auth_token' => 'provisional-access',
+                    ], $form);
+                    $this->assertSame(AccessToken::ORIGIN_OAUTH2, $session->getToken()->origin);
+                    $this->assertTrue($session->getToken()->isRefreshable());
+
+                    return $store->get('player-1')->then(fn ($token) => $this->assertSame('merged', $token->access_token));
+                })
+                ->then($resolve, $resolve);
+        });
+    }
+
+    public function testADeviceAuthorizationIsRequestedAsTheApplication()
+    {
+        return wait(function (Discord $discord, $resolve) {
+            [$manager, $driver] = $this->managerWith(fn () => [
+                'device_code' => 'device', 'user_code' => 'ABCD-EFGH',
+                'verification_uri' => 'https://discord.com/activate',
+                'verification_uri_complete' => 'https://discord.com/activate?user_code=ABCD-EFGH',
+                'expires_in' => 300, 'interval' => 5,
+            ]);
+
+            $manager->authorizeDevice(['openid', 'sdk.social_layer'])
+                ->then(function (DeviceAuthorization $device) use ($driver) {
+                    $request = $driver->requests[0];
+                    $this->assertSame('POST', $request['method']);
+                    $this->assertStringEndsWith('/oauth2/device/authorize', $request['url']);
+                    $this->assertSame('Basic '.base64_encode('7:secret'), $request['headers']['Authorization']);
+                    $this->assertSame('application/x-www-form-urlencoded', $request['headers']['Content-Type']);
+                    parse_str($request['raw'], $form);
+                    $this->assertSame(['scope' => 'openid sdk.social_layer'], $form);
+                    $this->assertSame('device', $device->device_code);
+                    $this->assertSame('ABCD-EFGH', $device->user_code);
+                    $this->assertSame('https://discord.com/activate?user_code=ABCD-EFGH', $device->verification_uri_complete);
+                    $this->assertSame(5, $device->interval);
+                    $this->assertFalse($device->isExpired());
+                })
+                ->then($resolve, $resolve);
+        });
+    }
+
+    public function testADeviceCodeIsExchangedAndCanMergeAProvisionalAccount()
+    {
+        return wait(function (Discord $discord, $resolve) {
+            [$manager, $driver] = $this->managerWith(fn () => ['access_token' => 'console', 'refresh_token' => 'refresh', 'expires_in' => 604800]);
+
+            $manager->exchangeDeviceCode('device', 'player-1', ['OIDC', 'id-token'])
+                ->then(function (Session $session) use ($driver) {
+                    parse_str($driver->requests[0]['raw'], $form);
+                    $this->assertSame([
+                        'grant_type' => 'urn:ietf:params:oauth:grant-type:device_code', 'device_code' => 'device',
+                        'external_auth_type' => 'OIDC', 'external_auth_token' => 'id-token',
+                    ], $form);
+                    $this->assertSame('player-1', $session->getKey());
+                    $this->assertSame(AccessToken::ORIGIN_OAUTH2, $session->getToken()->origin);
+                })
+                ->then($resolve, $resolve);
+        });
+    }
+
+    public function testWaitingForADeviceAuthorizationPollsWhileItIsPending()
+    {
+        return wait(function (Discord $discord, $resolve) {
+            $answers = [
+                new Response(400, ['Content-Type' => 'application/json'], '{"error":"authorization_pending"}'),
+                ['access_token' => 'console', 'expires_in' => 604800],
+            ];
+            [$manager, $driver] = $this->managerWith(function () use (&$answers) {
+                return array_shift($answers);
+            });
+
+            $manager->waitForDeviceAuthorization(new DeviceAuthorization('device', 'CODE', 'https://discord.com/activate', null, time() + 300, 1))
+                ->then(function (Session $session) use ($driver) {
+                    $this->assertCount(2, $driver->requests);
+                    $this->assertSame('console', $session->getToken()->access_token);
+                })
+                ->then($resolve, $resolve);
+        }, 10);
+    }
+
+    public function testWaitingForADeviceAuthorizationStopsWhenThePlayerDenies()
+    {
+        return wait(function (Discord $discord, $resolve) {
+            [$manager, $driver] = $this->managerWith(fn () => new Response(400, ['Content-Type' => 'application/json'], '{"error":"access_denied"}'));
+
+            $manager->waitForDeviceAuthorization(new DeviceAuthorization('device', 'CODE', 'https://discord.com/activate', null, time() + 300, 1))
+                ->then(fn () => $this->fail('A denied authorization must reject'), function (\Throwable $error) use ($driver) {
+                    $this->assertStringContainsString('access_denied', $error->getMessage());
+                    $this->assertCount(1, $driver->requests);
+                })
+                ->then($resolve, $resolve);
+        }, 10);
+    }
+
+    public function testWaitingForAnExpiredDeviceAuthorizationRejectsWithoutARequest()
+    {
+        return wait(function (Discord $discord, $resolve) {
+            [$manager, $driver] = $this->managerWith(fn () => $this->fail('No request may be sent'));
+
+            $manager->waitForDeviceAuthorization(new DeviceAuthorization('device', 'CODE', 'https://discord.com/activate', null, time() - 1, 1))
+                ->then(fn () => $this->fail('An expired authorization must reject'), function (\Throwable $error) use ($driver) {
+                    $this->assertInstanceOf(\DomainException::class, $error);
+                    $this->assertCount(0, $driver->requests);
+                })
+                ->then($resolve, $resolve);
+        }, 10);
+    }
+
+    public function testCancellingTheWaitForADeviceAuthorizationStopsPolling()
+    {
+        return wait(function (Discord $discord, $resolve) {
+            [$manager, $driver] = $this->managerWith(fn () => $this->fail('No request may be sent'));
+
+            $promise = $manager->waitForDeviceAuthorization(new DeviceAuthorization('device', 'CODE', 'https://discord.com/activate', null, time() + 300, 1));
+            $promise->then(fn () => $this->fail('A cancelled wait must reject'), fn (\Throwable $error) => $this->assertInstanceOf(\RuntimeException::class, $error));
+            $promise->cancel();
+
+            $discord->getLoop()->addTimer(1.5, function () use ($driver, $resolve) {
+                $this->assertCount(0, $driver->requests);
+                $resolve();
+            });
+        }, 10);
+    }
+
+    public function testDeviceAuthorizationWithoutASecretIsRefusedNotSent()
+    {
+        return wait(function (Discord $discord, $resolve) {
+            [$manager, $driver] = $this->managerWith(fn () => $this->fail('No request may be sent'), null);
+
+            $manager->authorizeDevice()
+                ->then(fn () => $this->fail('Must reject'), fn (\Throwable $error) => $this->assertInstanceOf(\DomainException::class, $error))
+                ->then(fn () => $this->assertCount(0, $driver->requests))
                 ->then($resolve, $resolve);
         });
     }
