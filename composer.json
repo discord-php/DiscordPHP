@@ -65,7 +65,8 @@
         "ext-sodium": "For checking the signatures on webhook events. Bundled with PHP; enable it in php.ini.",
         "ext-fileinfo": "For function mime_content_type().",
         "ext-zstd": "For Zstandard compression support.",
-        "laracord/laracord": "Provides Laracord integration for DiscordPHP."
+        "laracord/laracord": "Provides Laracord integration for DiscordPHP.",
+        "discord-php/reactsh": "A REPL for inspecting and driving a running bot from its terminal, without blocking the event loop."
     },
     "scripts": {
         "pint": ["./vendor/bin/pint --config ./pint.json ./src"],
