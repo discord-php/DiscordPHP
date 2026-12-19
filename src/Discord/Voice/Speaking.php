@@ -61,10 +61,14 @@ class Speaking extends Part
     /**
      * Get the speaking attribute.
      *
-     * @return bool Whether the user is speaking.
+     * @return bool|null Whether the user is speaking, or null when the payload has no speaking flags.
      */
-    protected function getSpeakingAttribute(): bool
+    protected function getSpeakingAttribute(): ?bool
     {
+        if (! isset($this->attributes['speaking'])) {
+            return null;
+        }
+
         return (bool) $this->attributes['speaking'];
     }
 
