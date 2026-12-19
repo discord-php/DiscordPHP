@@ -12,8 +12,6 @@
 
 include __DIR__.'/../vendor/autoload.php';
 
-//class RedisPsr16 extends \Symfony\Component\Cache\Psr16Cache {}
-
 // Load local .env into environment if present (simple loader, no extra deps)
 $envPath = __DIR__.'/../.env';
 if (file_exists($envPath)) {
