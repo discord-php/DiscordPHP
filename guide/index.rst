@@ -15,6 +15,7 @@
    interactions
    oauth2
    rpc
+   reactsh
 
 =====
 Guide
