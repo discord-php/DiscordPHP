@@ -41,6 +41,11 @@ use Discord\Parts\User\PrimaryGuild;
 use Discord\Parts\User\User;
 use Discord\Repository\Channel\ReactionRepository;
 use Discord\Repository\Guild\RoleRepository;
+use Discord\Voice\Any as VoiceAny;
+use Discord\Voice\Hello as VoiceHello;
+use Discord\Voice\Ready as VoiceReady;
+use Discord\Voice\SessionDescription as VoiceSessionDescription;
+use Discord\Voice\Speaking as VoiceSpeaking;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -128,6 +133,22 @@ final class PartShapeTest extends DiscordTestCase
             'premium_progress_bar_enabled' => 'bool', 'safety_alerts_channel_id' => 'null',
         ]];
 
+        // Voice gateway payloads, from the examples in Discord's voice connections documentation. The Ready
+        // example there has no streams; the gateway sends them, so the fixture has one to tell its SSRC apart.
+        yield 'voice hello' => ['voice_hello', VoiceHello::class, ['heartbeat_interval' => 'int', 'v' => 'int']];
+
+        yield 'voice ready' => ['voice_ready', VoiceReady::class, [
+            'streams' => 'array', 'ssrc' => 'int', 'ip' => 'string', 'port' => 'int', 'modes' => 'array', 'experiments' => 'array',
+        ]];
+
+        yield 'voice session description' => ['voice_session_description', VoiceSessionDescription::class, [
+            'mode' => 'string', 'secret_key' => 'string', 'dave_protocol_version' => 'int',
+        ]];
+
+        yield 'voice speaking' => ['voice_speaking', VoiceSpeaking::class, ['user_id' => 'string', 'ssrc' => 'int', 'speaking' => 'bool']];
+
+        yield 'voice media sink wants' => ['voice_media_sink_wants', VoiceAny::class, ['any' => 'int']];
+
         yield 'interaction' => ['interaction', Interaction::class, [
             'id' => 'string', 'application_id' => 'string', 'type' => 'int', 'data' => InteractionData::class,
             'guild_id' => 'string', 'channel_id' => 'string', 'member' => Member::class, 'token' => 'string',
@@ -204,6 +225,16 @@ final class PartShapeTest extends DiscordTestCase
         $this->assertSame('roll', $interaction->data->name);
         $this->assertSame(6, $interaction->data->options->first()->value);
         $this->assertSame('53908232506183680', $interaction->member->user->id);
+
+        // The top-level ssrc is the connection's audio SSRC, not the video stream's.
+        $ready = self::part(VoiceReady::class, self::fixture('voice_ready'));
+        $this->assertSame(1, $ready->ssrc);
+        $this->assertSame(2, $ready->streams[0]->ssrc);
+        $this->assertSame(3, $ready->rtx_ssrc);
+
+        $sessionDescription = self::part(VoiceSessionDescription::class, self::fixture('voice_session_description'));
+        $this->assertSame(pack('C*', ...range(1, 32)), $sessionDescription->secret_key);
+        $this->assertSame('*****', $sessionDescription->__debugInfo()['secret_key']);
 
         $thread = self::part(Thread::class, self::fixture('thread'));
         $this->assertSame(1440, $thread->thread_metadata->auto_archive_duration);

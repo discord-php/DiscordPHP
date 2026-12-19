@@ -1,0 +1,17 @@
+{
+    "streams": [
+        {
+            "type": "video",
+            "ssrc": 2,
+            "rtx_ssrc": 3,
+            "rid": "100",
+            "quality": 100,
+            "active": false
+        }
+    ],
+    "ssrc": 1,
+    "ip": "127.0.0.1",
+    "port": 1234,
+    "modes": ["aead_aes256_gcm_rtpsize", "aead_xchacha20_poly1305_rtpsize"],
+    "experiments": []
+}

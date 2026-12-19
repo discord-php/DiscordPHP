@@ -47,10 +47,14 @@ class SessionDescription extends Part
     /**
      * Get the secret key as a raw binary string.
      *
-     * @return string The raw binary secret key.
+     * @return string|null The raw binary secret key, or null when the payload has none.
      */
-    public function getSecretKeyAttribute(): string
+    public function getSecretKeyAttribute(): ?string
     {
+        if (! isset($this->attributes['secret_key'])) {
+            return null;
+        }
+
         return pack('C*', ...$this->attributes['secret_key']);
     }
 
