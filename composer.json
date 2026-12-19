@@ -47,8 +47,7 @@
         "wyrihaximus/react-cache-redis": "^4.5",
         "symfony/cache": "^6.4 || ^8.1",
         "laravel/pint": "^1.21",
-        "pestphp/pest": "^4.1.2 || ^5.3.4",
-        "carthage-software/mago": "1.65.1"
+        "pestphp/pest": "^4.1.2 || ^5.3.4"
     },
     "autoload": {
         "files": [
@@ -75,7 +74,6 @@
         "pint": ["./vendor/bin/pint --config ./pint.json ./src"],
         "cs": ["./vendor/bin/php-cs-fixer fix"],
         "cs-unsupported": ["./vendor/bin/php-cs-fixer fix --allow-unsupported-php-version yes"],
-        "mago-lint": ["./vendor/bin/mago lint src/"],
         "unit": ["./vendor/bin/phpunit --testdox"],
         "openapi": ["@php scripts/openapi-check.php"],
         "openapi:update": ["@php scripts/openapi-check.php --update"],
@@ -93,8 +91,7 @@
     },
     "config": {
         "allow-plugins": {
-            "pestphp/pest-plugin": true,
-            "carthage-software/mago": true
+            "pestphp/pest-plugin": true
         }
     }
 }

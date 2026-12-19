@@ -203,7 +203,6 @@ Docs should **not** change when:
 | Purpose | Command |
 | --- | --- |
 | Run PHPUnit suite | `composer unit` |
-| Static analysis | `composer run-script mago-lint` |
 | Code style fixer | `composer run-script cs` |
 | Non-mutating style check | `./vendor/bin/pint --test --config ./pint.json ./src` |
 | Compare with Discord's live OpenAPI description | `composer openapi` |
@@ -274,7 +273,6 @@ Stop if you see:
 - [ ] Guide pages updated if preferred usage or public contract changed
 - [ ] README updated if installation, requirements, or getting-started flow changed
 - [ ] `composer unit` passes
-- [ ] `composer run-script mago-lint` reports no new issues
 - [ ] No tests left that assert implementation details instead of behavior
 
 ## Bottom line

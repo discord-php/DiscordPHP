@@ -348,7 +348,6 @@ When you need an example worth imitating, start here:
 | Purpose | Command |
 | --- | --- |
 | main PHPUnit suite | `composer unit` |
-| static analysis | `composer run-script mago-lint` |
 | formatter contributors run | `composer run-script cs` |
 | non-mutating Pint check | `./vendor/bin/pint --test --config ./pint.json ./src` |
 | Pint formatter (auto-fix) | `composer pint` |
