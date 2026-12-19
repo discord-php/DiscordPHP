@@ -44,7 +44,8 @@
         "friendsofphp/php-cs-fixer": "^3",
         "symfony/cache": "^6.4 || ^8.1",
         "laravel/pint": "^1.21",
-        "pestphp/pest": "^4.1.2 || ^5.3.4"
+        "pestphp/pest": "^4.1.2 || ^5.3.4",
+        "wyrihaximus/react-cache-redis": "^4.5"
     },
     "autoload": {
         "files": [
@@ -66,6 +67,7 @@
         "ext-fileinfo": "For function mime_content_type().",
         "ext-zstd": "For Zstandard compression support.",
         "laracord/laracord": "Provides Laracord integration for DiscordPHP.",
+        "wyrihaximus/react-cache-redis": "For a Redis-backed repository cache, passed as the `cache` option.",
         "discord-php/reactsh": "A REPL for inspecting and driving a running bot from its terminal, without blocking the event loop."
     },
     "scripts": {
