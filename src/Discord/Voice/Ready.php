@@ -31,14 +31,16 @@ use Discord\Parts\Part;
  * @property string[] $experiments The list of experiments.
  *
  * @property-read string|null $type        The type of the first stream.
- * @property-read int|null    $stream_ssrc The SSRC of the first stream, which `$ssrc` returned before 10.79.0.
+ * @property-read int|null    $stream_ssrc The SSRC of the first stream.
+ * @property-read int|null    $audio_ssrc  The connection's own (audio) SSRC, from the top level of the payload.
  * @property-read int|null    $rtx_ssrc    The RTX SSRC of the first stream.
  * @property-read string|null $rid         The RID of the first stream.
  * @property-read int|null    $quality     The quality of the first stream.
  * @property-read bool|null   $active      Whether the first stream is active.
  *
- * `$ssrc` is the connection's own (audio) SSRC from the top level of the payload. The first
- * stream's SSRC is `$stream_ssrc`.
+ * `$ssrc` reads the first stream's SSRC, as it always has, and the top-level SSRC only when
+ * Discord sent no streams. Use `$audio_ssrc` for the connection's own SSRC and `$stream_ssrc`
+ * for the first stream's.
  */
 class Ready extends Part
 {
@@ -65,13 +67,25 @@ class Ready extends Part
     }
 
     /**
-     * Get the connection's own (audio) SSRC.
+     * Get the SSRC of the first stream, as before, or the top-level SSRC when Discord sent no streams.
      *
-     * Before 10.79.0 this read the first stream's SSRC, which is a video stream's; that is now `$stream_ssrc`.
+     * The connection's own (audio) SSRC is `$audio_ssrc`.
      *
-     * @return int|null The SSRC from the top level of the payload.
+     * @return int|null The SSRC.
      */
     public function getSsrcAttribute(): ?int
+    {
+        return $this->getFirstStream()['ssrc'] ?? $this->attributes['ssrc'] ?? null;
+    }
+
+    /**
+     * Get the connection's own (audio) SSRC, from the top level of the payload.
+     *
+     * @return int|null The audio SSRC.
+     *
+     * @since 10.79.0
+     */
+    public function getAudioSsrcAttribute(): ?int
     {
         return $this->attributes['ssrc'] ?? null;
     }

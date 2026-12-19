@@ -226,11 +226,14 @@ final class PartShapeTest extends DiscordTestCase
         $this->assertSame(6, $interaction->data->options->first()->value);
         $this->assertSame('53908232506183680', $interaction->member->user->id);
 
-        // The top-level ssrc is the connection's audio SSRC, not the video stream's.
+        // $ssrc keeps reading the first stream's SSRC; the connection's own audio SSRC is $audio_ssrc.
         $ready = self::part(VoiceReady::class, self::fixture('voice_ready'));
-        $this->assertSame(1, $ready->ssrc);
-        $this->assertSame(2, $ready->streams[0]->ssrc);
+        $this->assertSame(2, $ready->ssrc);
         $this->assertSame(2, $ready->stream_ssrc);
+        $this->assertSame(1, $ready->audio_ssrc);
+        $streamless = self::part(VoiceReady::class, ['ssrc' => 1, 'ip' => '127.0.0.1', 'port' => 1234]);
+        $this->assertSame(1, $streamless->ssrc);
+        $this->assertNull($streamless->stream_ssrc);
         $this->assertSame(3, $ready->rtx_ssrc);
 
         $sessionDescription = self::part(VoiceSessionDescription::class, self::fixture('voice_session_description'));
