@@ -52,4 +52,67 @@ final class PartAttributeDispatchTest extends DiscordTestCase
         $this->assertNull($part->unknown);
         $this->assertFalse(isset($part['unknown']));
     }
+
+    public function testMutatorsAreResolvedPerClass(): void
+    {
+        $discord = getMockDiscord();
+        $data = ['name' => 'a', 'topic' => 'b'];
+
+        $plain = new PlainDispatchPart($discord, $data);
+        $mutated = new MutatedDispatchPart($discord, $data);
+        $plainAgain = new PlainDispatchPart($discord, $data);
+
+        $this->assertSame($data, $plain->getRawAttributes());
+        $this->assertSame(['name' => 'set:a', 'topic' => 'b'], $mutated->getRawAttributes());
+        $this->assertSame($data, $plainAgain->getRawAttributes());
+
+        $this->assertSame('a', $plain->name);
+        $this->assertSame('get:set:a', $mutated->name);
+        $this->assertSame('a', $plainAgain->name);
+    }
+
+    public function testFillFollowsEachInstancesFillableInOrder(): void
+    {
+        $discord = getMockDiscord();
+        $data = ['extra' => 'c', 'topic' => 'b', 'name' => 'a'];
+
+        $part = new MutatedDispatchPart($discord, $data);
+        $this->assertSame(['name' => 'set:a', 'topic' => 'b'], $part->getRawAttributes());
+
+        $extended = new MutatedDispatchPart($discord);
+        $extended->allow('extra');
+        $extended->fill($data);
+        $this->assertSame(['name' => 'set:a', 'topic' => 'b', 'extra' => 'set:c'], $extended->getRawAttributes());
+
+        $part->fill($data);
+        $this->assertSame(['name' => 'set:a', 'topic' => 'b'], $part->getRawAttributes());
+    }
+}
+
+class PlainDispatchPart extends Part
+{
+    protected $fillable = ['name', 'topic'];
+
+    public function allow(string $key): void
+    {
+        $this->fillable[] = $key;
+    }
+}
+
+class MutatedDispatchPart extends PlainDispatchPart
+{
+    protected function setNameAttribute(string $name): void
+    {
+        $this->attributes['name'] = 'set:'.$name;
+    }
+
+    protected function getNameAttribute(): string
+    {
+        return 'get:'.$this->attributes['name'];
+    }
+
+    protected function setExtraAttribute(string $extra): void
+    {
+        $this->attributes['extra'] = 'set:'.$extra;
+    }
 }
