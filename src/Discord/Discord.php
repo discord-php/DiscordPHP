@@ -2257,13 +2257,14 @@ class Discord
         }
 
         if (! isset($options['socket_options']['dns'])) {
-            // Hand the resolved nameserver to react/socket so the gateway and
+            // Hand the resolved nameservers to react/socket so the gateway and
             // HTTP connectors don't each repeat the blocking system lookup.
-            $nameserver = $options['dnsConfig'] instanceof \React\Dns\Config\Config
-                ? ($options['dnsConfig']->nameservers[0] ?? null)
-                : $options['dnsConfig'];
-            if (is_string($nameserver) && $nameserver !== '') {
-                $options['socket_options']['dns'] = $nameserver;
+            $hasNameservers = $options['dnsConfig'] instanceof \React\Dns\Config\Config
+                ? $options['dnsConfig']->nameservers !== []
+                : $options['dnsConfig'] !== '';
+
+            if ($hasNameservers) {
+                $options['socket_options']['dns'] = $options['dnsConfig'];
             }
         }
 
