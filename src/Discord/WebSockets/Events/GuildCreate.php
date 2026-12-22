@@ -55,6 +55,8 @@ class GuildCreate extends Event
             return $data;
         }
 
+        $rawMembers = $members = $await = [];
+
         /** @var Guild */
         $guildPart = $this->factory->part(Guild::class, (array) $data, true);
 

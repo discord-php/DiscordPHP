@@ -63,7 +63,9 @@ class MessageReactionAdd extends Event
             /** @var ?Reaction */
             if ($react = yield $message->reactions->cacheGet($reaction->reaction_id)) {
                 ++$react->count;
-                $react->me = $me;
+                if ($me) {
+                    $react->me = true;
+                }
             } else { // New reaction added
                 /** @var Reaction */
                 $react = $message->reactions->create([

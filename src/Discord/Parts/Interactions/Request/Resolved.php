@@ -120,14 +120,8 @@ class Resolved extends Part
         }
 
         foreach ($this->attributes['members'] as $snowflake => $member) {
-            if ($guild = $this->discord->guilds->get('id', $this->guild_id)) {
-                $memberPart = $guild->members->get('id', $snowflake);
-            }
-
-            if (! isset($memberPart)) {
-                $member->user = $this->attributes['users']->$snowflake;
-                $memberPart = $this->factory->part(Member::class, (array) $member + ['guild_id' => $this->guild_id], true);
-            }
+            $memberPart = $this->discord->guilds->get('id', $this->guild_id)?->members->get('id', $snowflake)
+                ?? $this->factory->part(Member::class, ['user' => $this->users->get('id', $snowflake)] + (array) $member + ['guild_id' => $this->guild_id], true);
 
             $collection->pushItem($memberPart);
         }

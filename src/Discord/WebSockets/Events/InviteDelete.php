@@ -44,10 +44,10 @@ class InviteDelete extends Event
                 $invitePart = yield $channel->invites->cachePull($data->code);
             }
 
-            if ($invitePart === null) {
-                /** @var ?Invite */
-                $invitePart = yield $guild->invites->cachePull($data->code);
-            }
+            // InviteCreate caches it in both
+            /** @var ?Invite */
+            $guildInvitePart = yield $guild->invites->cachePull($data->code);
+            $invitePart ??= $guildInvitePart;
         }
 
         return $invitePart ?? $data;

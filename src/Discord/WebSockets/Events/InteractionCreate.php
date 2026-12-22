@@ -54,11 +54,15 @@ class InteractionCreate extends Event
                 /** @var Guild $guild */
                 $members = $guild->members;
 
-                foreach ($interaction->data->resolved->members ?? [] as $snowflake => $member) {
-                    $this->cacheMember($members, (array) $member + ['user' => $interaction->data->resolved->users->get('id', $snowflake)]);
+                // From the raw payload: `(array)` on a hydrated Member has none of its attributes.
+                $resolved = $data->data->resolved ?? null;
+                foreach ($resolved->members ?? [] as $snowflake => $member) {
+                    if (isset($resolved->users->$snowflake)) {
+                        $this->cacheMember($members, ['user' => $resolved->users->$snowflake] + (array) $member);
+                    }
                 }
 
-                $this->cacheMember($members, (array) $interaction->member);
+                $this->cacheMember($members, (array) $data->member);
             }
 
             // User caching from member — pass the raw gateway payload, not the
@@ -134,9 +138,12 @@ class InteractionCreate extends Event
             return;
         }
 
+        // These are for the channel of the interaction, not the member's own
+        unset($memberdata['permissions']);
+
         // Do not load members from cache as it may delay interaction codes.
         if ($member = $members->offsetGet($id)) {
-            $member->fill(['user' => $memberdata]);
+            $member->fill($memberdata);
         } else {
             $members->pushItem($members->create($memberdata, true));
         }

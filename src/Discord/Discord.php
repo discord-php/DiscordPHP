@@ -344,6 +344,13 @@ class Discord
     protected $resume_gateway_url;
 
     /**
+     * Whether Discord still keeps the session, so that a new connection can resume it.
+     *
+     * @var bool
+     */
+    protected $resumable = false;
+
+    /**
      * What encoding the client will use, either `json` or `etf`.
      *
      * @var string Encoding.
@@ -579,6 +586,7 @@ class Discord
      */
     protected function handleResume(object $data): void
     {
+        $this->reconnecting = false;
         $this->logger->info('websocket reconnected to discord');
         $this->emit('reconnected', [$this]);
     }
@@ -603,10 +611,16 @@ class Discord
             $this->logger->debug('resume_gateway_url received', ['url' => $ready->resume_gateway_url]);
         }
 
+        // A reconnect that identified has a new session too, and this is what a later one resumes.
+        $hadSession = null !== $this->sessionId;
+        $this->sessionId = $ready->session_id;
+        $this->resumable = true;
+
         // If this is a reconnect we don't want to
         // reparse the READY packet as it would remove
-        // all the data cached.
-        if ($this->reconnecting) {
+        // all the data cached. A connection lost before
+        // its READY left nothing to keep.
+        if ($this->reconnecting && $hadSession) {
             $this->reconnecting = false;
             $this->logger->debug('websocket reconnected to discord through identify');
             $this->emit('reconnected', [$this]);
@@ -614,13 +628,14 @@ class Discord
             return;
         }
 
+        $this->reconnecting = false;
+
         $this->emit('trace', $ready->_trace);
         $this->logger->debug('discord trace received', ['trace' => $ready->_trace]);
 
         // Set up the user account
         $this->client->fill((array) $ready->user);
         $this->client->created = true;
-        $this->sessionId = $ready->session_id;
 
         $this->logger->debug('client created and session id stored', [
             'session_id' => $ready->session_id,
@@ -1039,6 +1054,10 @@ class Discord
                 return;
             }
 
+            if (in_array($op, [Op::CLOSE_INVALID_SEQ, Op::CLOSE_SESSION_TIMEOUT], true)) {
+                $this->resumable = false;
+            }
+
             $this->logger->warning('reconnecting in 2 seconds');
 
             $this->loop->addTimer(2, function () {
@@ -1083,6 +1102,9 @@ class Discord
         }
 
         $this->logger->error('failed to connect to websocket, retry in 5 seconds', ['e' => $e->getMessage()]);
+
+        // The session can be resumed through the main gateway too, should its own host be gone.
+        $this->resume_gateway_url = null;
 
         $this->loop->addTimer(5, fn () => $this->connectWs());
     }
@@ -1228,7 +1250,7 @@ class Discord
      */
     protected function emitDispatchResult(object $data, array $hData, $d): void
     {
-        if (is_array($d) && count($d) === 2) {
+        if (is_array($d) && count($d) === 2 && array_is_list($d)) {
             [$new, $old] = $d;
         } else {
             $new = $d;
@@ -1337,12 +1359,13 @@ class Discord
     {
         $this->logger->debug('received heartbeat', ['seq' => $data->d]);
 
+        // Discord asks for a heartbeat right away, with the last sequence number the client has seen.
         $payload = Payload::new(
             Op::OP_HEARTBEAT,
-            $data->d
+            $this->seq
         );
 
-        $this->send($payload);
+        $this->send($payload, true);
     }
 
     /**
@@ -1369,8 +1392,15 @@ class Discord
     {
         $this->logger->warning('invalid session, re-identifying', ['resumable' => $data->d]);
 
-        $this->loop->addTimer(2, function () use ($data) {
-            $data->d
+        $ws = $this->ws;
+        $this->resumable = $data->d && null !== $this->sessionId;
+
+        $this->loop->addTimer(2, function () use ($ws) {
+            if ($this->ws !== $ws || ! $this->connected) {
+                return; // The connection has closed since, and the next one starts with its own HELLO.
+            }
+
+            $this->resumable
                 ? $this->resume(
                     $this->token,
                     $this->sessionId,
@@ -1389,7 +1419,14 @@ class Discord
     {
         $this->logger->info('received hello');
         $this->setupHeartbeat($data->d->heartbeat_interval);
-        $this->identify();
+
+        // Resuming replays the events missed since the connection dropped. Discord answers with an invalid
+        // session if it no longer has the session, and the client identifies then.
+        if ($this->resumable && null !== $this->seq) {
+            $this->resume($this->token, $this->sessionId, $this->seq);
+        } else {
+            $this->identify();
+        }
     }
 
     /**
@@ -1516,7 +1553,8 @@ class Discord
             }
 
             $this->logger->warning('did not receive heartbeat ACK within heartbeat interval, closing connection');
-            $this->ws->close(1001, 'did not receive heartbeat ack');
+            // Not 1000 or 1001, with which Discord ends the session instead of keeping it to be resumed.
+            $this->ws->close(Op::CLOSE_UNKNOWN_ERROR, 'did not receive heartbeat ack');
         });
     }
 
@@ -1740,7 +1778,8 @@ class Discord
 
             if (isset($gateway['session']) && $session = $gateway['session']) {
                 $this->logger->debug('session data received', ['session' => $session]);
-                if ($session['remaining'] < 2) {
+                // The limit is on identifying, not on resuming.
+                if ($session['remaining'] < 2 && ! $this->resumable) {
                     $this->logger->error('exceeded number of reconnects allowed, waiting before attempting reconnect', $session);
                     $this->loop->addTimer($session['reset_after'] / 1000, fn () => $this->connectWs());
 
@@ -1997,11 +2036,11 @@ class Discord
                 if ($part->shards > 1) {
                     $this->logger->info('Please contact the DiscordPHP devs at https://discord.gg/dphp or https://github.com/discord-php/DiscordPHP/issues if you are interested in assisting us with sharding support development.');
                 }
-                $this->buildParams($deferred, $this->resume_gateway_url ?? $part->url, $part->session_start_limit);
+                $this->buildParams($deferred, ($this->resumable ? $this->resume_gateway_url : null) ?? $part->url, $part->session_start_limit);
             }, function ($e) use ($deferred) {
                 // Can't access the API server so we will use the default gateway.
                 $this->logger->warning('could not retrieve gateway, using default');
-                $this->buildParams($deferred, 'wss://gateway.discord.gg');
+                $this->buildParams($deferred, ($this->resumable ? $this->resume_gateway_url : null) ?? 'wss://gateway.discord.gg');
             });
         } else {
             $this->buildParams($deferred, $gateway);

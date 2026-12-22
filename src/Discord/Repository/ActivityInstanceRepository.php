@@ -30,6 +30,11 @@ class ActivityInstanceRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    protected $discrim = 'instance_id';
+
+    /**
+     * @inheritDoc
+     */
     protected $endpoints = [
         'get' => Endpoint::APPLICATION_ACTIVITY_INSTANCE,
     ];
