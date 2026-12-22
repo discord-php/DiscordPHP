@@ -16,10 +16,6 @@ namespace Discord\WebSockets\Events;
 
 use Discord\Parts\Channel\Message\Poll\PollAnswer;
 use Discord\WebSockets\Event;
-use Discord\Parts\Channel\Channel;
-use Discord\Parts\Channel\Message\Message;
-use Discord\Parts\Guild\Guild;
-use Discord\Parts\Channel\Thread\Thread;
 
 /**
  * @link https://docs.discord.com/developers/events/gateway-events#message-poll-vote-remove-message-poll-vote-remove-fields
@@ -33,30 +29,8 @@ class MessagePollVoteRemove extends Event
      */
     public function handle($data)
     {
-        /** @var ?Guild */
-        if (isset($data->guild_id) && $guild = yield $this->discord->guilds->cacheGet($data->guild_id)) {
-            /** @var ?Channel */
-            if (! $channel = yield $guild->channels->cacheGet($data->channel_id)) {
-                /** @var Channel */
-                foreach ($guild->channels as $channel) {
-                    /** @var ?Thread */
-                    if ($thread = yield $channel->threads->cacheGet($data->channel_id)) {
-                        $channel = $thread;
-                        break;
-                    }
-                }
-            }
-        } else {
-            /** @var ?Channel */
-            $channel = yield $this->discord->private_channels->cacheGet($data->channel_id);
-        }
-
+        // A vote names an answer of the poll, but is not one: the cached poll keeps its answers as they are.
         $answer = new PollAnswer($this->discord, (array) $data, true);
-
-        /** @var ?Message */
-        if (isset($channel) && $message = yield $channel->messages->cacheGet($data->message_id)) {
-            yield $message->poll->answers->cache->delete($answer->answer_id);
-        }
 
         return $answer;
     }

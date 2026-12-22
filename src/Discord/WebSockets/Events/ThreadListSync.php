@@ -38,7 +38,8 @@ class ThreadListSync extends Event
 
         /** @var ?Guild */
         if ($guild = yield $this->discord->guilds->cacheGet($data->guild_id)) {
-            foreach ($data->channel_ids as $channel_id) {
+            // Without `channel_ids` the whole guild is synced
+            foreach ($data->channel_ids ?? array_unique(array_column($data->threads, 'parent_id')) as $channel_id) {
                 /** @var ?Channel[] */
                 $channels[$channel_id] = yield $guild->channels->cacheGet($channel_id);
             }
@@ -46,7 +47,7 @@ class ThreadListSync extends Event
             foreach ($data->threads as $thread) {
                 /** @var Thread $thread */
                 /** @var Thread */
-                $threadPart = $this->factory->part(ChannelBuilder::TYPES[$thread->type ?? Thread::class], (array) $thread, true);
+                $threadPart = $this->factory->part(ChannelBuilder::TYPES[$thread->type] ?? Thread::class, (array) $thread, true);
                 /** @var ?Channel */
                 if ($channel = $channels[$thread->parent_id] ?? null) {
                     /** @var ?Thread */

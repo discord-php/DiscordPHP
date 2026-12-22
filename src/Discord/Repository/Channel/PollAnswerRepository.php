@@ -38,6 +38,11 @@ class PollAnswerRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    protected $discrim = 'answer_id';
+
+    /**
+     * @inheritDoc
+     */
     protected $endpoints = [
         'get' => Endpoint::MESSAGE_POLL_ANSWER,
     ];

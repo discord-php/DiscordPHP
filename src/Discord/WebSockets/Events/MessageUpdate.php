@@ -50,6 +50,9 @@ class MessageUpdate extends Event
                     }
                 }
             }
+        } elseif (! isset($data->guild_id)) {
+            /** @var ?Channel */
+            $channel = yield $this->discord->private_channels->cacheGet($data->channel_id);
         }
 
         if (isset($channel)) {
