@@ -55,6 +55,36 @@ class CacheWrapperPsrTest extends TestCase
         }
     }
 
+    public function testSweepListenerDoesNotKeepTheWrapperAlive(): void
+    {
+        $client = getMockDiscord();
+        $before = count($client->listeners('heartbeat-ack'));
+        $class = User::class;
+        $items = [];
+        $cache = new CacheWrapper($client, new CacheConfig(new ArrayCache(), sweep: true), $items, $class, []);
+        $this->assertCount($before + 1, $client->listeners('heartbeat-ack'));
+
+        $wrapper = WeakReference::create($cache);
+        unset($cache);
+
+        $this->assertNull($wrapper->get());
+        $this->assertCount($before, $client->listeners('heartbeat-ack'));
+    }
+
+    public function testHeartbeatStillWeakensUnusedItems(): void
+    {
+        $client = getMockDiscord();
+        $class = User::class;
+        $items = ['123' => $client->getFactory()->part($class, ['id' => '123'], true)];
+        $cache = new CacheWrapper($client, new CacheConfig(new ArrayCache(), sweep: true), $items, $class, []);
+
+        $client->emit('heartbeat-ack');
+
+        $this->assertInstanceOf(WeakReference::class, $items['123']);
+        $this->assertNull($items['123']->get());
+        unset($cache);
+    }
+
     public function testMissingPsrValueClearsLocalReference(): void
     {
         $client = getMockDiscord();

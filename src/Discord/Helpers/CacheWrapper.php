@@ -77,6 +77,13 @@ class CacheWrapper
     protected $config;
 
     /**
+     * The heartbeat listener that calls {@see sweep()}, or null if sweeping is off.
+     *
+     * @var \Closure|null
+     */
+    protected $sweeper;
+
+    /**
      * @param Discord     $discord
      * @param CacheConfig $config  The cache configuration.
      * @param array       &$items  Repository items passed by reference.
@@ -97,14 +104,22 @@ class CacheWrapper
 
         if ($config->sweep) {
             // Sweep every heartbeat ack
-            $discord->on('heartbeat-ack', [$this, 'sweep']);
+            // The client must not hold on to the wrapper, or it is never destructed and
+            // stays with its repository for as long as the client runs.
+            $wrapper = WeakReference::create($this);
+            $this->sweeper = static function () use ($wrapper): void {
+                $wrapper->get()?->sweep();
+            };
+            $discord->on('heartbeat-ack', $this->sweeper);
         }
     }
 
     /** Detaches the periodic sweep listener from the client. */
     public function __destruct()
     {
-        $this->discord->removeListener('heartbeat-ack', [$this, 'sweep']);
+        if ($this->sweeper !== null) {
+            $this->discord->removeListener('heartbeat-ack', $this->sweeper);
+        }
     }
 
     /**
