@@ -106,10 +106,18 @@ trait PartTrait
      */
     public function fill(array $attributes): void
     {
+        // Every part of a class has the same mutators, so each is looked up once per class.
+        static $mutators = [];
+
+        $class = static::class;
+        $known = $mutators[$class] ?? [];
+
         foreach ($this->fillable as $key) {
             if (array_key_exists($key, $attributes)) {
                 // This is like setAttribute() but without in_array() checks on fillable
-                if ($str = $this->checkForSetMutator($key)) {
+                $str = $known[$key] ?? ($mutators[$class][$key] ??= $this->checkForSetMutator($key));
+
+                if ($str) {
                     $this->{$str}($attributes[$key]);
                 } else {
                     $this->attributes[$key] = $attributes[$key];
@@ -129,13 +137,10 @@ trait PartTrait
      */
     protected function checkForGetMutator(string $key)
     {
-        $str = 'get'.self::studly($key).'Attribute';
+        // Every part of a class has the same mutators, so each is looked up once per class.
+        static $mutators = [];
 
-        if (method_exists($this, $str)) {
-            return $str;
-        }
-
-        return false;
+        return $mutators[static::class][$key] ??= method_exists($this, $str = 'get'.self::studly($key).'Attribute') ? $str : false;
     }
 
     /**
