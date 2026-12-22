@@ -184,6 +184,10 @@
     <a href="guide/rpc.html#optional-local-rpc-client" class="">Optional local RPC client</a>
 </h4>
 
+                                    <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="guide/reactsh.html#interactive-shell-reactsh" class="">Interactive shell (ReactSh)</a>
+</h4>
+
                         </section>
                 <section class="phpdocumentor-sidebar__category -namespaces">
             <h2 class="phpdocumentor-sidebar__category-header">Namespaces</h2>
@@ -367,12 +371,56 @@ code with <code>none</code>
  by providing its client ID and an S256 PKCE verifier. Refresh
 with <code>none</code>
  is limited to public clients, and the client credentials grant
-requires authentication. For a separate PKCE exchange, pass the returned token
-response to <code>$discord-&gt;sessions-&gt;open()</code>
+requires authentication. When the authorization request sent a PKCE code
+challenge, such as one from the Social SDK&#039;s <code>Client::Authorize</code>
+, pass the
+verifier the game forwards as the fourth argument:
+<code>exchangeAuthorizationCode($code, $redirectUri, $playerId, $codeVerifier)</code>
+.
+For an exchange made elsewhere, pass the returned token response to
+<code>$discord-&gt;sessions-&gt;open()</code>
 . The manager&#039;s refresh and revoke
 helpers require application credentials.
 See the <a href="https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-web">web linking guide</a>
 and <a href="https://docs.discord.com/developers/discord-social-sdk/core-concepts/oauth2-scopes">SDK scopes</a>.</p>
+
+    </section>
+
+            <section class="section " id="linking-on-consoles">
+            <h2>Linking on consoles</h2>
+
+            
+    <p>Consoles and other devices without a browser use the device authorization
+flow. Your backend requests a device code, the game shows the player the user
+code and verification URI (or <code>verification_uri_complete</code>
+ as a QR code), and
+the backend polls until the player approves it on another device:</p>
+
+            <pre><code class="language-php">use Discord\OAuth2\DeviceAuthorization;
+use Discord\OAuth2\Session;
+
+$discord-&gt;sessions-&gt;authorizeDevice([&#039;openid&#039;, &#039;sdk.social_layer&#039;])
+    -&gt;then(function (DeviceAuthorization $device) use ($discord, $playerId) {
+        // Send $device-&gt;user_code and $device-&gt;verification_uri to the game.
+        return $discord-&gt;sessions-&gt;waitForDeviceAuthorization($device, $playerId);
+    })
+    -&gt;then(function (Session $session) {
+        // Return $session-&gt;getToken() to the game for Client::UpdateToken().
+    });</code></pre>
+
+            
+    <p><code>waitForDeviceAuthorization()</code>
+ waits the <code>interval</code>
+ Discord gives between
+attempts, adds five seconds when Discord asks it to slow down, rejects with a
+<code>DomainException</code>
+ once the codes expire, and rejects with Discord&#039;s error if
+the player denies the request. Cancel the returned promise to stop waiting.
+<code>exchangeDeviceCode()</code>
+ makes a single attempt instead. Both need the
+<code>clientSecret</code>
+ option, and the token is an ordinary, refreshable OAuth2 token.
+See <a href="https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-consoles">account linking on consoles</a>.</p>
 
     </section>
 
@@ -457,13 +505,44 @@ provisional account uses <code>unmergeProvisionalAccount()</code>
 <code>unmergeExternalAccount()</code>
 . See <a href="https://docs.discord.com/developers/discord-social-sdk/development-guides/provisional-accounts/managing-accounts">managing provisional accounts</a>.</p>
 
+            <section class="section " id="merging-a-provisional-account">
+            <h3>Merging a provisional account</h3>
+
+            
+    <p>When a player with a provisional account links their Discord account, the game
+sends your backend the authorization code, PKCE verifier and redirect URI from
+<code>Client::Authorize</code>
+, together with the provisional account&#039;s external token.
+<code>mergeProvisionalAccount()</code>
+ exchanges the code and merges the accounts:</p>
+
+            <pre><code class="language-">// For an account made with createProvisionalAccount(), the external token is
+// that account&#039;s access token, not its external user ID.
+$discord-&gt;sessions-&gt;mergeProvisionalAccount(
+    $code, $redirectUri, &#039;DISCORD_BOT_ISSUED_ACCESS_TOKEN&#039;, $provisionalAccessToken,
+    $codeVerifier, $playerId
+);
+</code></pre>
+
+            
+    <p>On a console, pass <code>[$externalAuthType, $externalAuthToken]</code>
+ as the third
+argument of <code>waitForDeviceAuthorization()</code>
+ or <code>exchangeDeviceCode()</code>
+
+instead. The merged token is an ordinary OAuth2 token for the Discord account.
+Discord moves friends, DMs and lobbies over asynchronously after the exchange.
+See <a href="https://docs.discord.com/developers/discord-social-sdk/development-guides/provisional-accounts/merging-accounts">merging accounts</a>.</p>
+
+    </section>
+
             <section class="section " id="issuance-origin-and-renewal">
             <h3>Issuance origin and renewal</h3>
 
             
     <p>Tokens issued by the manager record a local <code>origin</code>
 : authorization-code
-exchange is <code>ORIGIN_OAUTH2</code>
+exchange, device code exchange and merging are <code>ORIGIN_OAUTH2</code>
 , bot provisional issuance is
 <code>ORIGIN_PROVISIONAL_BOT</code>
 , external exchange is

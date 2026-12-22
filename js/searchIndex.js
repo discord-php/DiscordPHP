@@ -5806,6 +5806,66 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Discord-OAuth2-AccessToken.html#property_origin"
         },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization",
+            "name": "DeviceAuthorization",
+            "summary": "A\u0020pending\u0020device\u0020authorization,\u0020for\u0020linking\u0020a\u0020Discord\u0020account\u0020on\u0020a\u0020console\u0020or\u0020another\u0020device\u0020without\u0020a\u0020browser.",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html#method___construct"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization\u003A\u003AfromResponse\u0028\u0029",
+            "name": "fromResponse",
+            "summary": "Builds\u0020a\u0020device\u0020authorization\u0020from\u0020the\u0020response\u0020of\u0020\u0060oauth2\/device\/authorize\u0060.",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html#method_fromResponse"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization\u003A\u003AisExpired\u0028\u0029",
+            "name": "isExpired",
+            "summary": "Whether\u0020the\u0020codes\u0020have\u0020expired.",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html#method_isExpired"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization\u003A\u003A__debugInfo\u0028\u0029",
+            "name": "__debugInfo",
+            "summary": "",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html#method___debugInfo"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization\u003A\u003ADEFAULT_INTERVAL",
+            "name": "DEFAULT_INTERVAL",
+            "summary": "How\u0020often\u0020to\u0020poll\u0020when\u0020Discord\u0020does\u0020not\u0020say,\u0020in\u0020seconds\u0020\u0028RFC\u00208628\u0029.",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html#constant_DEFAULT_INTERVAL"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization\u003A\u003A\u0024device_code",
+            "name": "device_code",
+            "summary": "",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html#property_device_code"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization\u003A\u003A\u0024user_code",
+            "name": "user_code",
+            "summary": "",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html#property_user_code"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization\u003A\u003A\u0024verification_uri",
+            "name": "verification_uri",
+            "summary": "",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html#property_verification_uri"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization\u003A\u003A\u0024verification_uri_complete",
+            "name": "verification_uri_complete",
+            "summary": "",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html#property_verification_uri_complete"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization\u003A\u003A\u0024expires_at",
+            "name": "expires_at",
+            "summary": "",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html#property_expires_at"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\DeviceAuthorization\u003A\u003A\u0024interval",
+            "name": "interval",
+            "summary": "",
+            "url": "classes/Discord-OAuth2-DeviceAuthorization.html#property_interval"
+        },                {
             "fqsen": "\\Discord\\OAuth2\\Session",
             "name": "Session",
             "summary": "Acts\u0020as\u0020one\u0020user,\u0020with\u0020their\u0020own\u0020OAuth2\u0020token\u0020rather\u0020than\u0020the\u0020bot\u0027s.",
@@ -5956,6 +6016,26 @@ Search.appendIndex(
             "summary": "Exchanges\u0020an\u0020authorization\u0020code\u0020for\u0020a\u0020user\u0027s\u0020token\u0020and\u0020opens\u0020a\u0020session\u0020as\u0020them.",
             "url": "classes/Discord-OAuth2-SessionManager.html#method_exchangeAuthorizationCode"
         },                {
+            "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003AmergeProvisionalAccount\u0028\u0029",
+            "name": "mergeProvisionalAccount",
+            "summary": "Merges\u0020a\u0020player\u0027s\u0020provisional\u0020account\u0020into\u0020the\u0020Discord\u0020account\u0020they\u0020just\u0020authorized,\u0020and\u0020opens\u0020a\u0020session\u0020as\u0020it.",
+            "url": "classes/Discord-OAuth2-SessionManager.html#method_mergeProvisionalAccount"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003AauthorizeDevice\u0028\u0029",
+            "name": "authorizeDevice",
+            "summary": "Starts\u0020linking\u0020a\u0020Discord\u0020account\u0020on\u0020a\u0020console\u0020or\u0020another\u0020device\u0020without\u0020a\u0020browser.",
+            "url": "classes/Discord-OAuth2-SessionManager.html#method_authorizeDevice"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003AexchangeDeviceCode\u0028\u0029",
+            "name": "exchangeDeviceCode",
+            "summary": "Exchanges\u0020a\u0020device\u0020code\u0020for\u0020the\u0020player\u0027s\u0020token\u0020once,\u0020and\u0020opens\u0020a\u0020session\u0020as\u0020them.",
+            "url": "classes/Discord-OAuth2-SessionManager.html#method_exchangeDeviceCode"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003AwaitForDeviceAuthorization\u0028\u0029",
+            "name": "waitForDeviceAuthorization",
+            "summary": "Polls\u0020for\u0020the\u0020player\u0027s\u0020approval\u0020of\u0020a\u0020device\u0020authorization,\u0020and\u0020opens\u0020a\u0020session\u0020as\u0020them\u0020once\u0020they\u0020approve.",
+            "url": "classes/Discord-OAuth2-SessionManager.html#method_waitForDeviceAuthorization"
+        },                {
             "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003Arevoke\u0028\u0029",
             "name": "revoke",
             "summary": "Revokes\u0020a\u0020user\u0027s\u0020OAuth2\u0020authorization\u0020at\u0020Discord,\u0020then\u0020forgets\u0020this\u0020session\u0027s\u0020stored\u0020token.",
@@ -6006,6 +6086,21 @@ Search.appendIndex(
             "summary": "Exchanges\u0020a\u0020publisher\u0020application\u0027s\u0020token\u0020for\u0020one\u0020of\u0020its\u0020child\u0020applications\u0027\u0020tokens,\u0020and\u0020opens\u0020a\u0020session\u0020as\u0020it.",
             "url": "classes/Discord-OAuth2-SessionManager.html#method_exchangeChildToken"
         },                {
+            "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003AexchangeGrant\u0028\u0029",
+            "name": "exchangeGrant",
+            "summary": "Posts\u0020a\u0020grant\u0020to\u0020\u0060oauth2\/token\u0060\u0020as\u0020the\u0020application,\u0020and\u0020opens\u0020a\u0020session\u0020with\u0020the\u0020OAuth2\u0020token\u0020it\u0020returns.",
+            "url": "classes/Discord-OAuth2-SessionManager.html#method_exchangeGrant"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003AbasicHttp\u0028\u0029",
+            "name": "basicHttp",
+            "summary": "A\u0020client\u0020that\u0020authenticates\u0020as\u0020the\u0020application\u0020with\u0020HTTP\u0020Basic\u0020authentication,\u0020sharing\u0020the\u0020bot\u0027s\u0020driver.",
+            "url": "classes/Discord-OAuth2-SessionManager.html#method_basicHttp"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003AoauthErrorCode\u0028\u0029",
+            "name": "oauthErrorCode",
+            "summary": "The\u0020OAuth2\u0020\u0060error\u0060\u0020code\u0020of\u0020a\u0020refused\u0020token\u0020request,\u0020such\u0020as\u0020\u0060authorization_pending\u0060,\u0020if\u0020it\u0020has\u0020one.",
+            "url": "classes/Discord-OAuth2-SessionManager.html#method_oauthErrorCode"
+        },                {
             "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003Aremember\u0028\u0029",
             "name": "remember",
             "summary": "Keeps\u0020a\u0020keyed\u0020session\u0020in\u0020memory\u0020as\u0020the\u0020most\u0020recently\u0020used,\u0020dropping\u0020the\u0020least\u0020recently\u0020used\u0020past\u0020the\u0020limit.",
@@ -6030,6 +6125,11 @@ Search.appendIndex(
             "name": "DEFAULT_LIMIT",
             "summary": "How\u0020many\u0020keyed\u0020sessions\u0020to\u0020keep\u0020in\u0020memory.",
             "url": "classes/Discord-OAuth2-SessionManager.html#constant_DEFAULT_LIMIT"
+        },                {
+            "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003AOAUTH2_DEVICE_AUTHORIZE",
+            "name": "OAUTH2_DEVICE_AUTHORIZE",
+            "summary": "POST.\u0020Not\u0020in\u0020\u0060Discord\\Http\\Endpoint\u0060\u0020yet.",
+            "url": "classes/Discord-OAuth2-SessionManager.html#constant_OAUTH2_DEVICE_AUTHORIZE"
         },                {
             "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003A\u0024sessions",
             "name": "sessions",
@@ -19233,8 +19333,18 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\Voice\\Ready\u003A\u003AgetSsrcAttribute\u0028\u0029",
             "name": "getSsrcAttribute",
-            "summary": "Get\u0020the\u0020SSRC\u0020of\u0020the\u0020stream.",
+            "summary": "Get\u0020the\u0020SSRC\u0020of\u0020the\u0020first\u0020stream,\u0020as\u0020before,\u0020or\u0020the\u0020top\u002Dlevel\u0020SSRC\u0020when\u0020Discord\u0020sent\u0020no\u0020streams.",
             "url": "classes/Discord-Voice-Ready.html#method_getSsrcAttribute"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Ready\u003A\u003AgetAudioSsrcAttribute\u0028\u0029",
+            "name": "getAudioSsrcAttribute",
+            "summary": "Get\u0020the\u0020connection\u0027s\u0020own\u0020\u0028audio\u0029\u0020SSRC,\u0020from\u0020the\u0020top\u0020level\u0020of\u0020the\u0020payload.",
+            "url": "classes/Discord-Voice-Ready.html#method_getAudioSsrcAttribute"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Ready\u003A\u003AgetStreamSsrcAttribute\u0028\u0029",
+            "name": "getStreamSsrcAttribute",
+            "summary": "Get\u0020the\u0020SSRC\u0020of\u0020the\u0020first\u0020stream.",
+            "url": "classes/Discord-Voice-Ready.html#method_getStreamSsrcAttribute"
         },                {
             "fqsen": "\\Discord\\Voice\\Ready\u003A\u003AgetRtxSsrcAttribute\u0028\u0029",
             "name": "getRtxSsrcAttribute",
@@ -19255,6 +19365,11 @@ Search.appendIndex(
             "name": "getActiveAttribute",
             "summary": "Get\u0020whether\u0020the\u0020stream\u0020is\u0020active.",
             "url": "classes/Discord-Voice-Ready.html#method_getActiveAttribute"
+        },                {
+            "fqsen": "\\Discord\\Voice\\Ready\u003A\u003AgetFirstStream\u0028\u0029",
+            "name": "getFirstStream",
+            "summary": "The\u0020first\u0020stream,\u0020as\u0020an\u0020array\u0020whether\u0020the\u0020payload\u0020was\u0020decoded\u0020to\u0020arrays\u0020or\u0020objects.",
+            "url": "classes/Discord-Voice-Ready.html#method_getFirstStream"
         },                {
             "fqsen": "\\Discord\\Voice\\Ready\u003A\u003A\u0024fillable",
             "name": "fillable",
@@ -21581,9 +21696,14 @@ Search.appendIndex(
             "summary": "A\u0020client\u0020has\u0020disconnected\u0020from\u0020the\u0020voice\u0020channel.",
             "url": "classes/Discord-WebSockets-Op.html#constant_VOICE_CLIENT_DISCONNECT"
         },                {
+            "fqsen": "\\Discord\\WebSockets\\Op\u003A\u003AVOICE_MEDIA_SINK_WANTS",
+            "name": "VOICE_MEDIA_SINK_WANTS",
+            "summary": "Which\u0020users\u0027\u0020voice\u0020data\u0020the\u0020client\u0020wants\u0020to\u0020receive.\u0020Sent\u0020by\u0020the\u0020client\u0020and\u0020the\u0020server.",
+            "url": "classes/Discord-WebSockets-Op.html#constant_VOICE_MEDIA_SINK_WANTS"
+        },                {
             "fqsen": "\\Discord\\WebSockets\\Op\u003A\u003AVOICE_CLIENT_UNKNOWN_15",
             "name": "VOICE_CLIENT_UNKNOWN_15",
-            "summary": "Undocumented.",
+            "summary": "",
             "url": "classes/Discord-WebSockets-Op.html#constant_VOICE_CLIENT_UNKNOWN_15"
         },                {
             "fqsen": "\\Discord\\WebSockets\\Op\u003A\u003AVOICE_CLIENT_UNKNOWN_18",

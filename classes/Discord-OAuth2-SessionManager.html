@@ -183,6 +183,10 @@
     <a href="guide/rpc.html#optional-local-rpc-client" class="">Optional local RPC client</a>
 </h4>
 
+                                    <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="guide/reactsh.html#interactive-shell-reactsh" class="">Interactive shell (ReactSh)</a>
+</h4>
+
                         </section>
                 <section class="phpdocumentor-sidebar__category -namespaces">
             <h2 class="phpdocumentor-sidebar__category-header">Namespaces</h2>
@@ -296,7 +300,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">44</span>
+    <span class="phpdocumentor-element-found-in__line">49</span>
 
     </aside>
 
@@ -312,6 +316,8 @@ are created here too, with the bot token. Exchanging an external identity
 provider's token, unmerging by one, exchanging for a child application's
 token, and refreshing an expired token all authenticate as the application
 instead, and need the <code class="prettyprint">clientSecret</code> option.</p>
+<p>Linking a Discord account — by authorization code, or by device code on a
+console — and merging a provisional account into it also happen here.</p>
 </section>
 
 
@@ -362,6 +368,13 @@ instead, and need the <code class="prettyprint">clientSecret</code> option.</p>
         &nbsp;: mixed&nbsp;= 1000                            </span>
 </dt>
 <dd>How many keyed sessions to keep in memory.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -protected">
+    <a class="" href="classes/Discord-OAuth2-SessionManager.html#constant_OAUTH2_DEVICE_AUTHORIZE">OAUTH2_DEVICE_AUTHORIZE</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;oauth2/device/authorize&#039;                            </span>
+</dt>
+<dd>POST. Not in `Discord\Http\Endpoint` yet.</dd>
 
     </dl>
 
@@ -431,6 +444,13 @@ instead, and need the <code class="prettyprint">clientSecret</code> option.</p>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_authorizeDevice">authorizeDevice()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-DeviceAuthorization.html"><abbr title="\Discord\OAuth2\DeviceAuthorization">DeviceAuthorization</abbr></a>&gt;    </span>
+</dt>
+<dd>Starts linking a Discord account on a console or another device without a browser.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_createProvisionalAccount">createProvisionalAccount()</a>
     <span>
                                 &nbsp;: <abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;    </span>
@@ -450,6 +470,13 @@ instead, and need the <code class="prettyprint">clientSecret</code> option.</p>
                                 &nbsp;: <abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;    </span>
 </dt>
 <dd>Exchanges a publisher application&#039;s token for one of its child applications&#039; tokens, and opens a session as it.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_exchangeDeviceCode">exchangeDeviceCode()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;    </span>
+</dt>
+<dd>Exchanges a device code for the player&#039;s token once, and opens a session as them.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_exchangeExternalToken">exchangeExternalToken()</a>
@@ -479,6 +506,13 @@ instead, and need the <code class="prettyprint">clientSecret</code> option.</p>
 </dt>
 <dd>Returns the public keys that sign Discord&#039;s OpenID Connect ID tokens, as the `keys` of a JSON Web Key
 Set, ready to give a JWT library to verify an ID token with. They need no token to read.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_mergeProvisionalAccount">mergeProvisionalAccount()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;    </span>
+</dt>
+<dd>Merges a player&#039;s provisional account into the Discord account they just authorized, and opens a session as it.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_open">open()</a>
@@ -522,12 +556,40 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
 </dt>
 <dd>Separates a provisional account from the Discord account it was merged into, using the bot token.</dd>
 
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_waitForDeviceAuthorization">waitForDeviceAuthorization()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;    </span>
+</dt>
+<dd>Polls for the player&#039;s approval of a device authorization, and opens a session as them once they approve.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_basicHttp">basicHttp()</a>
+    <span>
+                                &nbsp;: <abbr title="\Discord\Http\Http">Http</abbr>    </span>
+</dt>
+<dd>A client that authenticates as the application with HTTP Basic authentication, sharing the bot&#039;s driver.</dd>
+
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_credentialsHttp">credentialsHttp()</a>
     <span>
                                 &nbsp;: <abbr title="\Discord\Http\Http">Http</abbr>    </span>
 </dt>
 <dd>A client that sends no Authorization, sharing the bot&#039;s driver.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_exchangeGrant">exchangeGrant()</a>
+    <span>
+                                &nbsp;: <abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;    </span>
+</dt>
+<dd>Posts a grant to `oauth2/token` as the application, and opens a session with the OAuth2 token it returns.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_oauthErrorCode">oauthErrorCode()</a>
+    <span>
+                                &nbsp;: ?string    </span>
+</dt>
+<dd>The OAuth2 `error` code of a refused token request, such as `authorization_pending`, if it has one.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/Discord-OAuth2-SessionManager.html#method_remember">remember()</a>
@@ -564,7 +626,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">47</span>
+    <span class="phpdocumentor-element-found-in__line">52</span>
 
     </aside>
 
@@ -576,6 +638,37 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">DEFAULT_LIMIT</span>
     = <span class="phpdocumentor-signature__default-value">1000</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -protected ">
+    <h4 class="phpdocumentor-element__name" id="constant_OAUTH2_DEVICE_AUTHORIZE">
+        OAUTH2_DEVICE_AUTHORIZE
+        <a href="classes/Discord-OAuth2-SessionManager.html#constant_OAUTH2_DEVICE_AUTHORIZE" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">55</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">POST. Not in `Discord\Http\Endpoint` yet.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">OAUTH2_DEVICE_AUTHORIZE</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;oauth2/device/authorize&#039;</span>
 </code>
 
 
@@ -611,7 +704,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">68</span>
+    <span class="phpdocumentor-element-found-in__line">76</span>
 
     </aside>
 
@@ -648,7 +741,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">57</span>
+    <span class="phpdocumentor-element-found-in__line">65</span>
 
     </aside>
 
@@ -686,7 +779,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">66</span>
+    <span class="phpdocumentor-element-found-in__line">74</span>
 
     </aside>
 
@@ -723,7 +816,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">69</span>
+    <span class="phpdocumentor-element-found-in__line">77</span>
 
     </aside>
 
@@ -760,7 +853,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">54</span>
+    <span class="phpdocumentor-element-found-in__line">62</span>
 
     </aside>
 
@@ -798,7 +891,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">67</span>
+    <span class="phpdocumentor-element-found-in__line">75</span>
 
     </aside>
 
@@ -840,7 +933,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">65</span>
+    <span class="phpdocumentor-element-found-in__line">73</span>
 
     </aside>
 
@@ -913,7 +1006,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">439</span>
+    <span class="phpdocumentor-element-found-in__line">663</span>
 
     </aside>
 
@@ -943,6 +1036,81 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_authorizeDevice">
+        authorizeDevice()
+        <a href="classes/Discord-OAuth2-SessionManager.html#method_authorizeDevice" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">206</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Starts linking a Discord account on a console or another device without a browser.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">authorizeDevice</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, string&gt;|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$scopes</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">['sdk.social_layer']</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-DeviceAuthorization.html"><abbr title="\Discord\OAuth2\DeviceAuthorization">DeviceAuthorization</abbr></a>&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Show the player the returned user code and verification URI, then call
+<abbr title="\Discord\OAuth2\waitForDeviceAuthorization()">waitForDeviceAuthorization()</abbr> to get their token once they approve it on another device.
+Requires <code class="prettyprint">clientSecret</code>.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$scopes</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, string&gt;|string</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">['sdk.social_layer']</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The scopes to request, such as <code class="prettyprint">['sdk.social_layer']</code> or <code class="prettyprint">['openid', 'sdk.social_layer_presence']</code>.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_authorizeDevice_tags">
+        Tags
+        <a href="classes/Discord-OAuth2-SessionManager.html#method_authorizeDevice_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">link</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        <a class="phpdocumentor-tag-link" href="https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-consoles#manual-device-authorization-flow"> https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-consoles#manual-device-authorization-flow </a>
+                                    </dd>
+                                <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">10.79.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-DeviceAuthorization.html"><abbr title="\Discord\OAuth2\DeviceAuthorization">DeviceAuthorization</abbr></a>&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_createProvisionalAccount">
         createProvisionalAccount()
         <a href="classes/Discord-OAuth2-SessionManager.html#method_createProvisionalAccount" class="headerlink"><i class="fas fa-link"></i></a>
@@ -951,7 +1119,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">295</span>
+    <span class="phpdocumentor-element-found-in__line">474</span>
 
     </aside>
 
@@ -1035,7 +1203,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">134</span>
+    <span class="phpdocumentor-element-found-in__line">144</span>
 
     </aside>
 
@@ -1043,7 +1211,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">exchangeAuthorizationCode</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$code</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$redirect_uri</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$key</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;</span></code>
+                    <span class="phpdocumentor-signature__name">exchangeAuthorizationCode</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$code</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$redirect_uri</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$key</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$code_verifier</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1081,6 +1249,16 @@ The caller must validate the authorization callback's state and handle denied au
 </section>
 
             </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$code_verifier</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The PKCE code verifier, when the authorization request sent a code challenge,
+such as one from the Social SDK's <code class="prettyprint">Client::Authorize</code>.</p>
+</section>
+
+            </dd>
             </dl>
 
     
@@ -1101,7 +1279,9 @@ The caller must validate the authorization callback's state and handle denied au
             </dt>
                             <dd class="phpdocumentor-tag-list__definition">
                                             <span class="phpdocumentor-tag-link">10.67.0</span>
-                                                                                                        
+                                                                                                            <section class="phpdocumentor-description"><p><code class="prettyprint">$code_verifier</code> since 10.79.0.</p>
+</section>
+
                                     </dd>
                         </dl>
 
@@ -1127,7 +1307,7 @@ The caller must validate the authorization callback's state and handle denied au
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">382</span>
+    <span class="phpdocumentor-element-found-in__line">561</span>
 
     </aside>
 
@@ -1203,6 +1383,103 @@ The caller must validate the authorization callback's state and handle denied au
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_exchangeDeviceCode">
+        exchangeDeviceCode()
+        <a href="classes/Discord-OAuth2-SessionManager.html#method_exchangeDeviceCode" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">236</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Exchanges a device code for the player&#039;s token once, and opens a session as them.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">exchangeDeviceCode</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Discord-OAuth2-DeviceAuthorization.html"><abbr title="\Discord\OAuth2\DeviceAuthorization">DeviceAuthorization</abbr></a>|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$device</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$key</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array{string, string}|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$merge_identity</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Until the player approves, Discord refuses with <code class="prettyprint">authorization_pending</code>; see
+<abbr title="\Discord\OAuth2\waitForDeviceAuthorization()">waitForDeviceAuthorization()</abbr> to poll until they do. Give an external provider's type and
+token to merge the player's provisional account into the Discord account at the same time.
+Requires <code class="prettyprint">clientSecret</code>.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$device</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Discord-OAuth2-DeviceAuthorization.html"><abbr title="\Discord\OAuth2\DeviceAuthorization">DeviceAuthorization</abbr></a>|string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The authorization from <abbr title="\Discord\OAuth2\authorizeDevice()">authorizeDevice()</abbr>, or its device code.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$key</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>What to store the token under; not stored if omitted.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$merge_identity</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array{string, string}|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The provisional account's <code class="prettyprint">[external_auth_type, external_auth_token]</code>, to merge it.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_exchangeDeviceCode_tags">
+        Tags
+        <a href="classes/Discord-OAuth2-SessionManager.html#method_exchangeDeviceCode_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">link</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        <a class="phpdocumentor-tag-link" href="https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-consoles#step-4-exchange-device-code-for-access-token"> https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-consoles#step-4-exchange-device-code-for-access-token </a>
+                                    </dd>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        <a class="phpdocumentor-tag-link" href="https://docs.discord.com/developers/discord-social-sdk/development-guides/provisional-accounts/merging-accounts#console"> https://docs.discord.com/developers/discord-social-sdk/development-guides/provisional-accounts/merging-accounts#console </a>
+                                    </dd>
+                                <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">10.79.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_exchangeExternalToken">
         exchangeExternalToken()
         <a href="classes/Discord-OAuth2-SessionManager.html#method_exchangeExternalToken" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1211,7 +1488,7 @@ The caller must validate the authorization callback's state and handle denied au
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">336</span>
+    <span class="phpdocumentor-element-found-in__line">515</span>
 
     </aside>
 
@@ -1295,7 +1572,7 @@ The caller must validate the authorization callback's state and handle denied au
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">275</span>
+    <span class="phpdocumentor-element-found-in__line">454</span>
 
     </aside>
 
@@ -1346,7 +1623,7 @@ The caller must validate the authorization callback's state and handle denied au
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">184</span>
+    <span class="phpdocumentor-element-found-in__line">363</span>
 
     </aside>
 
@@ -1397,7 +1674,7 @@ The caller must validate the authorization callback's state and handle denied au
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">85</span>
+    <span class="phpdocumentor-element-found-in__line">93</span>
 
     </aside>
 
@@ -1451,6 +1728,130 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_mergeProvisionalAccount">
+        mergeProvisionalAccount()
+        <a href="classes/Discord-OAuth2-SessionManager.html#method_mergeProvisionalAccount" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">179</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Merges a player&#039;s provisional account into the Discord account they just authorized, and opens a session as it.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">mergeProvisionalAccount</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$code</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$redirect_uri</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$external_auth_type</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$external_auth_token</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$code_verifier</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$key</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>The player authorizes as usual, such as with the Social SDK's <code class="prettyprint">Client::Authorize</code>, and the game sends
+your backend the code, the PKCE code verifier, the redirect URI and the provisional account's external
+token. The returned token is an ordinary OAuth2 token for the Discord account, and can be refreshed.
+Discord moves the provisional account's friends, DMs and lobbies over asynchronously after this resolves.</p>
+<p>Requires <code class="prettyprint">clientSecret</code>.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$code</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The authorization code returned by Discord.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$redirect_uri</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The exact redirect URI used for the authorization request.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$external_auth_type</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The provisional account's provider type, such as <code class="prettyprint">OIDC</code>, or
+<code class="prettyprint">DISCORD_BOT_ISSUED_ACCESS_TOKEN</code> for one made with <abbr title="\Discord\OAuth2\createProvisionalAccount()">createProvisionalAccount()</abbr>.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$external_auth_token</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The provider's token, or for <code class="prettyprint">DISCORD_BOT_ISSUED_ACCESS_TOKEN</code> the provisional
+account's access token (not its external user id).</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$code_verifier</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The PKCE code verifier, when the authorization request sent a code challenge.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$key</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>What to store the token under; not stored if omitted.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_mergeProvisionalAccount_tags">
+        Tags
+        <a href="classes/Discord-OAuth2-SessionManager.html#method_mergeProvisionalAccount_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">link</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        <a class="phpdocumentor-tag-link" href="https://docs.discord.com/developers/discord-social-sdk/development-guides/provisional-accounts/merging-accounts#merging-provisional-accounts-for-servers"> https://docs.discord.com/developers/discord-social-sdk/development-guides/provisional-accounts/merging-accounts#merging-provisional-accounts-for-servers </a>
+                                    </dd>
+                                <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">10.79.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_open">
         open()
         <a href="classes/Discord-OAuth2-SessionManager.html#method_open" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1459,7 +1860,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">99</span>
+    <span class="phpdocumentor-element-found-in__line">107</span>
 
     </aside>
 
@@ -1519,7 +1920,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">230</span>
+    <span class="phpdocumentor-element-found-in__line">409</span>
 
     </aside>
 
@@ -1584,7 +1985,7 @@ Known provisional and child origins reject without a request; repeat their issua
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">205</span>
+    <span class="phpdocumentor-element-found-in__line">384</span>
 
     </aside>
 
@@ -1655,7 +2056,7 @@ Known provisional and child origins reject without a request; repeat their issua
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">166</span>
+    <span class="phpdocumentor-element-found-in__line">345</span>
 
     </aside>
 
@@ -1740,7 +2141,7 @@ Retained Session objects must no longer be used after a successful revocation.</
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">359</span>
+    <span class="phpdocumentor-element-found-in__line">538</span>
 
     </aside>
 
@@ -1816,7 +2217,7 @@ Discord deletes the rest.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">318</span>
+    <span class="phpdocumentor-element-found-in__line">497</span>
 
     </aside>
 
@@ -1871,6 +2272,159 @@ Discord deletes the rest.</p>
                     <article
         class="phpdocumentor-element
             -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_waitForDeviceAuthorization">
+        waitForDeviceAuthorization()
+        <a href="classes/Discord-OAuth2-SessionManager.html#method_waitForDeviceAuthorization" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">269</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Polls for the player&#039;s approval of a device authorization, and opens a session as them once they approve.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">waitForDeviceAuthorization</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/Discord-OAuth2-DeviceAuthorization.html"><abbr title="\Discord\OAuth2\DeviceAuthorization">DeviceAuthorization</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$device</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$key</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array{string, string}|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$merge_identity</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Waits <code class="prettyprint">interval</code> seconds between attempts, and five seconds more each time Discord asks it to slow
+down. Rejects with a <abbr title="\DomainException">DomainException</abbr> once the codes expire, and with Discord's error if the
+player denies the request or anything else goes wrong. Cancelling the returned promise stops polling.
+Requires <code class="prettyprint">clientSecret</code>.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$device</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/Discord-OAuth2-DeviceAuthorization.html"><abbr title="\Discord\OAuth2\DeviceAuthorization">DeviceAuthorization</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The authorization from <abbr title="\Discord\OAuth2\authorizeDevice()">authorizeDevice()</abbr>.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$key</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>What to store the token under; not stored if omitted.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$merge_identity</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array{string, string}|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The provisional account's <code class="prettyprint">[external_auth_type, external_auth_token]</code>, to merge it.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_waitForDeviceAuthorization_tags">
+        Tags
+        <a href="classes/Discord-OAuth2-SessionManager.html#method_waitForDeviceAuthorization_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">link</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        <a class="phpdocumentor-tag-link" href="https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-consoles#step-3-poll-for-users-authorization"> https://docs.discord.com/developers/discord-social-sdk/development-guides/account-linking-on-consoles#step-3-poll-for-users-authorization </a>
+                                    </dd>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        <a class="phpdocumentor-tag-link" href="https://www.rfc-editor.org/rfc/rfc8628#section-3.5"> https://www.rfc-editor.org/rfc/rfc8628#section-3.5 </a>
+                                    </dd>
+                                <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">10.79.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_basicHttp">
+        basicHttp()
+        <a href="classes/Discord-OAuth2-SessionManager.html#method_basicHttp" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">592</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">A client that authenticates as the application with HTTP Basic authentication, sharing the bot&#039;s driver.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">basicHttp</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$client_id</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$client_secret</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Discord\Http\Http">Http</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$client_id</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$client_secret</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\Discord\Http\Http">Http</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
             -protected
                                                         "
 >
@@ -1882,7 +2436,7 @@ Discord deletes the rest.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">433</span>
+    <span class="phpdocumentor-element-found-in__line">657</span>
 
     </aside>
 
@@ -1913,6 +2467,115 @@ Discord deletes the rest.</p>
             -protected
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_exchangeGrant">
+        exchangeGrant()
+        <a href="classes/Discord-OAuth2-SessionManager.html#method_exchangeGrant" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">580</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Posts a grant to `oauth2/token` as the application, and opens a session with the OAuth2 token it returns.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">exchangeGrant</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string, string&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$form</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$key</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$form</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, string&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The grant's form fields.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$key</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>What to store the token under; not stored if omitted.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\React\Promise\PromiseInterface">PromiseInterface</abbr>&lt;string|int, <a href="classes/Discord-OAuth2-Session.html"><abbr title="\Discord\OAuth2\Session">Session</abbr></a>&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_oauthErrorCode">
+        oauthErrorCode()
+        <a href="classes/Discord-OAuth2-SessionManager.html#method_oauthErrorCode" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">600</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The OAuth2 `error` code of a refused token request, such as `authorization_pending`, if it has one.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">oauthErrorCode</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Throwable">Throwable</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$error</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">?string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$error</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Throwable">Throwable</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">?string</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_remember">
         remember()
         <a href="classes/Discord-OAuth2-SessionManager.html#method_remember" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1921,7 +2584,7 @@ Discord deletes the rest.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">396</span>
+    <span class="phpdocumentor-element-found-in__line">620</span>
 
     </aside>
 
@@ -1977,7 +2640,7 @@ Discord deletes the rest.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/OAuth2/SessionManager.php"><a href="files/src-discord-oauth2-sessionmanager.html"><abbr title="src/Discord/OAuth2/SessionManager.php">SessionManager.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">415</span>
+    <span class="phpdocumentor-element-found-in__line">639</span>
 
     </aside>
 
@@ -2037,6 +2700,7 @@ Discord deletes the rest.</p>
                 <li>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#constant_DEFAULT_LIMIT">DEFAULT_LIMIT</a></li>
+                                                    <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#constant_OAUTH2_DEVICE_AUTHORIZE">OAUTH2_DEVICE_AUTHORIZE</a></li>
                                             </ul>
                 </li>
             
@@ -2057,20 +2721,27 @@ Discord deletes the rest.</p>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method___construct">__construct()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method___debugInfo">__debugInfo()</a></li>
+                                            <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_authorizeDevice">authorizeDevice()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_createProvisionalAccount">createProvisionalAccount()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_exchangeAuthorizationCode">exchangeAuthorizationCode()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_exchangeChildToken">exchangeChildToken()</a></li>
+                                            <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_exchangeDeviceCode">exchangeDeviceCode()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_exchangeExternalToken">exchangeExternalToken()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_forget">forget()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_get">get()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_getPublicKeys">getPublicKeys()</a></li>
+                                            <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_mergeProvisionalAccount">mergeProvisionalAccount()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_open">open()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_refresh">refresh()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_resume">resume()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_revoke">revoke()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_unmergeExternalAccount">unmergeExternalAccount()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_unmergeProvisionalAccount">unmergeProvisionalAccount()</a></li>
+                                            <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_waitForDeviceAuthorization">waitForDeviceAuthorization()</a></li>
+                                            <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_basicHttp">basicHttp()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_credentialsHttp">credentialsHttp()</a></li>
+                                            <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_exchangeGrant">exchangeGrant()</a></li>
+                                            <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_oauthErrorCode">oauthErrorCode()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_remember">remember()</a></li>
                                             <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#method_withCredentials">withCredentials()</a></li>
                                     </ul>
