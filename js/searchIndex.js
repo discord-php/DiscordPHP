@@ -4306,6 +4306,11 @@ Search.appendIndex(
             "summary": "The\u0020resume_gateway_url\u0020that\u0020the\u0020WebSocket\u0020client\u0020will\u0020reconnect\u0020to.",
             "url": "classes/Discord-Discord.html#property_resume_gateway_url"
         },                {
+            "fqsen": "\\Discord\\Discord\u003A\u003A\u0024resumable",
+            "name": "resumable",
+            "summary": "Whether\u0020Discord\u0020still\u0020keeps\u0020the\u0020session,\u0020so\u0020that\u0020a\u0020new\u0020connection\u0020can\u0020resume\u0020it.",
+            "url": "classes/Discord-Discord.html#property_resumable"
+        },                {
             "fqsen": "\\Discord\\Discord\u003A\u003A\u0024encoding",
             "name": "encoding",
             "summary": "What\u0020encoding\u0020the\u0020client\u0020will\u0020use,\u0020either\u0020\u0060json\u0060\u0020or\u0020\u0060etf\u0060.",
@@ -4920,6 +4925,11 @@ Search.appendIndex(
             "name": "config",
             "summary": "Cache\u0020configuration.",
             "url": "classes/Discord-Helpers-CacheWrapper.html#property_config"
+        },                {
+            "fqsen": "\\Discord\\Helpers\\CacheWrapper\u003A\u003A\u0024sweeper",
+            "name": "sweeper",
+            "summary": "The\u0020heartbeat\u0020listener\u0020that\u0020calls\u0020\u007B\u0040see\u0020sweep\u0028\u0029\u007D,\u0020or\u0020null\u0020if\u0020sweeping\u0020is\u0020off.",
+            "url": "classes/Discord-Helpers-CacheWrapper.html#property_sweeper"
         },                {
             "fqsen": "\\Discord\\Helpers\\DynamicPropertyMutatorTrait",
             "name": "DynamicPropertyMutatorTrait",
@@ -17031,6 +17041,11 @@ Search.appendIndex(
             "summary": "AbstractRepository\u0020constructor.",
             "url": "classes/Discord-Repository-ActivityInstanceRepository.html#method___construct"
         },                {
+            "fqsen": "\\Discord\\Repository\\ActivityInstanceRepository\u003A\u003A\u0024discrim",
+            "name": "discrim",
+            "summary": "The\u0020collection\u0020discriminator.",
+            "url": "classes/Discord-Repository-ActivityInstanceRepository.html#property_discrim"
+        },                {
             "fqsen": "\\Discord\\Repository\\ActivityInstanceRepository\u003A\u003A\u0024endpoints",
             "name": "endpoints",
             "summary": "Endpoints\u0020for\u0020interacting\u0020with\u0020the\u0020Discord\u0020servers.",
@@ -17155,6 +17170,11 @@ Search.appendIndex(
             "name": "PollAnswerRepository",
             "summary": "Contains\u0020poll\u0020answers\u0020on\u0020a\u0020poll\u0020in\u0020a\u0020message.",
             "url": "classes/Discord-Repository-Channel-PollAnswerRepository.html"
+        },                {
+            "fqsen": "\\Discord\\Repository\\Channel\\PollAnswerRepository\u003A\u003A\u0024discrim",
+            "name": "discrim",
+            "summary": "The\u0020collection\u0020discriminator.",
+            "url": "classes/Discord-Repository-Channel-PollAnswerRepository.html#property_discrim"
         },                {
             "fqsen": "\\Discord\\Repository\\Channel\\PollAnswerRepository\u003A\u003A\u0024endpoints",
             "name": "endpoints",

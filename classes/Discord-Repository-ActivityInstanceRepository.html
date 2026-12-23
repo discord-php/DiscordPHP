@@ -366,12 +366,6 @@
                         &nbsp;: <a href="classes/Discord-Helpers-CacheWrapper.html"><abbr title="\Discord\Helpers\CacheWrapper">CacheWrapper</abbr></a>            </span>
 </dt>
 
-            <dt class="phpdocumentor-table-of-contents__entry -property -public">
-    <a class="" href="classes/Discord-Repository-AbstractRepository.html#property_discrim">$discrim</a>
-    <span>
-                        &nbsp;: string            </span>
-</dt>
-
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Repository-ActivityInstanceRepository.html#property_class">$class</a>
     <span>
@@ -384,6 +378,13 @@
     <span>
                         &nbsp;: mixed            </span>
 </dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/Discord-Repository-ActivityInstanceRepository.html#property_discrim">$discrim</a>
+    <span>
+                        &nbsp;: string            </span>
+</dt>
+<dd>The collection discriminator.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/Discord-Repository-ActivityInstanceRepository.html#property_endpoints">$endpoints</a>
@@ -701,45 +702,6 @@ where the callback returns `true` when given the part.</dd>
         class="
             phpdocumentor-element
             -property
-            -public
-                                                                    "
->
-    <h4 class="phpdocumentor-element__name" id="property_discrim">
-        $discrim
-        <a href="classes/Discord-Repository-AbstractRepository.html#property_discrim" class="headerlink"><i class="fas fa-link"></i></a>
-
-        <span class="phpdocumentor-element__modifiers">
-                                            </span>
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Repository/AbstractRepository.php"><a href="files/src-discord-repository-abstractrepository.html"><abbr title="src/Discord/Repository/AbstractRepository.php">AbstractRepository.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">0</span>
-
-    </aside>
-
-    
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-        <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">string</span>
-    <span class="phpdocumentor-signature__name">$discrim</span>
-    </code>
-
-        <section class="phpdocumentor-description"><p>The discriminator.</p>
-</section>
-
-    
-    
-
-        
-        
-
-</article>
-                    <article
-        class="
-            phpdocumentor-element
-            -property
             -protected
                                                                     "
 >
@@ -753,7 +715,7 @@ where the callback returns `true` when given the part.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Repository/ActivityInstanceRepository.php"><a href="files/src-discord-repository-activityinstancerepository.html"><abbr title="src/Discord/Repository/ActivityInstanceRepository.php">ActivityInstanceRepository.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">40</span>
+    <span class="phpdocumentor-element-found-in__line">45</span>
 
     </aside>
 
@@ -831,6 +793,59 @@ where the callback returns `true` when given the part.</dd>
             -protected
                                                                     "
 >
+    <h4 class="phpdocumentor-element__name" id="property_discrim">
+        $discrim
+        <a href="classes/Discord-Repository-ActivityInstanceRepository.html#property_discrim" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Repository/ActivityInstanceRepository.php"><a href="files/src-discord-repository-activityinstancerepository.html"><abbr title="src/Discord/Repository/ActivityInstanceRepository.php">ActivityInstanceRepository.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">33</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The collection discriminator.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">string</span>
+    <span class="phpdocumentor-signature__name">$discrim</span>
+     = <span class="phpdocumentor-signature__default-value">&#039;instance_id&#039;</span></code>
+
+    
+        <section class="phpdocumentor-description"><p>Discriminator.</p>
+</section>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="property_discrim_tags">
+        Tags
+        <a href="classes/Discord-Repository-ActivityInstanceRepository.html#property_discrim_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">inheritDoc</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
     <h4 class="phpdocumentor-element__name" id="property_endpoints">
         $endpoints
         <a href="classes/Discord-Repository-ActivityInstanceRepository.html#property_endpoints" class="headerlink"><i class="fas fa-link"></i></a>
@@ -841,7 +856,7 @@ where the callback returns `true` when given the part.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Repository/ActivityInstanceRepository.php"><a href="files/src-discord-repository-activityinstancerepository.html"><abbr title="src/Discord/Repository/ActivityInstanceRepository.php">ActivityInstanceRepository.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">33</span>
+    <span class="phpdocumentor-element-found-in__line">38</span>
 
     </aside>
 
@@ -1142,7 +1157,7 @@ This was changed to use the <code class="prettyprint">__Collection__method</code
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="src/Discord/Repository/ActivityInstanceRepository.php"><a href="files/src-discord-repository-activityinstancerepository.html"><abbr title="src/Discord/Repository/ActivityInstanceRepository.php">ActivityInstanceRepository.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">45</span>
+    <span class="phpdocumentor-element-found-in__line">50</span>
 
     </aside>
 
@@ -2827,9 +2842,9 @@ names them again.</p>
                 <li>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="classes/Discord-Repository-AbstractRepository.html#property_cache">$cache</a></li>
-                                                    <li class=""><a href="classes/Discord-Repository-AbstractRepository.html#property_discrim">$discrim</a></li>
                                                     <li class=""><a href="classes/Discord-Repository-ActivityInstanceRepository.html#property_class">$class</a></li>
                                                     <li class=""><a href="classes/Discord-Repository-AbstractRepository.html#property_discord">$discord</a></li>
+                                                    <li class=""><a href="classes/Discord-Repository-ActivityInstanceRepository.html#property_discrim">$discrim</a></li>
                                                     <li class=""><a href="classes/Discord-Repository-ActivityInstanceRepository.html#property_endpoints">$endpoints</a></li>
                                                     <li class=""><a href="classes/Discord-Repository-AbstractRepository.html#property_factory">$factory</a></li>
                                                     <li class=""><a href="classes/Discord-Repository-AbstractRepository.html#property_http">$http</a></li>
