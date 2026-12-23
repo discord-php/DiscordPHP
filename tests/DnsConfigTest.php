@@ -47,19 +47,38 @@ final class DnsConfigTest extends TestCase
         $this->assertInstanceOf(Config::class, $method->invoke(null));
     }
 
-    public function testResolvedNameserverIsSharedWithSocketConnectors(): void
+    public function testEveryNameserverIsSharedWithSocketConnectors(): void
     {
         $config = new Config();
-        $config->nameservers = ['1.1.1.1'];
+        $config->nameservers = ['192.0.2.1', '1.1.1.1'];
 
+        $this->assertSame($config, self::resolveSocketDns(['dnsConfig' => $config]));
+    }
+
+    public function testNameserverStringIsSharedWithSocketConnectors(): void
+    {
+        $this->assertSame('1.1.1.1', self::resolveSocketDns(['dnsConfig' => '1.1.1.1']));
+    }
+
+    public function testGivenSocketNameserverIsKept(): void
+    {
+        $this->assertSame('1.1.1.1', self::resolveSocketDns(['socket_options' => ['dns' => '1.1.1.1']]));
+    }
+
+    public function testEmptyConfigIsNotSharedWithSocketConnectors(): void
+    {
+        $this->assertNull(self::resolveSocketDns(['dnsConfig' => new Config()]));
+    }
+
+    private static function resolveSocketDns(array $options): mixed
+    {
         $method = new ReflectionMethod(Discord::class, 'resolveOptions');
         $discord = (new ReflectionClass(Discord::class))->newInstanceWithoutConstructor();
-        $options = $method->invoke($discord, [
-            'token' => 'dns-test-token',
-            'dnsConfig' => $config,
-            'logger' => new Psr\Log\NullLogger(),
-        ]);
 
-        $this->assertSame('1.1.1.1', $options['socket_options']['dns']);
+        return $method->invoke($discord, [
+            'token' => 'dns-test-token',
+            'logger' => new Psr\Log\NullLogger(),
+            ...$options,
+        ])['socket_options']['dns'] ?? null;
     }
 }
