@@ -58,6 +58,7 @@ use function React\Promise\reject;
  * @property string|null        $primary_sku_id                       If this application is a game sold on Discord, this field will be the id of the "Game SKU" that is created, if exists.
  * @property string|null        $slug                                 If this application is a game sold on Discord, this field will be the URL slug that links to the store page.
  * @property string|null        $conjure_project_id                   The ID of the application's Conjure project, if it has one.
+ * @property string|null        $vibegrations_project_id              The ID of the application's Vibegrations project, if it has one.
  * @property string|null        $cover_image                          The application's default rich presence invite cover image URL.
  * @property string|null        $cover_image_hash                     The application's default rich presence invite cover image hash.
  * @property int                $flags                                The application's legacy public flags. The `flags` field is serialized as a number; however, this number will not grow beyond 31 bits.
@@ -108,6 +109,7 @@ class Application extends Part
         'primary_sku_id',
         'slug',
         'conjure_project_id',
+        'vibegrations_project_id',
         'cover_image',
         'flags',
         'flags_new',
