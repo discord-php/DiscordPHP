@@ -1,6 +1,6 @@
 {
-    "spec": "https://github.com/discord/discord-api-spec/blob/afdaeda7b93938bbdc00e76d51436a5747732b80/specs/openapi_preview.json",
-    "commit": "afdaeda7b93938bbdc00e76d51436a5747732b80",
+    "spec": "https://github.com/discord/discord-api-spec/blob/860a27080be053cf05dc1a7f810eec5e0631ef43/specs/openapi_preview.json",
+    "commit": "860a27080be053cf05dc1a7f810eec5e0631ef43",
     "date": "2026-12-22",
     "unimplemented": {
         "GET /channels/{channel_id}/pins": "Deprecated. DiscordPHP pins through the /channels/{channel_id}/messages/pins routes that replace it.",

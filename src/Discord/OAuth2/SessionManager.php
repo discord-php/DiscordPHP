@@ -51,8 +51,8 @@ class SessionManager
     /** How many keyed sessions to keep in memory. */
     public const DEFAULT_LIMIT = 1000;
 
-    /** POST. Not in `Discord\Http\Endpoint` yet. */
-    protected const OAUTH2_DEVICE_AUTHORIZE = 'oauth2/device/authorize';
+    /** @deprecated Use {@see Endpoint::OAUTH2_DEVICE_AUTHORIZE} directly. */
+    protected const OAUTH2_DEVICE_AUTHORIZE = Endpoint::OAUTH2_DEVICE_AUTHORIZE;
 
     /**
      * Keyed sessions, least recently used first.
@@ -208,7 +208,7 @@ class SessionManager
         $scope = is_array($scopes) ? implode(' ', $scopes) : $scopes;
 
         return $this->withCredentials(fn (string $client_id, string $client_secret) => $this->basicHttp($client_id, $client_secret)->post(
-            self::OAUTH2_DEVICE_AUTHORIZE,
+            Endpoint::OAUTH2_DEVICE_AUTHORIZE,
             http_build_query(['scope' => $scope]),
             ['Content-Type' => 'application/x-www-form-urlencoded']
         )->then(static fn ($response) => DeviceAuthorization::fromResponse($response)));

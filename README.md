@@ -45,7 +45,12 @@ Before you start using this Library, you **need** to know how PHP, Event Loops, 
 
 #### Voice Requirements
 
-- [DiscordPHP-Voice](https://github.com/discord-php/DiscordPHP-Voice)
+- [DiscordPHP-Voice](https://github.com/discord-php/DiscordPHP-Voice) (`discord-php-helpers/voice`, installed with DiscordPHP)
+- 64-bit PHP 8.3 or higher
+- [`ext-ffi`](https://www.php.net/manual/en/book.ffi.php) and [`ext-sodium`](https://www.php.net/manual/en/book.sodium.php)
+- `libdave` (for Discord's end-to-end encrypted voice/video calls)
+- FFmpeg
+- Optional zero-dependency [Rigmesh integration](https://github.com/discord-php/DiscordPHP-Voice/blob/main/docs/RIGMESH.md) for local audio bridging and fail-soft TTS/transcode offload (see also `guide/rigmesh.rst`).
 
 ### Windows and SSL
 

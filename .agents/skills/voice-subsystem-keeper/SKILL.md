@@ -19,7 +19,7 @@ Voice support is split across three locations. Understand the boundary before to
 | --- | --- |
 | `src/Discord/Voice/*` | Internal protocol types: opcodes (Hello, Ready, Speaking), session description, voice packets, encryption classes and traits. These are pure data/crypto — no audio I/O. |
 | `src/Discord/Discord.php` | Runtime integration: `joinVoiceChannel()`, voice state update handlers, voice server update handlers. This is where the external voice client is wired to gateway events. |
-| `discord-php-helpers/voice` (external package) | `Manager` and `VoiceClient`: actual audio I/O, Opus encoding, UDP transport, stream management. DiscordPHP delegates audio work here. |
+| `discord-php-helpers/voice` (external package) | `Manager` and `VoiceClient`: actual audio I/O, Opus encoding, DAVE E2EE (`libdave`, `ext-ffi`), UDP transport, stream management, and optional zero-dependency Rigmesh integration (`Discord\Voice\Rigmesh\*`, `IntegratesRigmesh`). DiscordPHP delegates audio work here. |
 
 **Rule:** do not blur these boundaries. Protocol types belong in `Voice/*`, audio I/O belongs in the external package, and wiring belongs in `Discord.php`.
 
@@ -68,11 +68,13 @@ The classes in `src/Discord/Voice/` model these protocol steps as typed value ob
 
 `discord-php-helpers/voice` owns all audio work:
 - Opus codec encoding/decoding
+- DAVE end-to-end encryption (`libdave`, `ext-ffi`)
 - UDP socket management
 - OGG/Opus stream handling
 - FFmpeg process integration
+- Optional zero-dependency Rigmesh integration (`Discord\Voice\Rigmesh\*`, `IntegratesRigmesh` trait on `VoiceClient`)
 
-**Do not replicate any of this in `src/Discord/Voice/`.** If you need to add audio capability, contribute to the external package or wrap it.
+**Do not replicate any of this (or Rigmesh IPC) in `src/Discord/Voice/`.** If you need to add audio or Rigmesh voice capability, contribute to the external package or wrap it.
 
 ### Old* files
 

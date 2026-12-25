@@ -28,7 +28,7 @@
         "monolog/monolog": "^2.1.1 || ^3.0",
         "react/event-loop": "^1.2",
         "ext-zlib": "*",
-        "discord-php/http": "^10.9.10",
+        "discord-php/http": "^10.9.11",
         "react/child-process": "^0.6.3",
         "discord/interactions": "^2.2",
         "react/async": "^4.0 || ^3.0",
@@ -56,8 +56,7 @@
         }
     },
     "suggest": {
-        "ext-ffi": "ForRequired for voice support.",
-        "discord-php-helpers/voice": "Required for voice support.",
+        "ext-ffi": "Required for voice support.",
         "ext-gmp": "For 64 bit calculations on x86 (32 bit) PHP.",
         "ext-uv": "For a faster, and more performant loop. Preferred.",
         "ext-ev": "For a faster, and more performant loop.",
@@ -68,7 +67,10 @@
         "ext-zstd": "For Zstandard compression support.",
         "laracord/laracord": "Provides Laracord integration for DiscordPHP.",
         "wyrihaximus/react-cache-redis": "For a Redis-backed repository cache, passed as the `cache` option.",
-        "discord-php/reactsh": "A REPL for inspecting and driving a running bot from its terminal, without blocking the event loop."
+        "discord-php/reactsh": "A REPL for inspecting and driving a running bot from its terminal, without blocking the event loop.",
+        "valgorithms/rigmesh-ram": "Optional (PHP 8.6+): zero-Redis distributed RAM cache (RigmeshRamCache) for the `cache` option.",
+        "valgorithms/rigmesh-discord": "Optional (PHP 8.6+): multi-host shard coordinator (RigmeshShardCoordinator), voice offload bridge (MeshVoiceOffloadBridge), and Discord control plane.",
+        "valgorithms/rigmesh-audio": "Optional (PHP 8.6+): in-process multi-bus software audio mixer, DSP chain, and WAV recorder for DiscordPHP-Voice."
     },
     "scripts": {
         "pint": ["./vendor/bin/pint --config ./pint.json ./src"],
