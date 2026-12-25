@@ -88,7 +88,7 @@ class VoicePacket
      * @param bool        $encryption (Deprecated) Whether the packet should be encrypted.
      * @param string|null $key        (Deprecated) The encryption key.
      */
-    public function __construct(string $data, int $ssrc, int $seq, float $timestamp, bool $encryption = false, ?string $key = null)
+    public function __construct(string $data, int $ssrc, int $seq, float $timestamp, bool $encryption = false, #[\SensitiveParameter] ?string $key = null)
     {
         $this->ssrc = $ssrc;
         $this->seq = $seq;
@@ -173,7 +173,7 @@ class VoicePacket
      *
      * @deprecated 10.41.0 Use `VoiceGroupCrypto::encryptRTPPacket()`
      */
-    protected function initBufferEncryption(string $data, string $key): void
+    protected function initBufferEncryption(string $data, #[\SensitiveParameter] string $key): void
     {
         $header = (string) $this->buildHeader();
         $encrypted = \sodium_crypto_secretbox($data, str_pad($header, 24, "\0"), $key);

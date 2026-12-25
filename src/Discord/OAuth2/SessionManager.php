@@ -104,7 +104,7 @@ class SessionManager
      *
      * @return PromiseInterface<Session>
      */
-    public function open($token, ?string $key = null): PromiseInterface
+    public function open(#[\SensitiveParameter] $token, ?string $key = null): PromiseInterface
     {
         try {
             $token = $token instanceof AccessToken ? $token : AccessToken::fromResponse($token);
@@ -141,7 +141,7 @@ class SessionManager
      *
      * @since 10.67.0 `$code_verifier` since 10.79.0.
      */
-    public function exchangeAuthorizationCode(string $code, string $redirect_uri, ?string $key = null, ?string $code_verifier = null): PromiseInterface
+    public function exchangeAuthorizationCode(#[\SensitiveParameter] string $code, string $redirect_uri, ?string $key = null, #[\SensitiveParameter] ?string $code_verifier = null): PromiseInterface
     {
         return $this->exchangeGrant(array_filter([
             'grant_type' => 'authorization_code',
@@ -176,7 +176,7 @@ class SessionManager
      *
      * @since 10.79.0
      */
-    public function mergeProvisionalAccount(string $code, string $redirect_uri, string $external_auth_type, string $external_auth_token, ?string $code_verifier = null, ?string $key = null): PromiseInterface
+    public function mergeProvisionalAccount(#[\SensitiveParameter] string $code, string $redirect_uri, string $external_auth_type, #[\SensitiveParameter] string $external_auth_token, #[\SensitiveParameter] ?string $code_verifier = null, ?string $key = null): PromiseInterface
     {
         return $this->exchangeGrant(array_filter([
             'grant_type' => 'authorization_code',
@@ -512,7 +512,7 @@ class SessionManager
      *
      * @return PromiseInterface<Session>
      */
-    public function exchangeExternalToken(string $external_auth_type, string $external_auth_token, ?string $key = null): PromiseInterface
+    public function exchangeExternalToken(string $external_auth_type, #[\SensitiveParameter] string $external_auth_token, ?string $key = null): PromiseInterface
     {
         return $this->withCredentials(fn (string $client_id, string $client_secret) => $this->credentialsHttp()->post(Endpoint::PARTNER_SDK_TOKEN, [
             'client_id' => $client_id,
@@ -535,7 +535,7 @@ class SessionManager
      *
      * @return PromiseInterface
      */
-    public function unmergeExternalAccount(string $external_auth_type, string $external_auth_token): PromiseInterface
+    public function unmergeExternalAccount(string $external_auth_type, #[\SensitiveParameter] string $external_auth_token): PromiseInterface
     {
         return $this->withCredentials(fn (string $client_id, string $client_secret) => $this->credentialsHttp()->post(Endpoint::PARTNER_SDK_PROVISIONAL_ACCOUNTS_UNMERGE, [
             'client_id' => $client_id,
@@ -589,7 +589,7 @@ class SessionManager
     /**
      * A client that authenticates as the application with HTTP Basic authentication, sharing the bot's driver.
      */
-    protected function basicHttp(string $client_id, string $client_secret): Http
+    protected function basicHttp(string $client_id, #[\SensitiveParameter] string $client_secret): Http
     {
         return new Http('Basic '.base64_encode("{$client_id}:{$client_secret}"), $this->discord->getLoop(), $this->discord->getLogger(), $this->discord->getHttpClient()->getDriver());
     }

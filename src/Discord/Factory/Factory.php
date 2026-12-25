@@ -54,6 +54,7 @@ class Factory
      *
      * @deprecated 10.37.4 Use `Factory::part()` or `Factory::repository()`
      */
+    #[\NoDiscard('Returns the constructed instance; use or return it.')]
     public function create(string $class, $data = [], bool $created = false)
     {
         if (! is_array($data)) {
@@ -87,6 +88,7 @@ class Factory
      *
      * @return Part The part.
      */
+    #[\NoDiscard('Returns the constructed instance; use or return it.')]
     public function part(string $class, array $data = [], bool $created = false): Part
     {
         return new $class($this->discord, $data, $created);
@@ -100,6 +102,7 @@ class Factory
      *
      * @return AbstractRepository The repository.
      */
+    #[\NoDiscard('Returns the constructed instance; use or return it.')]
     public function repository(string $class, array $data = []): AbstractRepository
     {
         return new $class($this->discord, $data);
