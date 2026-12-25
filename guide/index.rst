@@ -17,6 +17,7 @@
    rpc
    reactsh
    rigmesh
+   v11-migration
 
 =====
 Guide

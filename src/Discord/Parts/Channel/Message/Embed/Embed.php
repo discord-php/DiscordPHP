@@ -419,9 +419,7 @@ class Embed extends Part
             $field['inline'] = $inline;
         }
 
-        $this->factory->part(Field::class, $field);
-
-        return $this->addField($field);
+        return $this->addField($this->factory->part(Field::class, $field));
     }
 
     /**

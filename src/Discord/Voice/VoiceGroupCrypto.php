@@ -48,7 +48,7 @@ class VoiceGroupCrypto implements VoiceGroupCryptoInterface
      * @param string $secret_key Optional group secret.
      * @param string $mode       The supported transport encryption mode.
      */
-    public function __construct(public string $secret_key, string $mode = 'aead_xchacha20_poly1305_rtpsize')
+    public function __construct(#[\SensitiveParameter] public string $secret_key, string $mode = 'aead_xchacha20_poly1305_rtpsize')
     {
         $mode = strtolower($mode);
 

@@ -14,7 +14,11 @@ declare(strict_types=1);
 
 use Discord\Discord;
 use Discord\DiscordCommandClient;
+use Discord\Factory\Factory;
 use Discord\MessageCommandClient;
+use Discord\OAuth2\SessionManager;
+use Discord\Voice\VoiceGroupCrypto;
+use Discord\Voice\VoicePacket;
 use Discord\WebSockets\Op;
 use Discord\WebSockets\Payload;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -41,6 +45,18 @@ final class TokenRedactionTest extends TestCase
             'Payload::__construct' => [Payload::class, '__construct', 'd'],
             'Payload::new' => [Payload::class, 'new', 'd'],
             'Discord::resolveWithoutSecrets' => [Discord::class, 'resolveWithoutSecrets', 'options'],
+            'VoiceGroupCrypto::__construct' => [VoiceGroupCrypto::class, '__construct', 'secret_key'],
+            'VoicePacket::__construct' => [VoicePacket::class, '__construct', 'key'],
+            'VoicePacket::initBufferEncryption' => [VoicePacket::class, 'initBufferEncryption', 'key'],
+            'SessionManager::open' => [SessionManager::class, 'open', 'token'],
+            'SessionManager::exchangeAuthorizationCode(code)' => [SessionManager::class, 'exchangeAuthorizationCode', 'code'],
+            'SessionManager::exchangeAuthorizationCode(code_verifier)' => [SessionManager::class, 'exchangeAuthorizationCode', 'code_verifier'],
+            'SessionManager::mergeProvisionalAccount(code)' => [SessionManager::class, 'mergeProvisionalAccount', 'code'],
+            'SessionManager::mergeProvisionalAccount(external_auth_token)' => [SessionManager::class, 'mergeProvisionalAccount', 'external_auth_token'],
+            'SessionManager::mergeProvisionalAccount(code_verifier)' => [SessionManager::class, 'mergeProvisionalAccount', 'code_verifier'],
+            'SessionManager::exchangeExternalToken' => [SessionManager::class, 'exchangeExternalToken', 'external_auth_token'],
+            'SessionManager::unmergeExternalAccount' => [SessionManager::class, 'unmergeExternalAccount', 'external_auth_token'],
+            'SessionManager::basicHttp' => [SessionManager::class, 'basicHttp', 'client_secret'],
         ];
     }
 
@@ -127,5 +143,13 @@ final class TokenRedactionTest extends TestCase
         $this->assertSame(Op::OP_RESUME, $resume->op);
         $this->assertSame(['token' => self::TOKEN, 'session_id' => 'session', 'seq' => 5], $resume->d);
         $this->assertStringNotContainsString(self::TOKEN, print_r($identify, true));
+    }
+
+    public function testFactoryMethodsAreNoDiscard(): void
+    {
+        foreach (['create', 'part', 'repository'] as $methodName) {
+            $method = new ReflectionMethod(Factory::class, $methodName);
+            $this->assertNotEmpty($method->getAttributes('NoDiscard'), Factory::class."::{$methodName}()");
+        }
     }
 }
