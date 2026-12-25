@@ -16,6 +16,7 @@
    oauth2
    rpc
    reactsh
+   rigmesh
 
 =====
 Guide
@@ -26,7 +27,7 @@ DiscordPHP is a wrapper for the Discord REST, WebSocket and Voice APIs. Built on
 Requirements
 ============
 
-- `PHP 8.0<https://php.net>`_ or higher
+- `PHP 8.1.2 <https://php.net>`_ or higher
 
   + Will not run on a webserver (FPM, CGI), you must run through CLI. A bot is a long-running process.
   + x86 (32-bit) PHP requires ``ext-gmp`` extension enabled.
@@ -37,20 +38,23 @@ Requirements
 Recommended Extensions
 ----------------------
 
-- One of ``ext-uv``, ``ext-ev`` or ``evt-event`` (in order of preference) for a faster, and more performant event loop.
+- One of ``ext-uv``, ``ext-ev`` or ``ext-event`` (in order of preference) for a faster, and more performant event loop.
 - ``ext-mbstring`` if you may handle non-english characters.
 
 Voice Requirements
 ==================
 
-- 64-bit PHP
-- ``ext-sodium`` for voice encryption.
+- `DiscordPHP-Voice <https://github.com/discord-php/DiscordPHP-Voice>`_ (``discord-php-helpers/voice``, installed with DiscordPHP)
+- 64-bit PHP 8.3 or higher
+- ``ext-ffi`` and ``ext-sodium`` for voice encryption and native bindings
+- ``libdave`` for Discord's end-to-end voice encryption
 - FFmpeg
+- Optional zero-dependency `Rigmesh integration <https://github.com/discord-php/DiscordPHP-Voice/blob/main/docs/RIGMESH.md>`_ for local audio bridging and fail-soft TTS/transcode offload (see :doc:`rigmesh`).
 
 Development Environment Recommendations
 ---------------------------------------
 
-We recommend using an editor with support for the `Language Server Protocol<https://microsoft.github.io/language-server-protocol/>`_.
+We recommend using an editor with support for the `Language Server Protocol <https://microsoft.github.io/language-server-protocol/>`_.
 A list of supported editors can be found `here <https://microsoft.github.io/language-server-protocol/implementors/servers/>`_.
 Here are some commonly used editors:
 

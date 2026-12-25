@@ -8,7 +8,7 @@ This documentation page will be moved to class reference. You can now access it 
 
 ### Requirements
 
-- PHP 8.0 CLI
+- PHP 8.1.2+ CLI
     - Will not run on a webserver (FPM, CGI), you must run through CLI. A bot is a long-running process.
     - x86 (32-bit) PHP requires ext-gmp extension enabled for handling new Permission values.
 - `ext-json` for JSON parsing.
@@ -16,16 +16,18 @@ This documentation page will be moved to class reference. You can now access it 
 
 #### Recommended Extensions
 
-- One of `ext-uv`, `ext-libev` or `evt-event` (in order of preference) for a faster, and more performant event loop.
+- One of `ext-uv`, `ext-ev` or `ext-event` (in order of preference) for a faster, and more performant event loop.
 - `ext-mbstring` if you may handle non-english characters.
 - `ext-gmp` if running 32-bit PHP.
 
 #### Voice Requirements
 
-- x86_64 Windows, Linux or Darwin based OS.
-    - If you are running on Windows, you must be using PHP 8.0.
-- `ext-sodium` for voice encryption.
+- [DiscordPHP-Voice](https://github.com/discord-php/DiscordPHP-Voice) (`discord-php-helpers/voice`, installed with DiscordPHP)
+- 64-bit PHP 8.3 or higher
+- `ext-ffi` and `ext-sodium` for native bindings and voice encryption.
+- `libdave` for Discord's end-to-end voice encryption.
 - FFmpeg
+- Optional zero-dependency [Rigmesh integration](https://github.com/discord-php/DiscordPHP-Voice/blob/main/docs/RIGMESH.md) for local audio bridging and fail-soft TTS/transcode offload.
 
 ### Development Environment Recommendations
 
@@ -41,7 +43,7 @@ We recommend installing [PHP Intelephense](https://intelephense.com/) alongside 
 
 ### Installation
 
-Installation requries [Composer](https://getcomposer.org).
+Installation requires [Composer](https://getcomposer.org).
 
 To install the latest release:
 
