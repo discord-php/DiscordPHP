@@ -73,6 +73,16 @@ final class EventCacheTest extends DiscordTestCase
         $this->assertSame(['Fiver', 'Sixer', 'Seven'], $this->nicknames($this->handle(InteractionCreate::class, $this->interaction('11'))));
     }
 
+    public function testAnInteractionOfAnUncachedMemberHasTheirPermissions(): void
+    {
+        $this->guild(['members' => []]);
+
+        $interaction = $this->handle(InteractionCreate::class, $this->interaction('10'));
+
+        $this->assertTrue($interaction->member->permissions->administrator);
+        $this->assertFalse($interaction->member->permissions->ban_members);
+    }
+
     public function testAPollKeepsItsAnswersWhenPeopleVote(): void
     {
         $this->guild();

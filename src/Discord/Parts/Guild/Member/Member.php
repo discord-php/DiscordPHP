@@ -944,6 +944,10 @@ class Member extends Part implements Stringable
             return null;
         }
 
+        if ($this->attributes['permissions'] instanceof RolePermission) {
+            return $this->attributes['permissions'];
+        }
+
         return $this->factory->part(RolePermission::class, ['bitwise' => $this->attributes['permissions']], true);
     }
 
