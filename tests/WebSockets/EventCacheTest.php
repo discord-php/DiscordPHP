@@ -16,6 +16,7 @@ use Discord\Discord;
 use Discord\Parts\Application\Application;
 use Discord\Parts\Channel\Message\Message;
 use Discord\Parts\Guild\Guild;
+use Discord\Parts\Guild\Member\Member;
 use Discord\Parts\User\Client;
 use Discord\WebSockets\Event;
 use Discord\WebSockets\Events\ChannelCreate;
@@ -81,6 +82,32 @@ final class EventCacheTest extends DiscordTestCase
 
         $this->assertTrue($interaction->member->permissions->administrator);
         $this->assertFalse($interaction->member->permissions->ban_members);
+    }
+
+    public function testEachInteractionHasThePermissionsOfItsOwnChannel(): void
+    {
+        $this->guild(['members' => []]);
+
+        $first = $this->handle(InteractionCreate::class, $this->interaction('10'));
+        $data = $this->interaction('10');
+        $data['member']['permissions'] = '4';
+        $second = $this->handle(InteractionCreate::class, $data);
+
+        $this->assertTrue($first->member->permissions->administrator);
+        $this->assertFalse($first->member->permissions->ban_members);
+        $this->assertFalse($second->member->permissions->administrator);
+        $this->assertTrue($second->member->permissions->ban_members);
+    }
+
+    public function testAnInteractionMemberKeepsTheirPermissionsWhenSerialized(): void
+    {
+        $this->guild(['members' => []]);
+        $member = $this->handle(InteractionCreate::class, $this->interaction('10'))->member;
+
+        $restored = $this->discord->getFactory()->part(Member::class, unserialize(serialize($member->getRawAttributes())), true);
+
+        $this->assertTrue($restored->permissions->administrator);
+        $this->assertFalse($restored->permissions->ban_members);
     }
 
     public function testAPollKeepsItsAnswersWhenPeopleVote(): void
