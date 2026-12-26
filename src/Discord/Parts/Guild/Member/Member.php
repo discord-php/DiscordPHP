@@ -948,6 +948,18 @@ class Member extends Part implements Stringable
     }
 
     /**
+     * Sets the permissions attribute.
+     *
+     * Kept as the bitwise value Discord sends, so that a cached member can be serialized.
+     *
+     * @param Permission|int|string|null $permissions
+     */
+    protected function setPermissionsAttribute($permissions): void
+    {
+        $this->attributes['permissions'] = $permissions instanceof Permission ? $permissions->bitwise : $permissions;
+    }
+
+    /**
      * Returns the communication disabled until attribute.
      *
      * @return Carbon|null
