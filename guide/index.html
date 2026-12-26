@@ -188,6 +188,14 @@
     <a href="guide/reactsh.html#interactive-shell-reactsh" class="">Interactive shell (ReactSh)</a>
 </h4>
 
+                                    <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="guide/rigmesh.html#rigmesh-integration" class="">Rigmesh integration</a>
+</h4>
+
+                                    <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="guide/v11-migration.html#v11-migration-plan" class="">v11 Migration Plan</a>
+</h4>
+
                         </section>
                 <section class="phpdocumentor-sidebar__category -namespaces">
             <h2 class="phpdocumentor-sidebar__category-header">Namespaces</h2>
@@ -286,7 +294,7 @@
 
 <ul>
     <li class="dash">
-    <p><a href="https://php.net">PHP 8.0</a> or higher</p>
+    <p><a href="https://php.net">PHP 8.1.2</a> or higher</p>
 
 
 <ul>
@@ -314,7 +322,7 @@
 <ul>
     <li class="dash">One of <code>ext-uv</code>
 , <code>ext-ev</code>
- or <code>evt-event</code>
+ or <code>ext-event</code>
  (in order of preference) for a faster, and more performant event loop.</li>
 
     <li class="dash"><code>ext-mbstring</code>
@@ -332,12 +340,21 @@
             
 
 <ul>
-    <li class="dash">64-bit PHP</li>
+    <li class="dash"><a href="https://github.com/discord-php/DiscordPHP-Voice">DiscordPHP-Voice</a> (<code>discord-php-helpers/voice</code>
+, installed with DiscordPHP)</li>
 
-    <li class="dash"><code>ext-sodium</code>
- for voice encryption.</li>
+    <li class="dash">64-bit PHP 8.3 or higher</li>
+
+    <li class="dash"><code>ext-ffi</code>
+ and <code>ext-sodium</code>
+ for voice encryption and native bindings</li>
+
+    <li class="dash"><code>libdave</code>
+ for Discord&#039;s end-to-end voice encryption</li>
 
     <li class="dash">FFmpeg</li>
+
+    <li class="dash">Optional zero-dependency <a href="https://github.com/discord-php/DiscordPHP-Voice/blob/main/docs/RIGMESH.md">Rigmesh integration</a> for local audio bridging and fail-soft TTS/transcode offload (see <a href="guide/rigmesh.html">Rigmesh integration</a>).</li>
 
 </ul>
 

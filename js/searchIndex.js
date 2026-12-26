@@ -6138,7 +6138,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003AOAUTH2_DEVICE_AUTHORIZE",
             "name": "OAUTH2_DEVICE_AUTHORIZE",
-            "summary": "POST.\u0020Not\u0020in\u0020\u0060Discord\\Http\\Endpoint\u0060\u0020yet.",
+            "summary": "",
             "url": "classes/Discord-OAuth2-SessionManager.html#constant_OAUTH2_DEVICE_AUTHORIZE"
         },                {
             "fqsen": "\\Discord\\OAuth2\\SessionManager\u003A\u003A\u0024sessions",
@@ -12790,6 +12790,11 @@ Search.appendIndex(
             "name": "getPermissionsAttribute",
             "summary": "Returns\u0020the\u0020permissions\u0020attribute.",
             "url": "classes/Discord-Parts-Guild-Member-Member.html#method_getPermissionsAttribute"
+        },                {
+            "fqsen": "\\Discord\\Parts\\Guild\\Member\\Member\u003A\u003AsetPermissionsAttribute\u0028\u0029",
+            "name": "setPermissionsAttribute",
+            "summary": "Sets\u0020the\u0020permissions\u0020attribute.",
+            "url": "classes/Discord-Parts-Guild-Member-Member.html#method_setPermissionsAttribute"
         },                {
             "fqsen": "\\Discord\\Parts\\Guild\\Member\\Member\u003A\u003AgetCommunicationDisabledUntilAttribute\u0028\u0029",
             "name": "getCommunicationDisabledUntilAttribute",

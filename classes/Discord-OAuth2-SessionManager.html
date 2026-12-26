@@ -187,6 +187,14 @@
     <a href="guide/reactsh.html#interactive-shell-reactsh" class="">Interactive shell (ReactSh)</a>
 </h4>
 
+                                    <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="guide/rigmesh.html#rigmesh-integration" class="">Rigmesh integration</a>
+</h4>
+
+                                    <h4 class="phpdocumentor-sidebar__root-namespace">
+    <a href="guide/v11-migration.html#v11-migration-plan" class="">v11 Migration Plan</a>
+</h4>
+
                         </section>
                 <section class="phpdocumentor-sidebar__category -namespaces">
             <h2 class="phpdocumentor-sidebar__category-header">Namespaces</h2>
@@ -370,11 +378,10 @@ console — and merging a provisional account into it also happen here.</p>
 <dd>How many keyed sessions to keep in memory.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -protected">
-    <a class="" href="classes/Discord-OAuth2-SessionManager.html#constant_OAUTH2_DEVICE_AUTHORIZE">OAUTH2_DEVICE_AUTHORIZE</a>
+    <a class="-deprecated" href="classes/Discord-OAuth2-SessionManager.html#constant_OAUTH2_DEVICE_AUTHORIZE">OAUTH2_DEVICE_AUTHORIZE</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;oauth2/device/authorize&#039;                            </span>
+        &nbsp;: mixed&nbsp;= \Discord\Http\Endpoint::OAUTH2_DEVICE_AUTHORIZE                            </span>
 </dt>
-<dd>POST. Not in `Discord\Http\Endpoint` yet.</dd>
 
     </dl>
 
@@ -647,7 +654,7 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
 
         
     </article>
-                    <article class="phpdocumentor-element -constant -protected ">
+                    <article class="phpdocumentor-element -constant -protected -deprecated">
     <h4 class="phpdocumentor-element__name" id="constant_OAUTH2_DEVICE_AUTHORIZE">
         OAUTH2_DEVICE_AUTHORIZE
         <a href="classes/Discord-OAuth2-SessionManager.html#constant_OAUTH2_DEVICE_AUTHORIZE" class="headerlink"><i class="fas fa-link"></i></a>
@@ -661,14 +668,20 @@ Set, ready to give a JWT library to verify an ID token with. They need no token 
 
     </aside>
 
-        <p class="phpdocumentor-summary">POST. Not in `Discord\Http\Endpoint` yet.</p>
-
     
-    <code class="phpdocumentor-signature phpdocumentor-code ">
+                <div class="phpdocumentor-admonition">
+        <svg class="phpdocumentor-admonition__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            <article>
+                <p>Use <abbr title="\Discord\Http\Endpoint::OAUTH2_DEVICE_AUTHORIZE">Endpoint::OAUTH2_DEVICE_AUTHORIZE</abbr> directly.</p>
+
+            </article>
+        </div>
+    
+    <code class="phpdocumentor-signature phpdocumentor-code -deprecated">
     <span class="phpdocumentor-signature__visibility">protected</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">OAUTH2_DEVICE_AUTHORIZE</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;oauth2/device/authorize&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">\Discord\Http\Endpoint::OAUTH2_DEVICE_AUTHORIZE</span>
 </code>
 
 
@@ -2700,7 +2713,7 @@ Requires <code class="prettyprint">clientSecret</code>.</p>
                 <li>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#constant_DEFAULT_LIMIT">DEFAULT_LIMIT</a></li>
-                                                    <li class=""><a href="classes/Discord-OAuth2-SessionManager.html#constant_OAUTH2_DEVICE_AUTHORIZE">OAUTH2_DEVICE_AUTHORIZE</a></li>
+                                                    <li class="-deprecated"><a href="classes/Discord-OAuth2-SessionManager.html#constant_OAUTH2_DEVICE_AUTHORIZE">OAUTH2_DEVICE_AUTHORIZE</a></li>
                                             </ul>
                 </li>
             
