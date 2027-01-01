@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\Parts\Webhook;
 
+use Discord\Enums\WebhookType;
 use Discord\Builders\MessageBuilder;
 use Discord\Http\Endpoint;
 use Discord\Http\Exceptions\NoPermissionsException;
@@ -59,11 +60,11 @@ use function React\Promise\reject;
 class Webhook extends Part
 {
     /** Incoming Webhooks can post messages to channels with a generated token. */
-    public const int TYPE_INCOMING = 1;
+    public const int TYPE_INCOMING = WebhookType::Incoming->value;
     /** Channel Follower Webhooks are internal webhooks used with Channel Following to post new messages into channels. */
-    public const int TYPE_CHANNEL_FOLLOWER = 2;
+    public const int TYPE_CHANNEL_FOLLOWER = WebhookType::ChannelFollower->value;
     /** Application webhooks are webhooks used with Interactions. */
-    public const int TYPE_APPLICATION = 3;
+    public const int TYPE_APPLICATION = WebhookType::Application->value;
 
     /**
      * @inheritDoc

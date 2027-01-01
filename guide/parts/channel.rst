@@ -402,7 +402,7 @@ Parameters
 Send an embed
 =============
 
-Sends an embed to the channel. Takes an embed and returns the sent message in a promise.
+Sends an embed to the channel by adding it to a ``MessageBuilder``. Returns the sent message in a promise.
 
 .. _parameters-10:
 
@@ -417,7 +417,7 @@ embed `Embed <#embed>`_ The embed to send required
 
 .. code:: php
 
-   $channel->sendEmbed($embed)->then(function (Message $message) {
+   $channel->sendMessage(MessageBuilder::new()->addEmbed($embed))->then(function (Message $message) {
        // ...
    });
 

@@ -58,15 +58,6 @@ class TextInput extends Interactive
     protected $style;
 
     /**
-     * Label for the text input.
-     *
-     * @deprecated Use a top-level `ComponentObject::Label`
-     *
-     * @var string|null
-     */
-    protected $label;
-
-    /**
      * Minimum input length for a text input, min 0, max 4000.
      *
      * @var int|null
@@ -104,13 +95,13 @@ class TextInput extends Interactive
     /**
      * Creates a new text input.
      *
-     * @param string|null $label     (Deprecated) The label of the text input.
+     * Wrap the text input in a top-level `Label` component to give it a label.
+     *
      * @param int         $style     The style of the text input.
      * @param string|null $custom_id The custom ID of the text input. If not given, a UUID will be used
      */
-    public function __construct(?string $label = null, int $style = self::STYLE_SHORT, ?string $custom_id = null)
+    public function __construct(int $style = self::STYLE_SHORT, ?string $custom_id = null)
     {
-        $this->setLabel($label);
         $this->setStyle($style);
         $this->setCustomId($custom_id ?? self::generateUuid());
     }
@@ -118,15 +109,14 @@ class TextInput extends Interactive
     /**
      * Creates a new text input.
      *
-     * @param string|null $label     (Deprecated) The label of the text input.
      * @param int         $style     The style of the text input.
      * @param string|null $custom_id The custom ID of the text input.
      *
      * @return self
      */
-    public static function new(?string $label = null, int $style = self::STYLE_SHORT, ?string $custom_id = null): self
+    public static function new(int $style = self::STYLE_SHORT, ?string $custom_id = null): self
     {
-        return new self($label, $style, $custom_id);
+        return new self($style, $custom_id);
     }
 
     /**
@@ -145,28 +135,6 @@ class TextInput extends Interactive
         }
 
         $this->style = $style;
-
-        return $this;
-    }
-
-    /**
-     * Sets the label of the text input.
-     *
-     * @deprecated Use a top-level `ComponentObject::Label`
-     *
-     * @param string|null $label Label of the text input. Maximum 45 characters.
-     *
-     * @throws \LengthException
-     *
-     * @return self
-     */
-    public function setLabel(?string $label = null): self
-    {
-        if (isset($label) && poly_strlen($label) > 45) {
-            throw new \LengthException('Label must be maximum 45 characters.');
-        }
-
-        $this->label = $label;
 
         return $this;
     }
@@ -328,9 +296,6 @@ class TextInput extends Interactive
             'style' => $this->style,
         ];
 
-        if (isset($this->label)) {
-            $content['label'] = $this->label;
-        }
 
         if (isset($this->min_length)) {
             $content['min_length'] = $this->min_length;

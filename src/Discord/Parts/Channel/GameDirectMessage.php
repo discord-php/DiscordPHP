@@ -160,17 +160,6 @@ class GameDirectMessage extends Message
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
     #[\Override]
-    public function deleteReaction(int $type, $emoticon = null, ?string $id = null): PromiseInterface
-    {
-        return $this->notInChannel(__FUNCTION__);
-    }
-
-    /**
-     * Not available: the bot is not in the DM.
-     *
-     * @return PromiseInterface Rejects with a `\BadMethodCallException`.
-     */
-    #[\Override]
     public function deleteAllReactions(): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);

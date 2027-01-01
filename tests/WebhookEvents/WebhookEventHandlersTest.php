@@ -195,7 +195,6 @@ final class WebhookEventHandlersTest extends DiscordTestCase
                 'delayedReply' => fn () => $message->delayedReply('hi', 10),
                 'delayedDelete' => fn () => $message->delayedDelete(10),
                 'react' => fn () => $message->react('👍'),
-                'deleteReaction' => fn () => $message->deleteReaction(ChannelMessage::REACT_DELETE_ALL),
                 'deleteAllReactions' => $message->deleteAllReactions(...),
                 'deleteOwnReaction' => fn () => $message->deleteOwnReaction('👍'),
                 'deleteUserReaction' => fn () => $message->deleteUserReaction('👍', '6'),

@@ -12,7 +12,7 @@ To create a part object, you can use the `new` syntax or the `factory` method. F
 ```php
 $message = new Message($discord);
 // or
-$message = $discord->factory->create(Message::class);
+$message = $discord->factory->part(Message::class);
 ```
 <br>
 

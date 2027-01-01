@@ -188,29 +188,14 @@ emoticon `Emoji <#emoji>`_ or string the emoji to react with
 Delete reaction(s) from a message
 =================================
 
-Deletes reaction(s) from a message. Has four methods of operation, described below. Returns nothing in a promise.
-
-.. _parameters-3:
-
-Parameters
-----------
-
-+----------+----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+
-| name     | type                             | description                                                                                                                            |
-+==========+==================================+========================================================================================================================================+
-| type     | int                              | type of deletion, one of ``Message::REACT_DELETE_ALL, Message::REACT_DELETE_ME, Message:REACT_DELETE_ID, Message::REACT_DELETE_EMOJI`` |
-+----------+----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+
-| emoticon | `Emoji <#emoji>`_, string, null | emoji to delete, require if using ``DELETE_ID``, ``DELETE_ME`` or ``DELETE_EMOJI``                                                     |
-+----------+----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+
-| id       | string, null                     | id of the user to delete reactions for, required by ``DELETE_ID``                                                                      |
-+----------+----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+
+Deletes reaction(s) from a message. Each method returns nothing in a promise.
 
 Delete all reactions
 --------------------
 
 .. code:: php
 
-   $message->deleteReaction(Message::REACT_DELETE_ALL)->then(function () {
+   $message->deleteAllReactions()->then(function () {
        // ...
    });
 
@@ -219,7 +204,7 @@ Delete reaction by current user
 
 .. code:: php
 
-   $message->deleteReaction(Message::REACT_DELETE_ME, $emoji)->then(function () {
+   $message->deleteOwnReaction($emoji)->then(function () {
        // ...
    });
 
@@ -228,7 +213,7 @@ Delete reaction by another user
 
 .. code:: php
 
-   $message->deleteReaction(Message::REACT_DELETE_ID, $emoji, 'member_id')->then(function () {
+   $message->deleteUserReaction($emoji, 'member_id')->then(function () {
        // ...
    });
 
@@ -237,7 +222,7 @@ Delete all reactions of one emoji
 
 .. code:: php
 
-   $message->deleteReaction(Message::REACT_DELETE_EMOJI, $emoji)->then(function () {
+   $message->deleteEmojiReactions($emoji)->then(function () {
        // ...
    });
 

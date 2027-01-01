@@ -295,7 +295,7 @@ $channel->sendMessage($message)->then(function (Message $message) {
 
 ### Send an embed
 
-Sends an embed to the channel. Takes an embed and returns the sent message in a promise.
+Sends an embed to the channel by adding it to a `MessageBuilder`. Returns the sent message in a promise.
 
 #### Parameters
 
@@ -304,7 +304,7 @@ Sends an embed to the channel. Takes an embed and returns the sent message in a 
 | embed | [Embed](#embed) | The embed to send | required |
 
 ```php
-$channel->sendEmbed($embed)->then(function (Message $message) {
+$channel->sendMessage(MessageBuilder::new()->addEmbed($embed))->then(function (Message $message) {
     // ...
 });
 ```

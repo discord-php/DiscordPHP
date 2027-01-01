@@ -189,7 +189,7 @@ trait AbstractRepositoryTrait
      *
      * @throws \Exception
      *
-     * @deprecated 10.38.0 Use `Part->save($reason)` to ensure permissions are checked.
+     * @internal Parts delegate here from `Part::save()`; userland should call `$part->save($reason)` so permissions are checked.
      */
     public function save(Part $part, ?string $reason = null): PromiseInterface
     {
@@ -439,7 +439,7 @@ trait AbstractRepositoryTrait
     /**
      * Pulls a part from the repository.
      *
-     * @deprecated 10.0.0 Use async `$repository->cachePull()`
+     * @internal Synchronous cache primitive kept for the library and `CollectionInterface`; userland should use async `$repository->cachePull()`.
      *
      * @param string|int $key
      * @param mixed      $default
@@ -475,8 +475,7 @@ trait AbstractRepositoryTrait
     /**
      * Pushes a single item to the repository.
      *
-     * @deprecated 10.0.0 Use async `$repository->cache->set()`
-     * This method is deprecated for userland code but can still be used internally within the library.
+     * @internal Synchronous cache primitive kept for the library; userland should use async `$repository->cache->set()`.
      *
      * @param Part $item
      *
@@ -552,7 +551,7 @@ trait AbstractRepositoryTrait
     /**
      * Checks if the array has an object.
      *
-     * @deprecated 10.0.0 Use async `$repository->cache->has()`
+     * @internal Synchronous cache primitive kept for `CollectionInterface`; userland should use async `$repository->cache->has()`.
      *
      * @param string|int ...$keys
      *
@@ -624,7 +623,7 @@ trait AbstractRepositoryTrait
     /**
      * Clears the repository.
      *
-     * @deprecated 10.0.0 Use async `$repository->cache->clear()`
+     * @internal Required by `ExCollectionInterface`; userland should use async `$repository->cache->clear()`.
      */
     public function clear(): void
     {
@@ -635,7 +634,7 @@ trait AbstractRepositoryTrait
     /**
      * Converts the weak caches to array.
      *
-     * @deprecated 10.42.0 Use `jsonSerialize`
+     * @internal Required by `CollectionInterface`; prefer `jsonSerialize()`.
      *
      * @return array
      */
@@ -667,8 +666,7 @@ trait AbstractRepositoryTrait
     /**
      * If the repository has an offset.
      *
-     * @deprecated 10.0.0 Use async `$repository->cache->has()`
-     * This method is deprecated for userland code but can still be used internally within the library.
+     * @internal Synchronous `ArrayAccess` primitive kept for the library; userland should use async `$repository->cache->has()`.
      *
      * @param string|int $offset
      *
@@ -682,8 +680,7 @@ trait AbstractRepositoryTrait
     /**
      * Gets a part from the repository.
      *
-     * @deprecated 10.0.0 Use async `$repository->cacheGet()` or sync `$repository->get()`
-     * This method is deprecated for userland code but can still be used internally within the library.
+     * @internal Synchronous `ArrayAccess` primitive kept for the library; userland should use async `$repository->cacheGet()` or sync `$repository->get()`.
      *
      * @param string|int $offset
      *
@@ -707,7 +704,7 @@ trait AbstractRepositoryTrait
     /**
      * Sets a part into the repository.
      *
-     * @deprecated 10.0.0 Use async `$repository->cache->set()`
+     * @internal Synchronous `ArrayAccess` primitive kept for the library; userland should use async `$repository->cache->set()`.
      *
      * @param string|int $offset
      * @param ?Part      $value
@@ -720,7 +717,7 @@ trait AbstractRepositoryTrait
     /**
      * Unsets an index from the repository.
      *
-     * @deprecated 10.0.0 Use async `$repository->cache->delete()`
+     * @internal Synchronous `ArrayAccess` primitive kept for the library; userland should use async `$repository->cache->delete()`.
      *
      * @param string|int $offset
      */

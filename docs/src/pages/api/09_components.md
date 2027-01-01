@@ -184,7 +184,7 @@ $select->setListener(function (Interaction $interaction, Collection $options) {
 Text inputs are an interactive component that render on modals.
 
 ```php
-$textInput = TextInput::new('Label', TextInput::TYPE_SHORT, 'custom id')
+$textInput = TextInput::new(TextInput::STYLE_SHORT, 'custom id')
     ->setRequired(true);
 ```
 
@@ -201,7 +201,6 @@ They can be used to collect short-form or long-form text:
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
 | `setCustomId($custom_id)`      | sets the custom ID of the text input. maximum 100 characters. will be automatically generated if left null. |
 | `setStyle($style)`             | sets the style of the text input. must be one of the above constants.                                       |
-| `setLabel($label)`             | sets the label of the button. maximum 80 characters.                                                        |
 | `setMinLength($min_length)`    | the minimum length of value. between 0 and 4000, default 0.                                                 |
 | `setMaxLength($max_length)`    | the maximum length of value. between 1 and 4000, default 4000.                                              |
 | `setValue($value)`             | sets a pre-filled value for the text input. maximum 4000 characters.                                        |

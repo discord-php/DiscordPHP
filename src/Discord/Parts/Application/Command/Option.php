@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\Parts\Application\Command;
 
+use Discord\Enums\ApplicationCommandOptionType;
 use Discord\Helpers\ExCollectionInterface;
 use Discord\Parts\Channel\Message\FileUpload;
 use Discord\Parts\Part;
@@ -48,22 +49,22 @@ use function Discord\poly_strlen;
  */
 class Option extends Part
 {
-    public const int SUB_COMMAND = 1;
-    public const int SUB_COMMAND_GROUP = 2;
-    public const int STRING = 3;
+    public const int SUB_COMMAND = ApplicationCommandOptionType::SubCommand->value;
+    public const int SUB_COMMAND_GROUP = ApplicationCommandOptionType::SubCommandGroup->value;
+    public const int STRING = ApplicationCommandOptionType::String->value;
     /** Any integer between -2^53+1 and 2^53-1. */
-    public const int INTEGER = 4;
-    public const int BOOLEAN = 5;
-    public const int USER = 6;
+    public const int INTEGER = ApplicationCommandOptionType::Integer->value;
+    public const int BOOLEAN = ApplicationCommandOptionType::Boolean->value;
+    public const int USER = ApplicationCommandOptionType::User->value;
     /** Includes all channel types + categories. */
-    public const int CHANNEL = 7;
-    public const int ROLE = 8;
+    public const int CHANNEL = ApplicationCommandOptionType::Channel->value;
+    public const int ROLE = ApplicationCommandOptionType::Role->value;
     /** Includes users and roles. */
-    public const int MENTIONABLE = 9;
+    public const int MENTIONABLE = ApplicationCommandOptionType::Mentionable->value;
     /** Any double between -2^53 and 2^53. */
-    public const int NUMBER = 10;
+    public const int NUMBER = ApplicationCommandOptionType::Number->value;
     /** Attachment object. */
-    public const int ATTACHMENT = 11;
+    public const int ATTACHMENT = ApplicationCommandOptionType::Attachment->value;
 
     /** Supported file types. */
     public const array SUPPORTED_FILE_TYPES = FileUpload::SUPPORTED_FILE_TYPES;
@@ -119,14 +120,18 @@ class Option extends Part
     /**
      * Sets the type of the option.
      *
-     * @param int $type type of the option.
+     * @param int|ApplicationCommandOptionType $type type of the option.
      *
      * @throws \InvalidArgumentException `$type` is not 1-11.
      *
      * @return self
      */
-    public function setType(int $type): self
+    public function setType(int|ApplicationCommandOptionType $type): self
     {
+        if ($type instanceof ApplicationCommandOptionType) {
+            $type = $type->value;
+        }
+
         if ($type < 1 || $type > 11) {
             throw new \InvalidArgumentException('Invalid type provided.');
         }
@@ -381,11 +386,10 @@ class Option extends Part
             $option = $option->name;
         }
 
-        foreach ($this->attributes['options'] ?? [] as $idx => $opt) {
-            if ($opt['name'] === $option) {
-                unset($this->attributes['options'][$idx]);
-                break;
-            }
+        $idx = array_find_key($this->attributes['options'] ?? [], static fn ($item): bool => $item['name'] === $option);
+
+        if (null !== $idx) {
+            unset($this->attributes['options'][$idx]);
         }
 
         return $this;
@@ -404,11 +408,10 @@ class Option extends Part
             $choice = $choice->name;
         }
 
-        foreach ($this->attributes['choices'] ?? [] as $idx => $cho) {
-            if ($cho['name'] === $choice) {
-                unset($this->attributes['choices'][$idx]);
-                break;
-            }
+        $idx = array_find_key($this->attributes['choices'] ?? [], static fn ($item): bool => $item['name'] === $choice);
+
+        if (null !== $idx) {
+            unset($this->attributes['choices'][$idx]);
         }
 
         return $this;

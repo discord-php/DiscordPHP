@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\WebSockets\Events;
 
-use Discord\Builders\ChannelBuilder;
+use Discord\Enums\ChannelType;
 use Discord\Parts\Channel\Channel;
 use Discord\Parts\Channel\Message\Message;
 use Discord\Parts\Guild\Guild;
@@ -35,7 +35,7 @@ class ThreadCreate extends Event
     public function handle($data)
     {
         /** @var Thread */
-        $threadPart = $this->factory->part(ChannelBuilder::TYPES[$data->type] ?? Thread::class, (array) $data, true);
+        $threadPart = $this->factory->part(ChannelType::classFor($data->type ?? null, Thread::class), (array) $data, true);
 
         /** @var ?Guild */
         if ($guild = yield $this->discord->guilds->cacheGet($data->guild_id)) {

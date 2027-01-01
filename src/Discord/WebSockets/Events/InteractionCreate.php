@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\WebSockets\Events;
 
+use Discord\Enums\InteractionType;
 use Discord\Helpers\RegisteredCommand;
 use Discord\Parts\Guild\Guild;
 use Discord\Parts\Interactions\ApplicationCommand;
@@ -38,7 +39,7 @@ class InteractionCreate extends Event
     public function handle($data)
     {
         /** @var Interaction */
-        $interaction = $this->factory->part(Interaction::TYPES[$data->type ?? 0], (array) $data, true);
+        $interaction = $this->factory->part(InteractionType::classFor($data->type ?? null), (array) $data, true);
 
         // `resolved->users` are already hydrated User parts — cache them as-is.
         // `create()`/`fill()` here would `(array)`-cast a part and lose its id.

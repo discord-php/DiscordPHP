@@ -1,7 +1,7 @@
 ---
 name: legacy-command-client-keeper
 description: >-
-  Maintain the optional prefix-command layer — DiscordCommandClient, Command
+  Maintain the optional prefix-command layer — MessageCommandClient, Command
   class, parsing, aliases, cooldowns, and help system. Use when touching
   message-based command handling.
 ---
@@ -10,8 +10,8 @@ description: >-
 
 Use this skill when work touches:
 
-- `src/Discord/DiscordCommandClient.php`
-- `src/Discord/CommandClient/Command.php`
+- `src/Discord/MessageCommandClient.php`
+- `src/Discord/MessageCommandClient/Command.php`
 
 This is optional-prefix-command skill. Load it when maintaining the message-command layer built on top of core `Discord`.
 
@@ -26,8 +26,8 @@ Keep prefix-command behavior as a clean optional layer:
 
 ## Read in this order
 
-1. `src/Discord/DiscordCommandClient.php`
-2. `src/Discord/CommandClient/Command.php`
+1. `src/Discord/MessageCommandClient.php`
+2. `src/Discord/MessageCommandClient/Command.php`
 3. Example or guide material using command client, if public behavior changes
 4. Interaction command path only if change risks cross-layer leakage:
    - `src/Discord/Helpers/RegisteredCommand.php`
@@ -35,7 +35,7 @@ Keep prefix-command behavior as a clean optional layer:
 
 ## Core contract
 
-`DiscordCommandClient` extends `Discord`, but it does not replace core client architecture. It layers:
+`MessageCommandClient` extends `Discord`, but it does not replace core client architecture. It layers:
 
 - command-specific options
 - prefix detection
@@ -48,7 +48,7 @@ The command layer should stay optional and message-driven.
 
 ## Main responsibilities by class
 
-### `DiscordCommandClient`
+### `MessageCommandClient`
 
 Owns:
 
@@ -58,7 +58,7 @@ Owns:
 - top-level command and alias registry
 - default help command behavior
 
-### `CommandClient\Command`
+### `MessageCommandClient\Command`
 
 Owns:
 
@@ -72,7 +72,7 @@ If code does not clearly belong to one of those two, re-check whether it belongs
 
 ## Option rules
 
-`DiscordCommandClient` uses `OptionsResolver` for its own layer. Preserve existing semantics around:
+`MessageCommandClient` uses `OptionsResolver` for its own layer. Preserve existing semantics around:
 
 - `prefix`
 - `prefixes`
@@ -121,7 +121,7 @@ If help behavior changes, inspect both top-level help and per-command help.
 
 ## Cooldown and subcommand rules
 
-`CommandClient\Command` carries its own operational semantics:
+`MessageCommandClient\Command` carries its own operational semantics:
 
 - cooldowns keyed by author id
 - subcommands recurse
@@ -136,7 +136,7 @@ This layer is not the same as application commands.
 
 Keep these separate:
 
-- prefix commands use `DiscordCommandClient` + `CommandClient\Command`
+- prefix commands use `MessageCommandClient` + `MessageCommandClient\Command`
 - application commands use `Discord::listenCommand()` + `RegisteredCommand` + interaction events
 
 Do not try to force one abstraction to power both unless you intend a broad architectural redesign.

@@ -160,45 +160,6 @@ trait ChannelTrait
     }
 
     /**
-     * Returns if allow text.
-     *
-     * @return bool if we can send text or not.
-     *
-     * @deprecated 10.0.0 Use `Channel::isTextBased()`
-     */
-    #[\Deprecated(message: 'Use `Channel::isTextBased()`', since: '10.0.0')]
-    public function allowText()
-    {
-        return $this->isTextBased();
-    }
-
-    /**
-     * Returns if allow voice.
-     *
-     * @return bool if we can send voice or not.
-     *
-     * @deprecated 10.0.0 Use `Channel::isVoiceBased()`
-     */
-    #[\Deprecated(message: 'Use `Channel::isVoiceBased()`', since: '10.0.0')]
-    public function allowVoice()
-    {
-        return $this->isVoiceBased();
-    }
-
-    /**
-     * Returns if allow invite.
-     *
-     * @return bool if we can make invite or not.
-     *
-     * @deprecated 10.0.0 Use `Channel::canInvite()`
-     */
-    #[\Deprecated(message: 'Use `Channel::canInvite()`', since: '10.0.0')]
-    public function allowInvite()
-    {
-        return $this->canInvite();
-    }
-
-    /**
      * Returns if invite can be created in this type of channel.
      *
      * @return bool Whether the channel type is possible for creating invite.
@@ -618,52 +579,6 @@ trait ChannelTrait
 
             return $messagePart;
         });
-    }
-
-    /**
-     * Sends an embed to the channel.
-     *
-     * @deprecated 10.0.0 Use `Channel::sendMessage` with `MessageBuilder::addEmbed()`
-     *
-     * @see Channel::sendMessage()
-     *
-     * @param Embed $embed Embed to send.
-     *
-     * @return PromiseInterface<Message>
-     */
-    #[\Deprecated(message: 'Use `Channel::sendMessage` with `MessageBuilder::addEmbed()`', since: '10.0.0')]
-    public function sendEmbed(Embed $embed): PromiseInterface
-    {
-        return $this->sendMessage(MessageBuilder::new()
-            ->addEmbed($embed));
-    }
-
-    /**
-     * Sends a file to the channel.
-     *
-     * @deprecated 7.0.0 Use `Channel::sendMessage` to send files.
-     *
-     * @see Channel::sendMessage()
-     *
-     * @param string      $filepath The path to the file to be sent.
-     * @param string|null $filename The name to send the file as.
-     * @param string|null $content  Message content to send with the file.
-     * @param bool        $tts      Whether to send the message with TTS.
-     *
-     * @return PromiseInterface<Message>
-     */
-    #[\Deprecated(message: 'Use `Channel::sendMessage` to send files.', since: '7.0.0')]
-    public function sendFile(string $filepath, ?string $filename = null, ?string $content = null, bool $tts = false): PromiseInterface
-    {
-        $builder = MessageBuilder::new()
-            ->setTts($tts)
-            ->addFile($filepath, $filename);
-
-        if ($content) {
-            $builder->setContent($content);
-        }
-
-        return $this->sendMessage($builder);
     }
 
     /**

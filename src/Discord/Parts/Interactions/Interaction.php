@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace Discord\Parts\Interactions;
 
+use Discord\Enums\InteractionResponseType;
+use Discord\Enums\InteractionType;
 use Discord\Builders\Components\ComponentObject;
 use Discord\Builders\MessageBuilder;
 use Discord\Builders\ModalBuilder;
@@ -35,6 +37,8 @@ use Discord\Parts\User\User;
 use Discord\WebSockets\Event;
 use React\EventLoop\TimerInterface;
 use React\Promise\PromiseInterface;
+use Discord\Helpers\Seconds;
+use Time\Duration;
 
 use function Discord\poly_strlen;
 use function React\Promise\reject;
@@ -77,37 +81,37 @@ class Interaction extends Part
      */
     public const array TYPES = [
         0 => Interaction::class, // Fallback for unknown types
-        Interaction::TYPE_PING => Ping::class,
-        Interaction::TYPE_APPLICATION_COMMAND => ApplicationCommand::class,
-        Interaction::TYPE_MESSAGE_COMPONENT => MessageComponent::class,
-        Interaction::TYPE_APPLICATION_COMMAND_AUTOCOMPLETE => ApplicationCommandAutocomplete::class,
-        Interaction::TYPE_MODAL_SUBMIT => ModalSubmit::class,
+        InteractionType::Ping->value => Ping::class,
+        InteractionType::ApplicationCommand->value => ApplicationCommand::class,
+        InteractionType::MessageComponent->value => MessageComponent::class,
+        InteractionType::ApplicationCommandAutocomplete->value => ApplicationCommandAutocomplete::class,
+        InteractionType::ModalSubmit->value => ModalSubmit::class,
     ];
 
-    public const int TYPE_PING = 1;
-    public const int TYPE_APPLICATION_COMMAND = 2;
-    public const int TYPE_MESSAGE_COMPONENT = 3;
-    public const int TYPE_APPLICATION_COMMAND_AUTOCOMPLETE = 4;
-    public const int TYPE_MODAL_SUBMIT = 5;
+    public const int TYPE_PING = InteractionType::Ping->value;
+    public const int TYPE_APPLICATION_COMMAND = InteractionType::ApplicationCommand->value;
+    public const int TYPE_MESSAGE_COMPONENT = InteractionType::MessageComponent->value;
+    public const int TYPE_APPLICATION_COMMAND_AUTOCOMPLETE = InteractionType::ApplicationCommandAutocomplete->value;
+    public const int TYPE_MODAL_SUBMIT = InteractionType::ModalSubmit->value;
 
     /** ACK a `Ping`. */
-    public const int RESPONSE_TYPE_PONG = 1;
+    public const int RESPONSE_TYPE_PONG = InteractionResponseType::Pong->value;
     /** Respond to an interaction with a message. */
-    public const int RESPONSE_TYPE_CHANNEL_MESSAGE_WITH_SOURCE = 4;
+    public const int RESPONSE_TYPE_CHANNEL_MESSAGE_WITH_SOURCE = InteractionResponseType::ChannelMessageWithSource->value;
     /** ACK an interaction and edit a response later, the user sees a loading state. */
-    public const int RESPONSE_TYPE_DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE = 5;
+    public const int RESPONSE_TYPE_DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE = InteractionResponseType::DeferredChannelMessageWithSource->value;
     /** For components and `MODAL_SUBMIT`, ACK an interaction and edit the original message later; the user does not see a loading state. */
-    public const int RESPONSE_TYPE_DEFERRED_UPDATE_MESSAGE = 6;
+    public const int RESPONSE_TYPE_DEFERRED_UPDATE_MESSAGE = InteractionResponseType::DeferredUpdateMessage->value;
     /** For components and `MODAL_SUBMIT`, edit the message the component was attached to. */
-    public const int RESPONSE_TYPE_UPDATE_MESSAGE = 7;
+    public const int RESPONSE_TYPE_UPDATE_MESSAGE = InteractionResponseType::UpdateMessage->value;
     /** Respond to an autocomplete interaction with suggested choices. */
-    public const int RESPONSE_TYPE_APPLICATION_COMMAND_AUTOCOMPLETE_RESULT = 8;
+    public const int RESPONSE_TYPE_APPLICATION_COMMAND_AUTOCOMPLETE_RESULT = InteractionResponseType::ApplicationCommandAutocompleteResult->value;
     /** Respond to an interaction with a popup modal. */
-    public const int RESPONSE_TYPE_MODAL = 9;
+    public const int RESPONSE_TYPE_MODAL = InteractionResponseType::Modal->value;
     /**	Deprecated; respond to an interaction with an upgrade button, only available for apps with monetization enabled. */
-    public const int RESPONSE_TYPE_PREMIUM_REQUIRED = 10;
+    public const int RESPONSE_TYPE_PREMIUM_REQUIRED = InteractionResponseType::PremiumRequired->value;
     /** Launch the Activity associated with the app. Only available for apps with Activities enabled. */
-    public const int RESPONSE_TYPE_LAUNCH_ACTIVITY = 12;
+    public const int RESPONSE_TYPE_LAUNCH_ACTIVITY = InteractionResponseType::LaunchActivity->value;
 
     /** Interaction can be used within servers. */
     public const int CONTEXT_TYPE_GUILD = 0;
@@ -724,11 +728,11 @@ class Interaction extends Part
      *
      * @param string         $custom_id The custom ID to match against the interaction's custom_id.
      * @param callable       $submit    The callback to execute when the interaction matches. Receives the interaction and a collection of components.
-     * @param int|float|null $timeout   Optional timeout in seconds after which the listener will be removed. (Mandatory for modal submit interactions)
+     * @param int|float|Duration|null $timeout   Optional timeout in seconds after which the listener will be removed. (Mandatory for modal submit interactions)
      *
      * @return callable The listener callback to be registered for interaction events.
      */
-    protected function createListener(string $custom_id, callable $submit, int|float|null $timeout = null): callable
+    protected function createListener(string $custom_id, callable $submit, int|float|Duration|null $timeout = null): callable
     {
         $timer = null;
 
@@ -763,7 +767,7 @@ class Interaction extends Part
         };
 
         if ($timeout) {
-            $timer = $this->discord->getLoop()->addTimer($timeout, fn () => $this->discord->removeListener(Event::INTERACTION_CREATE, $listener));
+            $timer = $this->discord->getLoop()->addTimer(Seconds::from($timeout), fn () => $this->discord->removeListener(Event::INTERACTION_CREATE, $listener));
         }
 
         return $listener;

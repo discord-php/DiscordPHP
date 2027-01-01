@@ -14,6 +14,10 @@ declare(strict_types=1);
 
 namespace Discord\Parts\Channel;
 
+use Discord\Enums\ForumLayoutType;
+use Discord\Enums\SortOrderType;
+use Discord\Enums\VideoQualityMode;
+use Discord\Enums\ChannelType;
 use Discord\Builders\MessageBuilder;
 use Discord\Exceptions\InvalidOverwriteException;
 use Discord\Helpers\ExCollectionInterface;
@@ -102,97 +106,60 @@ class Channel extends Part implements Stringable
     use ChannelTrait;
 
     /** A text channel within a server. */
-    public const int TYPE_GUILD_TEXT = 0;
+    public const int TYPE_GUILD_TEXT = ChannelType::GuildText->value;
     /** A direct message between users. */
-    public const int TYPE_DM = 1;
+    public const int TYPE_DM = ChannelType::Dm->value;
     /** A voice channel within a server. */
-    public const int TYPE_GUILD_VOICE = 2;
+    public const int TYPE_GUILD_VOICE = ChannelType::GuildVoice->value;
     /** A direct message between multiple users. */
-    public const int TYPE_GROUP_DM = 3;
+    public const int TYPE_GROUP_DM = ChannelType::GroupDm->value;
 
     /** An organizational category that contains up to 50 channels. */
-    public const int TYPE_GUILD_CATEGORY = 4;
+    public const int TYPE_GUILD_CATEGORY = ChannelType::GuildCategory->value;
     /** A channel that users can follow and crosspost into their own server (formerly news channels). */
-    public const int TYPE_GUILD_ANNOUNCEMENT = 5;
+    public const int TYPE_GUILD_ANNOUNCEMENT = ChannelType::GuildAnnouncement->value;
     /** A temporary sub-channel within a `GUILD_ANNOUNCEMENT` channel. */
-    public const int TYPE_ANNOUNCEMENT_THREAD = 10;
+    public const int TYPE_ANNOUNCEMENT_THREAD = ChannelType::AnnouncementThread->value;
     /** A temporary sub-channel within a `GUILD_TEXT` or `GUILD_FORUM` channel. */
-    public const int TYPE_PUBLIC_THREAD = 11;
+    public const int TYPE_PUBLIC_THREAD = ChannelType::PublicThread->value;
     /** A temporary sub-channel within a `GUILD_TEXT` channel that is only viewable by those invited and those with the `MANAGE_THREADS` permission. */
-    public const int TYPE_PRIVATE_THREAD = 12;
+    public const int TYPE_PRIVATE_THREAD = ChannelType::PrivateThread->value;
     /** A voice channel for hosting events with an audience. */
-    public const int TYPE_GUILD_STAGE_VOICE = 13;
+    public const int TYPE_GUILD_STAGE_VOICE = ChannelType::GuildStageVoice->value;
     /** The channel in a hub containing the listed servers. */
-    public const int TYPE_GUILD_DIRECTORY = 14;
+    public const int TYPE_GUILD_DIRECTORY = ChannelType::GuildDirectory->value;
     /** Channel that can only contain threads. */
-    public const int TYPE_GUILD_FORUM = 15;
+    public const int TYPE_GUILD_FORUM = ChannelType::GuildForum->value;
     /**
      * Channel that can only contain threads, similar to `GUILD_FORUM` channels.
      *
      * Only in Discord's OpenAPI preview: it may change or be removed at any time.
      */
-    public const int TYPE_GUILD_MEDIA = 16;
+    public const int TYPE_GUILD_MEDIA = ChannelType::GuildMedia->value;
 
     public const array TYPES = [
-        self::TYPE_GUILD_TEXT => GuildText::class,
-        self::TYPE_DM => DM::class,
-        self::TYPE_GUILD_VOICE => GuildVoice::class,
-        self::TYPE_GROUP_DM => GroupDM::class,
-        self::TYPE_GUILD_CATEGORY => GuildCategory::class,
-        self::TYPE_GUILD_ANNOUNCEMENT => GuildAnnouncement::class,
-        self::TYPE_ANNOUNCEMENT_THREAD => AnnouncementThread::class,
-        self::TYPE_PUBLIC_THREAD => PublicThread::class,
-        self::TYPE_PRIVATE_THREAD => PrivateThread::class,
-        self::TYPE_GUILD_STAGE_VOICE => GuildStageVoice::class,
-        self::TYPE_GUILD_DIRECTORY => GuildDirectory::class,
-        self::TYPE_GUILD_FORUM => GuildForum::class,
-        self::TYPE_GUILD_MEDIA => GuildMedia::class,
+        ChannelType::GuildText->value => GuildText::class,
+        ChannelType::Dm->value => DM::class,
+        ChannelType::GuildVoice->value => GuildVoice::class,
+        ChannelType::GroupDm->value => GroupDM::class,
+        ChannelType::GuildCategory->value => GuildCategory::class,
+        ChannelType::GuildAnnouncement->value => GuildAnnouncement::class,
+        ChannelType::AnnouncementThread->value => AnnouncementThread::class,
+        ChannelType::PublicThread->value => PublicThread::class,
+        ChannelType::PrivateThread->value => PrivateThread::class,
+        ChannelType::GuildStageVoice->value => GuildStageVoice::class,
+        ChannelType::GuildDirectory->value => GuildDirectory::class,
+        ChannelType::GuildForum->value => GuildForum::class,
+        ChannelType::GuildMedia->value => GuildMedia::class,
     ];
 
-    /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_TEXT` */
-    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_TEXT`', since: '10.0.0')]
-    public const int TYPE_TEXT = self::TYPE_GUILD_TEXT;
-    /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_VOICE` */
-    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_VOICE`', since: '10.0.0')]
-    public const int TYPE_VOICE = self::TYPE_GUILD_VOICE;
-    /** @deprecated 10.0.0 Use `Channel::TYPE_GROUP_DM` */
-    #[\Deprecated(message: 'Use `Channel::TYPE_GROUP_DM`', since: '10.0.0')]
-    public const int TYPE_GROUP = self::TYPE_GROUP_DM;
-    /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_CATEGORY` */
-    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_CATEGORY`', since: '10.0.0')]
-    public const int TYPE_CATEGORY = self::TYPE_GUILD_CATEGORY;
-    /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_ANNOUNCEMENT` */
-    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_ANNOUNCEMENT`', since: '10.0.0')]
-    public const int TYPE_NEWS = self::TYPE_GUILD_ANNOUNCEMENT;
-    /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_ANNOUNCEMENT` */
-    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_ANNOUNCEMENT`', since: '10.0.0')]
-    public const int TYPE_ANNOUNCEMENT = self::TYPE_GUILD_ANNOUNCEMENT;
-    /** @deprecated 10.0.0 Use `Channel::TYPE_ANNOUNCEMENT_THREAD` */
-    #[\Deprecated(message: 'Use `Channel::TYPE_ANNOUNCEMENT_THREAD`', since: '10.0.0')]
-    public const int TYPE_NEWS_THREAD = self::TYPE_ANNOUNCEMENT_THREAD;
-    /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_STAGE_VOICE` */
-    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_STAGE_VOICE`', since: '10.0.0')]
-    public const int TYPE_STAGE_CHANNEL = self::TYPE_GUILD_STAGE_VOICE;
-    /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_DIRECTORY` */
-    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_DIRECTORY`', since: '10.0.0')]
-    public const int TYPE_DIRECTORY = self::TYPE_GUILD_DIRECTORY;
-    /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_FORUM` */
-    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_FORUM`', since: '10.0.0')]
-    public const int TYPE_FORUM = self::TYPE_GUILD_FORUM;
-
     /** Discord chooses the quality for optimal performance. */
-    public const int VIDEO_QUALITY_AUTO = 1;
+    public const int VIDEO_QUALITY_AUTO = VideoQualityMode::Auto->value;
     /** 720p. */
-    public const int VIDEO_QUALITY_FULL = 2;
+    public const int VIDEO_QUALITY_FULL = VideoQualityMode::Full->value;
 
-    /** @deprecated 10.0.0 Use `Thread::FLAG_PINNED` */
-    #[\Deprecated(message: 'Use `Thread::FLAG_PINNED`', since: '10.0.0')]
-    public const int FLAG_PINNED = (1 << 1);
     /** Whether a tag is required to be specified when creating a thread in a `GUILD_FORUM` or a `GUILD_MEDIA` channel. Tags are specified in the `applied_tags` field. */
     public const int FLAG_REQUIRE_TAG = (1 << 4);
-    /** @deprecated 10.51.1 Use `Channel::FLAG_HIDE_MEDIA_DOWNLOAD_OPTIONS` */
-    #[\Deprecated(message: 'Use `Channel::FLAG_HIDE_MEDIA_DOWNLOAD_OPTIONS`', since: '10.51.1')]
-    public const int HIDE_MEDIA_DOWNLOAD_OPTIONS = self::FLAG_HIDE_MEDIA_DOWNLOAD_OPTIONS;
     /** When set hides the embedded media download options. Available only for media channels. */
     public const int FLAG_HIDE_MEDIA_DOWNLOAD_OPTIONS = (1 << 15);
     /** This channel's metadata has been obfuscated because the current user cannot view it. */
@@ -201,19 +168,16 @@ class Channel extends Part implements Stringable
     public const int FLAG_IS_SPOILER_CHANNEL = (1 << 21);
 
     /** Sort forum posts by activity. */
-    public const int SORT_ORDER_LATEST_ACTIVITY = 0;
+    public const int SORT_ORDER_LATEST_ACTIVITY = SortOrderType::LatestActivity->value;
     /**	Sort forum posts by creation time (from most recent to oldest). */
-    public const int SORT_ORDER_CREATION_DATE = 1;
+    public const int SORT_ORDER_CREATION_DATE = SortOrderType::CreationDate->value;
 
     /** No default has been set for forum channel. */
-    public const int FORUM_LAYOUT_NOT_SET = 0;
+    public const int FORUM_LAYOUT_NOT_SET = ForumLayoutType::NotSet->value;
     /** Display posts as a list. */
-    public const int FORUM_LAYOUT_LIST_VIEW = 1;
+    public const int FORUM_LAYOUT_LIST_VIEW = ForumLayoutType::ListView->value;
     /** Display posts as a collection of tiles. */
-    public const int FORUM_LAYOUT_GALLERY_VIEW = 2;
-    /** @deprecated 10.36.32 Use `Channel::FORUM_LAYOUT_GALLERY_VIEW` */
-    #[\Deprecated(message: 'Use `Channel::FORUM_LAYOUT_GALLERY_VIEW`', since: '10.36.32')]
-    public const int FORUM_LAYOUT_GRID_VIEW = self::FORUM_LAYOUT_GALLERY_VIEW;
+    public const int FORUM_LAYOUT_GALLERY_VIEW = ForumLayoutType::GalleryView->value;
 
     /**
      * @inheritDoc

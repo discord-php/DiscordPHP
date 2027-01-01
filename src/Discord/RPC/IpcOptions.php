@@ -14,6 +14,9 @@ declare(strict_types=1);
 
 namespace Discord\RPC;
 
+use Discord\Helpers\Seconds;
+use Time\Duration;
+
 /**
  * @internal Validated local IPC configuration and deterministic path discovery.
  *
@@ -43,6 +46,9 @@ final class IpcOptions
             throw new \InvalidArgumentException('Unknown IPC option.');
         }
         $this->options = $options + $defaults;
+        if ($this->options['connect_timeout'] instanceof Duration) {
+            $this->options['connect_timeout'] = Seconds::from($this->options['connect_timeout']);
+        }
         $this->validateResources();
         $this->validateScheduling();
         $this->validatePaths();

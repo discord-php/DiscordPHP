@@ -59,9 +59,6 @@ class Activity extends Part implements Stringable
 {
     /** Playing {name} */
     public const int TYPE_PLAYING = 0;
-    /** @deprecated 10.36.31 Use `Activity::TYPE_PLAYING` */
-    #[\Deprecated(message: 'Use `Activity::TYPE_PLAYING`', since: '10.36.31')]
-    public const int TYPE_GAME = self::TYPE_PLAYING;
     /** Streaming {details} */
     public const int TYPE_STREAMING = 1;
     /** Listening to {name} */

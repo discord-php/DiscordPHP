@@ -228,7 +228,8 @@ class MessageReaction extends Part
      *
      * @return PromiseInterface
      *
-     * @see Message::deleteReaction()
+     * @see Message::deleteOwnReaction()
+     * @see Message::deleteUserReaction()
      *
      * @link https://docs.discord.com/developers/resources/channel#delete-own-reaction
      * @link https://docs.discord.com/developers/resources/channel#delete-user-reaction

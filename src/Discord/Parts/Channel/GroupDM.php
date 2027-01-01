@@ -93,12 +93,9 @@ class GroupDM extends Channel
      */
     protected function hasRecipient(string $user_id): bool
     {
-        foreach ($this->attributes['recipients'] ?? [] as $recipient) {
-            if ((((array) $recipient)['id'] ?? null) === $user_id) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(
+            $this->attributes['recipients'] ?? [],
+            static fn ($recipient): bool => (((array) $recipient)['id'] ?? null) === $user_id,
+        );
     }
 }

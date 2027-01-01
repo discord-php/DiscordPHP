@@ -51,24 +51,23 @@ use function React\Promise\reject;
  * separately, but shares the bot's driver and connection pool.
  *
  * @since 10.59.0
- *
- * @property-read SessionLobbyRepository $lobbies The lobbies the user is in, and what they do in them.
  */
 class Session
 {
     protected Http $http;
 
-    protected SessionLobbyRepository $lobbies;
+    /** The lobbies the user is in; readable, only the session assigns it. */
+    public protected(set) SessionLobbyRepository $lobbies;
 
     /**
      * @param Discord     $discord The client.
-     * @param AccessToken $token   The user's token.
-     * @param string|null $key     What the token is stored under, if it is stored.
+     * @param AccessToken $token   The user's token, readable as `$session->token`.
+     * @param string|null $key     What the token is stored under, if it is stored; readable as `$session->key`.
      */
     public function __construct(
         protected Discord $discord,
-        protected AccessToken $token,
-        protected ?string $key = null,
+        public protected(set) AccessToken $token,
+        public protected(set) ?string $key = null,
     ) {
         $this->http = $this->clientFor($token);
         $this->lobbies = $discord->getFactory()->repository(SessionLobbyRepository::class)->forSession($this);
@@ -333,16 +332,15 @@ class Session
     }
 
     /**
-     * Exposes the read-only `lobbies` repository.
+     * Unknown magic properties read as null.
+     *
+     * `lobbies`, `token` and `key` are public read-only (asymmetric visibility) properties
+     * since 11.0.0, so they no longer go through this method.
      *
      * @return mixed
      */
     public function __get(string $name)
     {
-        if ('lobbies' === $name) {
-            return $this->lobbies;
-        }
-
         return null;
     }
 

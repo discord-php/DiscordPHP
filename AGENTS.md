@@ -45,7 +45,7 @@ Each skill lives in `.agents/skills/<name>/SKILL.md` and is loaded automatically
 | `Builders/*`, `Builders/Components/*`, outbound payload rules | `builder-payload-smith` |
 | subtype maps like `Channel::TYPES` or `Interaction::TYPES` | `type-map-keeper` |
 | interactions, slash commands, resolved data, autocomplete, modals | `interaction-flow-keeper` |
-| `DiscordCommandClient` or prefix-command behavior | `legacy-command-client-keeper` |
+| `MessageCommandClient` or prefix-command behavior | `legacy-command-client-keeper` |
 | tests, guides, docblocks, generated reference expectations | `async-test-and-doc-sync` |
 | `Voice/*`, audio streaming, encryption, voice gateway protocol | `voice-subsystem-keeper` |
 | `Helpers/*`, `Exceptions/*`, cache wrappers, `Endpoint::bind()`, `Collection` | `helpers-and-infra-keeper` |
@@ -61,8 +61,8 @@ Each skill lives in `.agents/skills/<name>/SKILL.md` and is loaded automatically
 | Builders | outbound payload construction and validation | `src/Discord/Builders/**/*` | fluent setters, validation, `jsonSerialize()`, `fromPart()` symmetry |
 | Gateway events | payload hydration, cache mutation, emitted return shapes | `src/Discord/WebSockets/Handlers.php`, `src/Discord/WebSockets/Event.php`, `src/Discord/WebSockets/Events/*` | typed part creation, related cache updates, event contract shape |
 | Helpers | cross-cutting utilities: cache wrappers, BigInt math, multipart uploads, property mutator trait, domain exceptions | `src/Discord/Helpers/*`, `src/Discord/Exceptions/*` | no domain logic here; utilities only |
-| Voice | internal voice protocol types and encryption; runtime integration in `Discord.php`; audio client in external `discord-php-helpers/voice` package | `src/Discord/Voice/*` | `Old*` files are legacy — do not extend them; keep protocol and crypto layers separate |
-| Optional command layer | message-prefix command UX | `src/Discord/DiscordCommandClient.php`, `src/Discord/CommandClient/Command.php` | keep it layered on top of core client, not inside it |
+| Voice | internal voice protocol types and encryption; runtime integration in `Discord.php`; audio client in external `discord-php-helpers/voice` package | `src/Discord/Voice/*` | keep protocol and crypto layers separate (the legacy `Old*` classes were removed in v11) |
+| Optional command layer | message-prefix command UX | `src/Discord/MessageCommandClient.php`, `src/Discord/MessageCommandClient/Command.php` | keep it layered on top of core client, not inside it |
 | Tests and docs | behavioral contract | `tests/*`, `guide/*`, `README.md`, `docs/*` | async testing patterns, public guidance, docblock reference surface |
 
 ## External packages
@@ -235,7 +235,7 @@ If you touch one of these, inspect the companions too:
 | a gateway event class | `Event.php`, `Handlers.php`, related part/repository, tests |
 | a builder | matching part, callers, tests, docs/examples |
 | `Channel::TYPES`, `Interaction::TYPES`, component/ embed maps | event handlers, typed collection helpers, builder mirrors |
-| `DiscordCommandClient` | `CommandClient/Command.php`, examples/docs |
+| `MessageCommandClient` | `MessageCommandClient/Command.php`, examples/docs |
 | public magic properties | class PHPDoc, guide docs if user-facing behavior changed |
 | `Helpers/CacheWrapper.php` or cache config | `AbstractRepository` cache behavior, `Discord.php` `options['cache']` wiring |
 | `Voice/*` or voice event in `Discord.php` | `VoiceGroupCrypto`, `VoicePacket`, external voice package entry points, voice opcodes |
@@ -303,7 +303,6 @@ If you see one of these, slow down:
 - a synchronous wait or loop-stop trick outside tests
 - a new abstraction layer that duplicates what parts, repositories, events, or builders already do
 - web-framework terminology creeping into core runtime code
-- extending `OldVoiceClient` or any `Old*` class in `src/Discord/Voice/` unless deliberately fixing legacy behavior
 - bypassing `Endpoint::bind()` with hand-assembled raw URL strings
 
 ## Preferred reference files
@@ -321,7 +320,7 @@ When you need an example worth imitating, start here:
 - Outbound builder style: `src/Discord/Builders/MessageBuilder.php`
 - Interaction typing: `src/Discord/Parts/Interactions/Interaction.php`
 - Gateway cache mutation: `src/Discord/WebSockets/Events/MessageCreate.php`, `src/Discord/WebSockets/Events/GuildCreate.php`
-- Optional command layer: `src/Discord/DiscordCommandClient.php`, `src/Discord/CommandClient/Command.php`
+- Optional command layer: `src/Discord/MessageCommandClient.php`, `src/Discord/MessageCommandClient/Command.php`
 - Cache infrastructure: `src/Discord/Helpers/CacheWrapper.php`, `src/Discord/Helpers/CacheConfig.php`
 - Voice protocol and encryption: `src/Discord/Voice/VoiceGroupCrypto.php`, `src/Discord/Voice/VoicePacket.php`
 

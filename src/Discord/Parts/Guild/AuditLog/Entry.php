@@ -175,9 +175,6 @@ class Entry extends Part
     public const int HOME_SETTINGS_CREATE = 190;
     /** Guild Server Guide was updated. */
     public const int HOME_SETTINGS_UPDATE = 191;
-    /** @deprecated use `VOICE_CHANNEL_STATUS_CREATE` */
-    #[\Deprecated(message: 'use `VOICE_CHANNEL_STATUS_CREATE`')]
-    public const int VOICE_CHANNEL_STATUS_UPDATE = self::VOICE_CHANNEL_STATUS_CREATE;
     /** A voice channel status was updated by a user. */
     public const int VOICE_CHANNEL_STATUS_CREATE = 192;
     /** A voice channel status was deleted by a user. */

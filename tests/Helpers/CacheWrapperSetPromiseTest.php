@@ -31,8 +31,8 @@ final class CacheWrapperSetPromiseTest extends TestCase
         $old = $client->getFactory()->part($class, ['id' => '123'], true);
         $items = ['123' => $old];
         $part = $client->getFactory()->part($class, ['id' => '123'], true);
-        $part->scriptData = static function () {
-        };
+        $part->fill(['username' => static function () {
+        }]);
         $backend = $this->createMock(ReactCache::class);
         $backend->expects($this->never())->method('set');
         $cache = new CacheWrapper($client, new CacheConfig($backend), $items, $class, []);
@@ -49,8 +49,8 @@ final class CacheWrapperSetPromiseTest extends TestCase
         $items = ['456' => $old];
         $first = $client->getFactory()->part($class, ['id' => '123'], true);
         $failed = $client->getFactory()->part($class, ['id' => '456'], true);
-        $failed->scriptData = static function () {
-        };
+        $failed->fill(['username' => static function () {
+        }]);
         $backend = $this->createMock(ReactCache::class);
         $backend->expects($this->once())->method('set')
             ->with('User.123', $this->isString(), null)
@@ -94,8 +94,8 @@ final class CacheWrapperSetPromiseTest extends TestCase
         $first = $client->getFactory()->part($class, ['id' => '123'], true);
         $failed = $client->getFactory()->part($class, ['id' => '456'], true);
         $last = $client->getFactory()->part($class, ['id' => '789'], true);
-        $failed->scriptData = static function () {
-        };
+        $failed->fill(['username' => static function () {
+        }]);
         $stored = ['User.456' => 'old backend value'];
         $attempted = [];
         $backend = $this->createMock(ReactCache::class);
@@ -124,8 +124,8 @@ final class CacheWrapperSetPromiseTest extends TestCase
         $class = User::class;
         $items = [];
         $part = $client->getFactory()->part($class, ['id' => '123'], true);
-        $part->scriptData = static function () {
-        };
+        $part->fill(['username' => static function () {
+        }]);
         $cache = new CacheWrapper($client, new CacheConfig(new ArrayCache()), $items, $class, []);
         $result = null;
         $promise = $cache->set('123', $part);

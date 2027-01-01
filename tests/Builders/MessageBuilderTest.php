@@ -89,7 +89,7 @@ final class MessageBuilderTest extends DiscordTestCase
         yield 'user-command' => [static fn () => CommandBuilder::new()->setType(Command::USER)->setName('Inspect')];
 
         yield 'modal' => [static fn () => ModalBuilder::new('Feedback', 'feedback', [
-            Label::new('Your name', TextInput::new(null, TextInput::STYLE_SHORT, 'name')->setRequired(true)),
+            Label::new('Your name', TextInput::new(TextInput::STYLE_SHORT, 'name')->setRequired(true)),
             Label::new('Rating', StringSelect::new('rating')->addOption(SelectOption::new('Good', 'good'))->addOption(SelectOption::new('Bad', 'bad'))),
         ])];
 

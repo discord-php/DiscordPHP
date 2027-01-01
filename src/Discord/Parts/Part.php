@@ -52,16 +52,6 @@ abstract class Part implements PartInterface, ArrayAccess, JsonSerializable
     protected $discord;
 
     /**
-     * Custom script data.
-     * Used for storing custom information, used by end products.
-     *
-     * @var mixed
-     *
-     * @deprecated 10.0.0 Relying on this variable with dynamic caching is discouraged.
-     */
-    public $scriptData;
-
-    /**
      * The parts fillable attributes.
      *
      * @var array The array of attributes that can be mass-assigned.
@@ -143,8 +133,7 @@ abstract class Part implements PartInterface, ArrayAccess, JsonSerializable
             $vars['hidden'],
             $vars['repositories'],
             $vars['repositories_cache'],
-            $vars['fillable'],
-            $vars['scriptData']
+            $vars['fillable']
         );
 
         return $vars;

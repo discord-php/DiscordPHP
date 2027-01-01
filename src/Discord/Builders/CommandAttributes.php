@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\Builders;
 
+use Discord\Enums\ApplicationCommandType;
 use Discord\Helpers\ExCollectionInterface;
 use Discord\Parts\Application\Command\Command;
 use Discord\Parts\Application\Command\Option;
@@ -52,14 +53,18 @@ trait CommandAttributes
     /**
      * Sets the type of the command.
      *
-     * @param int $type Type of the command.
+     * @param int|ApplicationCommandType $type Type of the command.
      *
      * @throws \InvalidArgumentException `$type` is not 1-3.
      *
      * @return self
      */
-    public function setType(int $type): self
+    public function setType(int|ApplicationCommandType $type): self
     {
+        if ($type instanceof ApplicationCommandType) {
+            $type = $type->value;
+        }
+
         if ($type < 1 || $type > 3) {
             throw new \InvalidArgumentException('Invalid type provided.');
         }
@@ -261,23 +266,6 @@ trait CommandAttributes
     public function setDmPermission(bool $permission): self
     {
         $this->dm_permission = $permission;
-
-        return $this;
-    }
-
-    /**
-     * Sets the default permission of the command.
-     *
-     * @deprecated 7.1.0 See `CommandAttributes::setDefaultMemberPermissions()`.
-     *
-     * @param ?bool $permission Default permission of the command
-     *
-     * @return self
-     */
-    #[\Deprecated(message: 'See `CommandAttributes::setDefaultMemberPermissions()`.', since: '7.1.0')]
-    public function setDefaultPermission(?bool $permission): self
-    {
-        $this->default_permission = $permission;
 
         return $this;
     }

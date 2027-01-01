@@ -28,7 +28,6 @@ use function React\Promise\reject;
  * @property Http    $http               The HTTP client.
  * @property Factory $factory            The factory instance.
  * @property Discord $discord            The Discord client.
- * @property array   $scriptData         Custom script data. Used for storing custom information, used by end products.
  * @property array   $fillable           The array of attributes that can be mass-assigned.
  * @property array   $attributes         The parts attributes and content.
  * @property array   $visible            Attributes which are visible from debug info.
@@ -174,11 +173,8 @@ trait PartTrait
     protected function getAttribute(string $key)
     {
         if (isset($this->repositories[$key])) {
-            if (! isset($this->repositories_cache[$key])) {
-                $this->repositories_cache[$key] = $this->factory->repository($this->repositories[$key], $this->getRepositoryAttributes());
-            }
-
-            return $this->repositories_cache[$key];
+            // Child repositories are lazy ghosts: they are constructed on first real use.
+            return $this->repositories_cache[$key] ??= $this->factory->lazyRepository($this->repositories[$key], $this->getRepositoryAttributes());
         }
 
         if ($str = $this->checkForGetMutator($key)) {
@@ -190,6 +186,25 @@ trait PartTrait
         }
 
         return $this->attributes[$key];
+    }
+
+    /**
+     * Whether a raw attribute is present on the part, even if its value is null.
+     *
+     * Unlike isset(), which is false for both a missing attribute and one explicitly
+     * set to null, this tells the two apart: Discord uses explicit null to clear
+     * a value on PATCH, and a missing key to leave it unchanged. PHP 8.6 declined a
+     * native `__exists()` magic method, so this is the library's explicit API.
+     *
+     * @param string $key The raw attribute key.
+     *
+     * @return bool Whether the attribute key exists in the raw attributes.
+     *
+     * @since 11.0.0
+     */
+    public function hasAttribute(string $key): bool
+    {
+        return array_key_exists($key, $this->attributes);
     }
 
     /**

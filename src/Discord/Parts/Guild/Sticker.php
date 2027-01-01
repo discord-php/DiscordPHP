@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace Discord\Parts\Guild;
 
+use Discord\Enums\StickerFormatType;
+use Discord\Enums\StickerType;
 use Discord\Http\Exceptions\NoPermissionsException;
 use Discord\Parts\Part;
 use Discord\Parts\User\User;
@@ -48,14 +50,14 @@ use function React\Promise\reject;
 class Sticker extends Part implements Stringable
 {
     /** An official sticker in a pack. */
-    public const int TYPE_STANDARD = 1;
+    public const int TYPE_STANDARD = StickerType::Standard->value;
     /** A sticker uploaded to a guild for the guild's members. */
-    public const int TYPE_GUILD = 2;
+    public const int TYPE_GUILD = StickerType::Guild->value;
 
-    public const int FORMAT_TYPE_PNG = 1;
-    public const int FORMAT_TYPE_APNG = 2;
-    public const int FORMAT_TYPE_LOTTIE = 3;
-    public const int FORMAT_TYPE_GIF = 4;
+    public const int FORMAT_TYPE_PNG = StickerFormatType::Png->value;
+    public const int FORMAT_TYPE_APNG = StickerFormatType::Apng->value;
+    public const int FORMAT_TYPE_LOTTIE = StickerFormatType::Lottie->value;
+    public const int FORMAT_TYPE_GIF = StickerFormatType::Gif->value;
 
     /**
      * @inheritDoc

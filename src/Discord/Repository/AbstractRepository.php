@@ -123,8 +123,7 @@ abstract class AbstractRepository extends Collection implements AbstractReposito
             $vars['hidden'],
             $vars['repositories'],
             $vars['repositories_cache'],
-            $vars['fillable'],
-            $vars['scriptData']
+            $vars['fillable']
         );
 
         return $vars;

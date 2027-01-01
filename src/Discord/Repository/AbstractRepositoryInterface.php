@@ -63,7 +63,7 @@ interface AbstractRepositoryInterface extends CollectionInterface
     public function create(array|object $attributes = [], bool $created = false): Part;
 
     /**
-     * @deprecated 10.38.0 Use `Part->save($reason)` to ensure permissions are checked.
+     * @internal Parts delegate here from `Part::save()`; userland should call `$part->save($reason)` so permissions are checked.
      */
     public function save(Part $part, ?string $reason = null): PromiseInterface;
 
@@ -150,7 +150,7 @@ interface AbstractRepositoryInterface extends CollectionInterface
     public function clear(): void;
 
     /**
-     * @deprecated 10.42.0 Use `jsonSerialize`
+     * @internal Required by `CollectionInterface`; prefer `jsonSerialize()`.
      */
     public function toArray(bool $assoc = true): array;
 

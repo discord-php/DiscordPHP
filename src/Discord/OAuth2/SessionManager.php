@@ -51,10 +51,6 @@ class SessionManager
     /** How many keyed sessions to keep in memory. */
     public const int DEFAULT_LIMIT = 1000;
 
-    /** @deprecated Use {@see Endpoint::OAUTH2_DEVICE_AUTHORIZE} directly. */
-    #[\Deprecated(message: 'Use Endpoint::OAUTH2_DEVICE_AUTHORIZE directly.')]
-    protected const string OAUTH2_DEVICE_AUTHORIZE = Endpoint::OAUTH2_DEVICE_AUTHORIZE;
-
     /**
      * Keyed sessions, least recently used first.
      *
@@ -94,7 +90,9 @@ class SessionManager
     public function getPublicKeys(): PromiseInterface
     {
         return $this->discord->getHttpClient()->get(Endpoint::OAUTH2_KEYS)
-            ->then(fn ($response): array => json_decode(json_encode($response->keys ?? [], JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR));
+            ->then(fn ($response): array => ($response->keys ?? [])
+                |> json_encode(?, JSON_THROW_ON_ERROR)
+                |> json_decode(?, true, 512, JSON_THROW_ON_ERROR));
     }
 
     /**

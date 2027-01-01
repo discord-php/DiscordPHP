@@ -13,12 +13,10 @@ declare(strict_types=1);
  */
 
 use Discord\Discord;
-use Discord\DiscordCommandClient;
 use Discord\Factory\Factory;
 use Discord\MessageCommandClient;
 use Discord\OAuth2\SessionManager;
 use Discord\Voice\VoiceGroupCrypto;
-use Discord\Voice\VoicePacket;
 use Discord\WebSockets\Op;
 use Discord\WebSockets\Payload;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -40,14 +38,10 @@ final class TokenRedactionTest extends TestCase
             'Discord::resume' => [Discord::class, 'resume', 'token'],
             'MessageCommandClient::__construct' => [MessageCommandClient::class, '__construct', 'options'],
             'MessageCommandClient::resolveOptions' => [MessageCommandClient::class, 'resolveOptions', 'options'],
-            'DiscordCommandClient::__construct' => [DiscordCommandClient::class, '__construct', 'options'],
-            'DiscordCommandClient::resolveCommandClientOptions' => [DiscordCommandClient::class, 'resolveCommandClientOptions', 'options'],
             'Payload::__construct' => [Payload::class, '__construct', 'd'],
             'Payload::new' => [Payload::class, 'new', 'd'],
             'Discord::resolveWithoutSecrets' => [Discord::class, 'resolveWithoutSecrets', 'options'],
             'VoiceGroupCrypto::__construct' => [VoiceGroupCrypto::class, '__construct', 'secret_key'],
-            'VoicePacket::__construct' => [VoicePacket::class, '__construct', 'key'],
-            'VoicePacket::initBufferEncryption' => [VoicePacket::class, 'initBufferEncryption', 'key'],
             'SessionManager::open' => [SessionManager::class, 'open', 'token'],
             'SessionManager::exchangeAuthorizationCode(code)' => [SessionManager::class, 'exchangeAuthorizationCode', 'code'],
             'SessionManager::exchangeAuthorizationCode(code_verifier)' => [SessionManager::class, 'exchangeAuthorizationCode', 'code_verifier'],
@@ -94,7 +88,7 @@ final class TokenRedactionTest extends TestCase
         $ignoreArgs = ini_set('zend.exception_ignore_args', '0');
 
         try {
-            new DiscordCommandClient(['token' => self::TOKEN, 'internalRejectedPromiseHandler' => 'not-callable-at-all']);
+            new MessageCommandClient(['token' => self::TOKEN, 'internalRejectedPromiseHandler' => 'not-callable-at-all']);
             $this->fail('Expected the options to be rejected.');
         } catch (Throwable $e) {
             $this->assertStringNotContainsString(self::TOKEN, print_r($e->getTrace(), true));
@@ -124,7 +118,7 @@ final class TokenRedactionTest extends TestCase
 
     public function testIdentifyAndResumeStillSendTheToken()
     {
-        $client = new class(['token' => self::TOKEN, 'logger' => new NullLogger()]) extends OfflineDiscordClient {
+        $client = new class (['token' => self::TOKEN, 'logger' => new NullLogger()]) extends OfflineDiscordClient {
             public array $sent = [];
 
             public function send(object|array $data, bool $force = false): void
@@ -147,7 +141,7 @@ final class TokenRedactionTest extends TestCase
 
     public function testFactoryMethodsAreNoDiscard(): void
     {
-        foreach (['create', 'part', 'repository'] as $methodName) {
+        foreach (['part', 'repository'] as $methodName) {
             $method = new ReflectionMethod(Factory::class, $methodName);
             $this->assertNotEmpty($method->getAttributes('NoDiscard'), Factory::class."::{$methodName}()");
         }

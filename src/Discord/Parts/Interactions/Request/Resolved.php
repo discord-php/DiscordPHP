@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\Parts\Interactions\Request;
 
-use Discord\Builders\ChannelBuilder;
+use Discord\Enums\ChannelType;
 use Discord\Helpers\ExCollectionInterface;
 use Discord\Parts\Channel\Message\Attachment;
 use Discord\Parts\Channel\Channel;
@@ -191,7 +191,7 @@ class Resolved extends Part
                 $channelPart = $guild->channels->get('id', $snowflake);
             }
 
-            $channelPart ??= $this->factory->part(ChannelBuilder::TYPES[$channel->type] ?? Channel::class, (array) $channel + ['guild_id' => $this->guild_id], true);
+            $channelPart ??= $this->factory->part(ChannelType::classFor($channel->type ?? null, Channel::class), (array) $channel + ['guild_id' => $this->guild_id], true);
 
             $collection->pushItem($channelPart);
         }

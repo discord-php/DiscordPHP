@@ -12,15 +12,19 @@ declare(strict_types=1);
  * with this source code in the LICENSE.md file.
  */
 
-namespace Discord\Voice;
+namespace Discord\Enums;
 
 /**
- * Handles recieving audio from Discord.
+ * Camera video quality modes of voice channels.
  *
- * @since 3.2.0
+ * Each case mirrors a `Channel::VIDEO_QUALITY_AUTO`-style class constant, which is derived from it.
  *
- * @deprecated use ReceiveStream
+ * @link https://docs.discord.com/developers/resources/channel#channel-object-video-quality-modes
+ *
+ * @since 11.0.0
  */
-class OldRecieveStream extends ReceiveStream
+enum VideoQualityMode: int
 {
+    case Auto = 1;
+    case Full = 2;
 }

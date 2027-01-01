@@ -1,7 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 /**
- * Example Bot with Discord-PHP CommandClient and ReactPHP HTTP Browser 
+ * Example Bot with Discord-PHP CommandClient and ReactPHP HTTP Browser
  *
  * When a User says "@Bot discordstatus", the Bot will reply Discord service status
  *
@@ -15,7 +17,7 @@ include __DIR__.'/../vendor/autoload.php';
 
 // Import classes, install a LSP such as Intelephense to auto complete imports
 
-use Discord\DiscordCommandClient;
+use Discord\MessageCommandClient;
 use Discord\Parts\Channel\Message\Message;
 use Psr\Http\Message\ResponseInterface;
 use React\Http\Browser;
@@ -23,7 +25,7 @@ use React\Http\Browser;
 use function React\Async\coroutine;
 
 // Create a $discord BOT
-$discord = new DiscordCommandClient([
+$discord = new MessageCommandClient([
     'token' => '', // Put your Bot token here from https://discord.com/developers/applications/
 ]);
 
@@ -33,7 +35,9 @@ $browser = new Browser(null, $discord->getLoop());
 $discord->registerCommand('discordstatus', function (Message $message, $params) use ($discord, $browser) {
     coroutine(function (Message $message, $params) use ($discord, $browser) {
         // Ignore messages from any Bots
-        if ($message->author->bot) return;
+        if ($message->author->bot) {
+            return;
+        }
 
         try {
             // Make GET request to API of discordstatus.com

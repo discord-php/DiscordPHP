@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace Discord\Voice;
 
+use Discord\Voice\ByteBuffer\Buffer;
+
 /**
  * A voice packet received from Discord.
  *
@@ -81,24 +83,21 @@ class VoicePacket implements \Stringable
     /**
      * Constructs the voice packet.
      *
-     * @param string      $data       The Opus data to encode.
-     * @param int         $ssrc       The client SSRC value.
-     * @param int         $seq        The packet sequence.
-     * @param float       $timestamp  The packet timestamp.
-     * @param bool        $encryption (Deprecated) Whether the packet should be encrypted.
-     * @param string|null $key        (Deprecated) The encryption key.
+     * Packets are built unencrypted; encrypt them with
+     * `VoiceGroupCrypto::encryptRTPPacket()`.
+     *
+     * @param string $data      The Opus data to encode.
+     * @param int    $ssrc      The client SSRC value.
+     * @param int    $seq       The packet sequence.
+     * @param float  $timestamp The packet timestamp.
      */
-    public function __construct(string $data, int $ssrc, int $seq, float $timestamp, bool $encryption = false, #[\SensitiveParameter] ?string $key = null)
+    public function __construct(string $data, int $ssrc, int $seq, float $timestamp)
     {
         $this->ssrc = $ssrc;
         $this->seq = $seq;
         $this->timestamp = $timestamp;
 
-        if (! $encryption) {
-            $this->initBufferNoEncryption($data);
-        } else {
-            $this->initBufferEncryption($data, $key);
-        }
+        $this->initBufferNoEncryption($data);
     }
 
     /**
@@ -163,24 +162,6 @@ class VoicePacket implements \Stringable
 
         $this->buffer = new Buffer(strlen($packet));
         $this->buffer->write($packet, 0);
-    }
-
-    /**
-     * Initilizes the buffer with encryption.
-     *
-     * @param string $data The Opus data to encode.
-     * @param string $key  The encryption key.
-     *
-     * @deprecated 10.41.0 Use `VoiceGroupCrypto::encryptRTPPacket()`
-     */
-    #[\Deprecated(message: 'Use `VoiceGroupCrypto::encryptRTPPacket()`', since: '10.41.0')]
-    protected function initBufferEncryption(string $data, #[\SensitiveParameter] string $key): void
-    {
-        $header = (string) $this->buildHeader();
-        $encrypted = \sodium_crypto_secretbox($data, str_pad($header, 24, "\0"), $key);
-
-        $this->buffer = new Buffer(strlen($header) + strlen($encrypted));
-        $this->buffer->write($header.$encrypted, 0);
     }
 
     /**
@@ -283,9 +264,9 @@ class VoicePacket implements \Stringable
     {
         $this->buffer = $buffer;
 
-        $this->seq = $this->buffer->readShort(self::SEQ_INDEX);
-        $this->timestamp = (float) $this->buffer->readInt(self::TIMESTAMP_INDEX);
-        $this->ssrc = $this->buffer->readInt(self::SSRC_INDEX);
+        $this->seq = $this->buffer->readInt16BE(self::SEQ_INDEX);
+        $this->timestamp = (float) $this->buffer->readInt32BE(self::TIMESTAMP_INDEX);
+        $this->ssrc = $this->buffer->readInt32BE(self::SSRC_INDEX);
 
         return $this;
     }

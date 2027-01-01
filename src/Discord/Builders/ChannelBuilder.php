@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\Builders;
 
+use Discord\Enums\ChannelType;
 use Discord\Http\Exceptions\RequestFailedException;
 use Discord\Parts\Channel\Channel;
 use Discord\Parts\Channel\Forum\Tag;
@@ -100,12 +101,16 @@ class ChannelBuilder extends Builder implements JsonSerializable
     /**
      * Sets the channel type.
      *
-     * @param int $type The channel type. Must be one of the TYPE_* constants on the Channel class.
+     * @param int|ChannelType $type The channel type. Must be one of the TYPE_* constants on the Channel class.
      *
      * @return self
      */
-    public function setType(int $type): self
+    public function setType(int|ChannelType $type): self
     {
+        if ($type instanceof ChannelType) {
+            $type = $type->value;
+        }
+
         $allowed = [
             Channel::TYPE_GUILD_TEXT,
             Channel::TYPE_DM,

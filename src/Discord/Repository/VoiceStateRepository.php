@@ -14,7 +14,6 @@ declare(strict_types=1);
 
 namespace Discord\Repository;
 
-use Discord\Helpers\ExCollectionInterface;
 use Discord\Http\Endpoint;
 use Discord\Parts\Guild\Guild;
 use Discord\Parts\Part;
@@ -62,21 +61,6 @@ class VoiceStateRepository extends AbstractRepository
      */
     #[\Override]
     protected $class = VoiceStateUpdate::class;
-
-    /**
-     * Gets the voice regions available.
-     *
-     * @link https://docs.discord.com/developers/resources/voice#list-voice-regions
-     *
-     * @return PromiseInterface<ExCollectionInterface>
-     *
-     * @deprecated 10.23.0 Use `Discord::listVoiceRegions` instead.
-     */
-    #[\Deprecated(message: 'Use `Discord::listVoiceRegions` instead.', since: '10.23.0')]
-    public function getVoiceRegions(): PromiseInterface
-    {
-        return $this->discord->listVoiceRegions();
-    }
 
     /**
      * Returns the current user's voice state in the guild.

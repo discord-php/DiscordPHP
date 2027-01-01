@@ -20,6 +20,8 @@ use Discord\Parts\Interactions\Interaction;
 use Discord\WebSockets\Event;
 use React\EventLoop\TimerInterface;
 use React\Promise\PromiseInterface;
+use Discord\Helpers\Seconds;
+use Time\Duration;
 
 use function Discord\poly_strlen;
 
@@ -467,13 +469,13 @@ class Button extends Interactive
      * @param ?callable      $callback Callback to call when the button is pressed. Will be called with the interaction object.
      * @param Discord        $discord  Discord client.
      * @param bool           $oneOff   Whether the listener should be removed after the button is pressed for the first time.
-     * @param int|float|null $timeout  Optional timeout in seconds after which the listener will be removed.
+     * @param int|float|Duration|null $timeout  Optional timeout in seconds after which the listener will be removed.
      *
      * @throws \LogicException
      *
      * @return self
      */
-    public function setListener(?callable $callback, Discord $discord, bool $oneOff = false, int|float|null $timeout = null): self
+    public function setListener(?callable $callback, Discord $discord, bool $oneOff = false, int|float|Duration|null $timeout = null): self
     {
         if ($this->style === Button::STYLE_LINK || $this->style === Button::STYLE_PREMIUM) {
             throw new \LogicException('You cannot add a listener to a link or premium button.');
@@ -504,11 +506,11 @@ class Button extends Interactive
      *
      * @param callable       $callback The callback to execute when the interaction occurs.
      * @param bool           $oneOff   Whether the listener should be removed after one use.
-     * @param int|float|null $timeout  Optional timeout in seconds after which the listener will be removed.
+     * @param int|float|Duration|null $timeout  Optional timeout in seconds after which the listener will be removed.
      *
      * @return callable The listener closure.
      */
-    protected function createListener(callable $callback, bool $oneOff = false, int|float|null $timeout = null): callable
+    protected function createListener(callable $callback, bool $oneOff = false, int|float|Duration|null $timeout = null): callable
     {
         $timer = null;
 
@@ -535,7 +537,7 @@ class Button extends Interactive
         };
 
         if ($timeout) {
-            $timer = $this->discord->getLoop()->addTimer($timeout, fn () => $this->discord->removeListener(Event::INTERACTION_CREATE, $listener));
+            $timer = $this->discord->getLoop()->addTimer(Seconds::from($timeout), fn () => $this->discord->removeListener(Event::INTERACTION_CREATE, $listener));
         }
 
         return $listener;

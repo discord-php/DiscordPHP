@@ -20,6 +20,8 @@ use Discord\Parts\Interactions\Interaction;
 use Discord\WebSockets\Event;
 use React\EventLoop\TimerInterface;
 use React\Promise\PromiseInterface;
+use Discord\Helpers\Seconds;
+use Time\Duration;
 
 use function Discord\poly_strlen;
 
@@ -336,7 +338,7 @@ abstract class SelectMenu extends Interactive
      *
      * @todo setListener callback return for each type.
      */
-    public function setListener(?callable $callback, Discord $discord, bool $oneOff = false, int|float|null $timeout = null): self
+    public function setListener(?callable $callback, Discord $discord, bool $oneOff = false, int|float|Duration|null $timeout = null): self
     {
         if ($this->listener) {
             $this->discord->removeListener(Event::INTERACTION_CREATE, $this->listener);
@@ -362,11 +364,11 @@ abstract class SelectMenu extends Interactive
      *                                 If the select menu has options, the callback receives
      *                                 ($interaction, $options), otherwise just ($interaction).
      * @param bool           $oneOff   Whether the listener should be removed after being triggered once.
-     * @param int|float|null $timeout  Optional timeout in seconds after which the listener will be removed.
+     * @param int|float|Duration|null $timeout  Optional timeout in seconds after which the listener will be removed.
      *
      * @return callable The listener closure to be registered for interaction events.
      */
-    protected function createListener(callable $callback, bool $oneOff = false, int|float|null $timeout = null): callable
+    protected function createListener(callable $callback, bool $oneOff = false, int|float|Duration|null $timeout = null): callable
     {
         $timer = null;
 
@@ -407,7 +409,7 @@ abstract class SelectMenu extends Interactive
         };
 
         if ($timeout) {
-            $timer = $this->discord->getLoop()->addTimer($timeout, fn () => $this->discord->removeListener(Event::INTERACTION_CREATE, $listener));
+            $timer = $this->discord->getLoop()->addTimer(Seconds::from($timeout), fn () => $this->discord->removeListener(Event::INTERACTION_CREATE, $listener));
         }
 
         return $listener;

@@ -70,10 +70,6 @@ abstract class Component extends Builder implements JsonSerializable
     /** Undocumented. Used by the client for checkpoint. */
     public const int TYPE_CHECKPOINT_CARD = ComponentObject::TYPE_CHECKPOINT_CARD;
 
-    /** @deprecated 7.4.0 Use `ComponentObject::TYPE_STRING_SELECT` */
-    #[\Deprecated(message: 'Use `ComponentObject::TYPE_STRING_SELECT`', since: '7.4.0')]
-    public const int TYPE_SELECT_MENU = ComponentObject::TYPE_STRING_SELECT;
-
     /**
      * Generates a UUID which can be used for component custom IDs.
      *

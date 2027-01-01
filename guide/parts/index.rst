@@ -23,7 +23,7 @@ To create a part object, you can use the ``new`` syntax or the ``factory`` metho
 
    $message = new Message($discord);
    // or
-   $message = $discord->factory->create(Message::class);
+   $message = $discord->factory->part(Message::class);
 
 Part attributes can be accessed similar to an object or like an array:
 

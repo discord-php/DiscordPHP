@@ -41,14 +41,8 @@ class Op
     public const int OP_IDENTIFY = 2;
     /** Used to update the client presence. */
     public const int OP_UPDATE_PRESENCE = 3;
-    /** @deprecated 10.18.31 Use `OP_UPDATE_PRESENCE` */
-    #[\Deprecated(message: 'Use `OP_UPDATE_PRESENCE`', since: '10.18.31')]
-    public const int OP_PRESENCE_UPDATE = self::OP_UPDATE_PRESENCE;
     /** Used to join/move/leave voice channels. */
     public const int OP_UPDATE_VOICE_STATE = 4;
-    /** @deprecated 10.18.31 Use `OP_UPDATE_VOICE_STATE` */
-    #[\Deprecated(message: 'Use `OP_UPDATE_VOICE_STATE`', since: '10.18.31')]
-    public const int OP_VOICE_STATE_UPDATE = self::OP_UPDATE_VOICE_STATE;
     /** Used for voice ping checking. */
     public const int OP_VOICE_SERVER_PING = 5;
     /** Used to resume a closed connection. */
@@ -57,9 +51,6 @@ class Op
     public const int OP_RECONNECT = 7;
     /** Used to request member chunks. */
     public const int OP_REQUEST_GUILD_MEMBERS = 8;
-    /** @deprecated 10.18.31 Use `OP_REQUEST_GUILD_MEMBERS` */
-    #[\Deprecated(message: 'Use `OP_REQUEST_GUILD_MEMBERS`', since: '10.18.31')]
-    public const int OP_GUILD_MEMBER_CHUNK = self::OP_REQUEST_GUILD_MEMBERS;
     /** Used to notify clients when they have an invalid session. */
     public const int OP_INVALID_SESSION = 9;
     /** Used to pass through the heartbeat interval. */
@@ -83,18 +74,12 @@ class Op
     public const int VOICE_IDENTIFY = 0;
     /** Used to select the voice protocol. */
     public const int VOICE_SELECT_PROTOCOL = 1;
-    /** @deprecated use VOICE_SELECT_PROTOCOL */
-    #[\Deprecated(message: 'use VOICE_SELECT_PROTOCOL')]
-    public const int VOICE_SELECT_PROTO = self::VOICE_SELECT_PROTOCOL;
     /** Used to complete the WebSocket handshake. */
     public const int VOICE_READY = 2;
     /** Used to keep the WebSocket connection alive. */
     public const int VOICE_HEARTBEAT = 3;
     /** Used to describe the session. */
     public const int VOICE_SESSION_DESCRIPTION = 4;
-    /** @deprecated use VOICE_SESSION_DESCRIPTION */
-    #[\Deprecated(message: 'use VOICE_SESSION_DESCRIPTION')]
-    public const int VOICE_DESCRIPTION = self::VOICE_SESSION_DESCRIPTION;
     /** Used to identify which users are speaking. */
     public const int VOICE_SPEAKING = 5;
     /** Sent by the Discord servers to acknowledge heartbeat */
@@ -117,9 +102,6 @@ class Op
      * @since 10.79.0
      */
     public const int VOICE_MEDIA_SINK_WANTS = 15;
-    /** @deprecated 10.79.0 Use `Op::VOICE_MEDIA_SINK_WANTS`. */
-    #[\Deprecated(message: 'Use `Op::VOICE_MEDIA_SINK_WANTS`.', since: '10.79.0')]
-    public const int VOICE_CLIENT_UNKNOWN_15 = self::VOICE_MEDIA_SINK_WANTS;
     /** Undocumented. */
     public const int VOICE_CLIENT_UNKNOWN_18 = 18;
     /** Undocumented. Assumed to be the platform type in which the user is. */

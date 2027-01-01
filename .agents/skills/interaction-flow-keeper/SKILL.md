@@ -104,7 +104,7 @@ There is an interaction-specific registered command tree in `RegisteredCommand`.
 
 Keep these facts straight:
 
-- this is separate from prefix-command `CommandClient\Command`
+- this is separate from prefix-command `MessageCommandClient\Command`
 - `Discord::listenCommand()` populates `application_commands`
 - `InteractionCreate` routes slash/autocomplete events into that tree
 - `RegisteredCommand` supports nested subcommand trees
@@ -172,7 +172,7 @@ If interaction response uses components or modals:
 They are different layers:
 
 - application commands / autocomplete / modals route through `RegisteredCommand` and interaction parts
-- message-prefix commands route through `DiscordCommandClient` and `CommandClient\Command`
+- message-prefix commands route through `MessageCommandClient` and `MessageCommandClient\Command`
 
 Do not unify them by shoving shared semantics into wrong layer. Shared ideas may exist, but execution paths are different.
 

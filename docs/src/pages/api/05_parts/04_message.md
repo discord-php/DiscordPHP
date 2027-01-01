@@ -129,20 +129,12 @@ $message->react('😀')->then(function () {
 
 ### Delete reaction(s) from a message
 
-Deletes reaction(s) from a message. Has four methods of operation, described below. Returns nothing in a promise.
-
-#### Parameters
-
-| name     | type                          | description                                                                                                                          |
-| -------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| type     | int                           | type of deletion, one of `Message::REACT_DELETE_ALL, Message::REACT_DELETE_ME, Message:REACT_DELETE_ID, Message::REACT_DELETE_EMOJI` |
-| emoticon | [Emoji](#emoji), string, null | emoji to delete, require if using `DELETE_ID`, `DELETE_ME` or `DELETE_EMOJI`                                                                         |
-| id       | string, null                  | id of the user to delete reactions for, required by `DELETE_ID` |
+Deletes reaction(s) from a message. Each method returns nothing in a promise.
 
 #### Delete all reactions
 
 ```php
-$message->deleteReaction(Message::REACT_DELETE_ALL)->then(function () {
+$message->deleteAllReactions()->then(function () {
     // ...
 });
 ```
@@ -150,7 +142,7 @@ $message->deleteReaction(Message::REACT_DELETE_ALL)->then(function () {
 #### Delete reaction by current user
 
 ```php
-$message->deleteReaction(Message::REACT_DELETE_ME, $emoji)->then(function () {
+$message->deleteOwnReaction($emoji)->then(function () {
     // ...
 });
 ```
@@ -158,7 +150,7 @@ $message->deleteReaction(Message::REACT_DELETE_ME, $emoji)->then(function () {
 #### Delete reaction by another user
 
 ```php
-$message->deleteReaction(Message::REACT_DELETE_ID, $emoji, 'member_id')->then(function () {
+$message->deleteUserReaction($emoji, 'member_id')->then(function () {
     // ...
 });
 ```
@@ -166,7 +158,7 @@ $message->deleteReaction(Message::REACT_DELETE_ID, $emoji, 'member_id')->then(fu
 #### Delete all reactions of one emoji
 
 ```php
-$message->deleteReaction(Message::REACT_DELETE_EMOJI, $emoji)->then(function () {
+$message->deleteEmojiReactions($emoji)->then(function () {
     // ...
 });
 ```

@@ -87,7 +87,7 @@ final readonly class AccessToken implements \JsonSerializable
             (string) ($response['token_type'] ?? 'Bearer'),
             isset($response['refresh_token']) ? (string) $response['refresh_token'] : null,
             null === $expires_in ? null : ($now ?? time()) + $expires_in,
-            array_values(array_filter(explode(' ', (string) ($response['scope'] ?? '')))),
+            (string) ($response['scope'] ?? '') |> explode(' ', ?) |> array_filter(...) |> array_values(...),
             isset($response['id_token']) ? (string) $response['id_token'] : null,
             $origin,
         );

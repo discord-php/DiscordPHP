@@ -53,8 +53,8 @@ final class DynamicPropertyMutatorTest extends DiscordTestCase
     public function testCollectionGetFindsBuildersByAGetterBackedProperty(): void
     {
         $components = Collection::for(TextInput::class, null);
-        $components->pushItem(TextInput::new('Title', TextInput::STYLE_SHORT, 'title'));
-        $components->pushItem(TextInput::new('Instructions', TextInput::STYLE_PARAGRAPH, 'instructions'));
+        $components->pushItem(TextInput::new(TextInput::STYLE_SHORT, 'title'));
+        $components->pushItem(TextInput::new(TextInput::STYLE_PARAGRAPH, 'instructions'));
 
         $found = $components->get('custom_id', 'instructions');
 

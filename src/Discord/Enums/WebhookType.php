@@ -12,13 +12,20 @@ declare(strict_types=1);
  * with this source code in the LICENSE.md file.
  */
 
-namespace Discord\Exceptions;
+namespace Discord\Enums;
 
 /**
- * Thrown when libsodium or libsodium-php cannot be found.
+ * Webhook types.
  *
- * @since 3.2.1
+ * Each case mirrors a `Webhook::TYPE_INCOMING`-style class constant, which is derived from it.
+ *
+ * @link https://docs.discord.com/developers/resources/webhook#webhook-object-webhook-types
+ *
+ * @since 11.0.0
  */
-class LibSodiumNotFoundException extends \Exception
+enum WebhookType: int
 {
+    case Incoming = 1;
+    case ChannelFollower = 2;
+    case Application = 3;
 }

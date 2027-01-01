@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace Discord\Parts\Channel\Message;
 
+use Discord\Enums\ComponentType;
+
 /**
  * A Label is a top-level layout component. Labels wrap modal components with text as a label and optional description.
  *
@@ -53,6 +55,6 @@ class Label extends Layout
         $component = $this->attributes['component'] ?? null;
         $type = is_array($component) ? ($component['type'] ?? 0) : ($component->type ?? 0);
 
-        return $this->attributePartHelper('component', Component::TYPES[$type] ?? Component::class);
+        return $this->attributePartHelper('component', ComponentType::classFor($type ?? null));
     }
 }

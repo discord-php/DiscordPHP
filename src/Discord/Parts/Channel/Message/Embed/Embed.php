@@ -254,24 +254,6 @@ class Embed extends Part
     }
 
     /**
-     * Sets the type of the embed.
-     *
-     * @deprecated 10.0.0 Type `rich` will always be used in API.
-     *
-     * @param string $type
-     *
-     * @throws \InvalidArgumentException Invalid embed type.
-     */
-    protected function setTypeAttribute($type): void
-    {
-        if (! in_array($type, self::getEmbedTypes())) {
-            throw new \InvalidArgumentException('Given type "'.$type.'" is not a valid embed type.');
-        }
-
-        $this->attributes['type'] = $type;
-    }
-
-    /**
      * Set the title of this embed.
      *
      * @param string $title Maximum length is 256 characters.
@@ -305,23 +287,6 @@ class Embed extends Part
     public function setTitle(string $title): self
     {
         $this->title = $title;
-
-        return $this;
-    }
-
-    /**
-     * Sets the type of the embed.
-     *
-     * @deprecated 10.0.0 Type `rich` will always be used in API.
-     *
-     * @param string $type
-     *
-     * @return self
-     */
-    #[\Deprecated(message: 'Type `rich` will always be used in API.', since: '10.0.0')]
-    public function setType(string $type): self
-    {
-        $this->type = $type;
 
         return $this;
     }

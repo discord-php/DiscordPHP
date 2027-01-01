@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\WebSockets\Events;
 
-use Discord\Builders\ChannelBuilder;
+use Discord\Enums\ChannelType;
 use Discord\Parts\Channel\Channel;
 use Discord\Parts\Guild\Guild;
 use Discord\Parts\Channel\Thread\Thread;
@@ -43,6 +43,6 @@ class ThreadDelete extends Event
             }
         }
 
-        return $threadPart ?? $threadPart = $this->factory->part(ChannelBuilder::TYPES[$data->type] ?? Thread::class, (array) $data, true);
+        return $threadPart ?? $threadPart = $this->factory->part(ChannelType::classFor($data->type ?? null, Thread::class), (array) $data, true);
     }
 }

@@ -18,6 +18,8 @@ use React\EventLoop\Loop;
 use React\EventLoop\LoopInterface;
 use React\Promise\PromiseInterface;
 use React\Socket\ConnectorInterface;
+use Discord\Helpers\Seconds;
+use Time\Duration;
 
 use function React\Promise\reject;
 
@@ -34,12 +36,19 @@ final readonly class WindowsPipeConnector implements ConnectorInterface
 {
     private LoopInterface $loop;
 
-    public function __construct(private string $nodeBinary, ?LoopInterface $loop = null, private float $timeout = 5.0)
+    private float $timeout;
+
+    /**
+     * @param int|float|Duration $timeout Connection deadline in seconds, or a duration.
+     */
+    public function __construct(private string $nodeBinary, ?LoopInterface $loop = null, int|float|Duration $timeout = 5.0)
     {
+        $timeout = Seconds::from($timeout);
         if (! preg_match('~^(?:[A-Za-z]:[\\\\/]|/)~', $nodeBinary) || str_contains($nodeBinary, "\0") || ! is_finite($timeout) || $timeout <= 0 || $timeout > 300) {
             throw new \InvalidArgumentException('An absolute Node.js executable path and timeout between zero (exclusive) and 300 seconds are required.');
         }
         $this->loop = $loop ?? Loop::get();
+        $this->timeout = $timeout;
     }
 
     /** @return PromiseInterface<\React\Socket\ConnectionInterface> Native pipe connected, before RPC READY. */

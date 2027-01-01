@@ -70,7 +70,7 @@ final class ModalSubmitTest extends DiscordTestCase
                 'data' => ['custom_id' => 'edit', 'components' => $fields],
             ]), true);
 
-            $modal = ModalBuilder::new('Edit', 'edit', [Label::new('What should change?', TextInput::new(null, TextInput::STYLE_PARAGRAPH, 'instructions'))]);
+            $modal = ModalBuilder::new('Edit', 'edit', [Label::new('What should change?', TextInput::new(TextInput::STYLE_PARAGRAPH, 'instructions'))]);
             $received = null;
 
             $click->respondWithModal($modal, function (Interaction $interaction, ExCollectionInterface $components) use (&$received) {

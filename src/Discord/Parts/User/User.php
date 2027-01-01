@@ -67,19 +67,10 @@ class User extends Part implements Stringable
 {
     /** Discord Employee. */
     public const int FLAG_STAFF = (1 << 0);
-    /** @deprecated 10.36.32 use `User::FLAG_STAFF` */
-    #[\Deprecated(message: 'use `User::FLAG_STAFF`', since: '10.36.32')]
-    public const int FLAG_DISCORD_EMPLOYEE = self::FLAG_STAFF;
     /** Partnered Server Owner. */
     public const int FLAG_PARTNER = (1 << 1);
-    /** @deprecated 10.36.32 use `User::FLAG_PARTNER` */
-    #[\Deprecated(message: 'use `User::FLAG_PARTNER`', since: '10.36.32')]
-    public const int FLAG_DISCORD_PARTNER = self::FLAG_PARTNER;
     /** HypeSquad Events Member. */
     public const int FLAG_HYPESQUAD = (1 << 2);
-    /** @deprecated 10.36.32 use `User::FLAG_HYPESQUAD` */
-    #[\Deprecated(message: 'use `User::FLAG_HYPESQUAD`', since: '10.36.32')]
-    public const int FLAG_HYPESQUAD_EVENTS = (1 << 2);
     /** Bug Hunter Level 1. */
     public const int FLAG_BUG_HUNTER_LEVEL_1 = (1 << 3);
     /** House Bravery Member. */
@@ -96,14 +87,8 @@ class User extends Part implements Stringable
     public const int FLAG_HOUSE_BALANCE = self::FLAG_HYPESQUAD_ONLINE_HOUSE_3;
     /** Early Nitro Supporter. */
     public const int FLAG_PREMIUM_EARLY_SUPPORTER = (1 << 9);
-    /** @deprecated 10.36.32 use `User::FLAG_PREMIUM_EARLY_SUPPORTER` */
-    #[\Deprecated(message: 'use `User::FLAG_PREMIUM_EARLY_SUPPORTER`', since: '10.36.32')]
-    public const int FLAG_EARLY_SUPPORTER = (1 << 9);
     /** User is a team. */
     public const int FLAG_TEAM_PSEUDO_USER = (1 << 10);
-    /** @deprecated 10.36.32 use `User::FLAG_TEAM_PSEUDO_USER` */
-    #[\Deprecated(message: 'use `User::FLAG_TEAM_PSEUDO_USER`', since: '10.36.32')]
-    public const int FLAG_TEAM_USER = (1 << 10);
     /** Undocumented. */
     public const int FLAG_SYSTEM = (1 << 12);
     /** Bug Hunter Level 2. */
@@ -112,14 +97,8 @@ class User extends Part implements Stringable
     public const int FLAG_VERIFIED_BOT = (1 << 16);
     /** Early Verified Bot Developer. */
     public const int FLAG_VERIFIED_DEVELOPER = (1 << 17);
-    /** @deprecated 10.36.32 use `User::FLAG_VERIFIED_DEVELOPER` */
-    #[\Deprecated(message: 'use `User::FLAG_VERIFIED_DEVELOPER`', since: '10.36.32')]
-    public const int FLAG_VERIFIED_BOT_DEVELOPER = self::FLAG_VERIFIED_DEVELOPER;
     /** Moderator Programs Alumni. */
     public const int FLAG_CERTIFIED_MODERATOR = (1 << 18);
-    /** @deprecated 10.36.32 use `User::FLAG_CERTIFIED_MODERATOR` */
-    #[\Deprecated(message: 'use `User::FLAG_CERTIFIED_MODERATOR`', since: '10.36.32')]
-    public const int FLAG_DISCORD_CERTIFIED_MODERATOR = self::FLAG_CERTIFIED_MODERATOR;
     /** Bot uses only HTTP interactions and is shown in the online member list. */
     public const int FLAG_BOT_HTTP_INTERACTIONS = (1 << 19);
     /** Undocumented. */

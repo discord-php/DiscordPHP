@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\Parts\Channel\Message;
 
+use Discord\Enums\ComponentType;
 use Discord\Helpers\ExCollectionInterface;
 
 /**
@@ -53,6 +54,6 @@ class Section extends Layout
 
         $accessory = (array) ($this->attributes['accessory'] ?? []);
 
-        return $this->attributePartHelper('accessory', Component::TYPES[$accessory['type'] ?? 0]);
+        return $this->attributePartHelper('accessory', ComponentType::classFor($accessory['type'] ?? null));
     }
 }

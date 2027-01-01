@@ -30,7 +30,6 @@ use Discord\Parts\Part;
  * @since 2.0.0
  *
  * @property int|string $bitwise                             Bitwise value of the enabled/disabled permissions
- * @property bool|null  $manage_emojis_and_stickers          Deprecated alias of `manage_guild_expressions`.
  * @property bool       $create_instant_invite               Allows creation of instant invites
  * @property bool       $kick_members                        Allows kicking members
  * @property bool       $ban_members                         Allows banning members
@@ -383,22 +382,6 @@ abstract class Permission extends Part
         foreach ($this->permissions as $permission => $value) {
             $this->attributes[$permission] = BigInt::test($bitwise, $value);
         }
-    }
-
-    /**
-     * @deprecated 10.0.0 Use `manage_guild_expressions`
-     */
-    protected function getManageEmojisAndStickersAttribute()
-    {
-        return $this->attributes['manage_guild_expressions'] ?? null;
-    }
-
-    /**
-     * @deprecated 10.0.0 Use `manage_guild_expressions`
-     */
-    protected function setManageEmojisAndStickersAttribute(bool $value): void
-    {
-        $this->attributes['manage_guild_expressions'] = $value;
     }
 
     /** @return string The permission bitfield as a decimal string. */

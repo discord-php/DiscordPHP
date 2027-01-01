@@ -64,7 +64,9 @@ class ComponentEmbedBuilder extends Builder implements JsonSerializable
     public function setComponent(Container|array $component): self
     {
         // Resolve nested builders once, so later mutations cannot bypass validation.
-        $component = json_decode(json_encode($component, JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
+        $component = $component
+            |> json_encode(?, JSON_THROW_ON_ERROR)
+            |> json_decode(?, true, 512, JSON_THROW_ON_ERROR);
         ComponentValidator::validate($component);
         self::encode($component);
         $this->component = $component;

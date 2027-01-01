@@ -78,9 +78,7 @@ The classes in `src/Discord/Voice/` model these protocol steps as typed value ob
 
 ### Old* files
 
-`OldVoiceClient.php`, `OldBuffer.php`, `OldOggStream.php`, `OldOggPage.php`, `OldOpusHead.php`, `OldOpusTags.php`, `OldReceiveStream.php` are legacy implementations. They are preserved for compatibility only.
-
-**Do not extend, copy patterns from, or add new features to any `Old*` class.** Fix bugs in them only when the fix is isolated and does not require architectural change.
+The legacy `Old*` voice classes were removed in v11. Audio lives entirely in `discord-php-helpers/voice`.
 
 ## Companion surfaces
 

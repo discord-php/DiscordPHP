@@ -1833,11 +1833,6 @@ class Discord
         $this->logger->info('client is ready');
         $this->emit('init', [$this]);
 
-        if (count($this->listeners('ready'))) {
-            $this->logger->info("The 'ready' event is deprecated and will be removed in a future version of DiscordPHP. Please use 'init' instead.");
-            $this->emit('ready', [$this]); // deprecated
-        }
-
         foreach ($this->unparsedPackets as $parser) {
             $parser();
         }
@@ -2440,24 +2435,6 @@ class Discord
     }
 
     /**
-     * Allows access to the part/repository factory.
-     *
-     * @param string $class   The class to build.
-     * @param mixed  $data    Data to create the object.
-     * @param bool   $created Whether the object is created (if part).
-     *
-     * @return Part|AbstractRepository
-     *
-     * @see Factory::create()
-     *
-     * @since 10.0.0 Use `new $class($discord, ...)`.
-     */
-    public function factory(string $class, $data = [], bool $created = false)
-    {
-        return $this->factory->create($class, $data, $created);
-    }
-
-    /**
      * Gets the factory.
      *
      * @return Factory
@@ -2525,19 +2502,6 @@ class Discord
     public function getLogger(): LoggerInterface
     {
         return $this->logger;
-    }
-
-    /**
-     * Gets the HTTP client.
-     *
-     * @return Http
-     *
-     * @deprecated Use Discord::getHttpClient()
-     */
-    #[\Deprecated(message: 'Use Discord::getHttpClient()')]
-    public function getHttp(): Http
-    {
-        return $this->http;
     }
 
     /**

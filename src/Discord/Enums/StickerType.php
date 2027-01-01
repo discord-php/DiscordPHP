@@ -12,22 +12,19 @@ declare(strict_types=1);
  * with this source code in the LICENSE.md file.
  */
 
-namespace Discord\Exceptions;
-
-use RuntimeException;
+namespace Discord\Enums;
 
 /**
- * Thrown when reading from a buffer times out.
+ * Sticker types.
  *
- * @since 10.0.0
+ * Each case mirrors a `Sticker::TYPE_STANDARD`-style class constant, which is derived from it.
+ *
+ * @link https://docs.discord.com/developers/resources/sticker#sticker-object-sticker-types
+ *
+ * @since 11.0.0
  */
-class BufferTimedOutException extends RuntimeException
+enum StickerType: int
 {
-    /**
-     * Create a new buffer timeout exception.
-     */
-    public function __construct()
-    {
-        parent::__construct('Reading from the buffer timed out.');
-    }
+    case Standard = 1;
+    case Guild = 2;
 }

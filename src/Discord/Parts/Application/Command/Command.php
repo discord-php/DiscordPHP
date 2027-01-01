@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\Parts\Application\Command;
 
+use Discord\Enums\ApplicationCommandType;
 use Discord\Builders\CommandAttributes;
 use Discord\Helpers\ExCollectionInterface;
 use Discord\Parts\Guild\Guild;
@@ -41,13 +42,13 @@ class Command extends Part implements Stringable
     use CommandAttributes;
 
     /** Slash commands; a text-based command that shows up when a user types / */
-    public const int CHAT_INPUT = 1;
+    public const int CHAT_INPUT = ApplicationCommandType::ChatInput->value;
     /** A UI-based command that shows up when you right click or tap on a user */
-    public const int USER = 2;
+    public const int USER = ApplicationCommandType::User->value;
     /** A UI-based command that shows up when you right click or tap on a message */
-    public const int MESSAGE = 3;
+    public const int MESSAGE = ApplicationCommandType::Message->value;
     /** A UI-based command that represents the primary way to invoke an app's Activity */
-    public const int PRIMARY_ENTRY_POINT = 4;
+    public const int PRIMARY_ENTRY_POINT = ApplicationCommandType::PrimaryEntryPoint->value;
     /** The app handles the interaction using an interaction token */
     public const int APP_HANDLER = 1;
     /** Discord handles the interaction by launching an Activity and sending a follow-up message without coordinating with the app */

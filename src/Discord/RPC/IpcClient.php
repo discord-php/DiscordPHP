@@ -22,6 +22,8 @@ use React\Promise\Deferred;
 use React\Promise\PromiseInterface;
 use React\Socket\ConnectionInterface;
 use React\Socket\ConnectorInterface;
+use Discord\Helpers\Seconds;
+use Time\Duration;
 
 use function React\Promise\reject;
 
@@ -189,16 +191,16 @@ final class IpcClient extends EventEmitter
      *
      * @return PromiseInterface<array> Complete correlated response envelope.
      */
-    public function request(string $command, array $args = [], ?string $event = null, float $timeout = 15.0): PromiseInterface
+    public function request(string $command, array $args = [], ?string $event = null, int|float|Duration $timeout = 15.0): PromiseInterface
     {
         if (in_array($this->state, ['disconnected', 'closing'], true)) {
             return reject(new \RuntimeException('IPC is disconnected.'));
         }
 
-        return $this->pending->request($command, $args, $event, $timeout);
+        return $this->pending->request($command, $args, $event, Seconds::from($timeout));
     }
 
-    public function authorize(array $scopes = ['rpc', 'identify'], float $timeout = 15.0): PromiseInterface
+    public function authorize(array $scopes = ['rpc', 'identify'], int|float|Duration $timeout = 15.0): PromiseInterface
     {
         if (! array_is_list($scopes) || ! $scopes || array_filter($scopes, static fn ($scope) => ! is_string($scope) || $scope === '')) {
             return reject(new \InvalidArgumentException('OAuth scopes must be a nonempty list of strings.'));
@@ -207,7 +209,7 @@ final class IpcClient extends EventEmitter
         return $this->request('AUTHORIZE', ['client_id' => $this->clientId, 'scopes' => $scopes], null, $timeout);
     }
 
-    public function authenticate(string $accessToken, float $timeout = 15.0): PromiseInterface
+    public function authenticate(string $accessToken, int|float|Duration $timeout = 15.0): PromiseInterface
     {
         if ($accessToken === '') {
             return reject(new \InvalidArgumentException('An access token is required.'));
@@ -217,7 +219,7 @@ final class IpcClient extends EventEmitter
     }
 
     /** @return PromiseInterface<array> AUTHENTICATE envelope after an injected async exchange. */
-    public function authorizeAndAuthenticate(array $scopes, string $redirectUri, TokenExchangeInterface $exchange, float $timeout = 15.0): PromiseInterface
+    public function authorizeAndAuthenticate(array $scopes, string $redirectUri, TokenExchangeInterface $exchange, int|float|Duration $timeout = 15.0): PromiseInterface
     {
         if (in_array($this->state, ['disconnected', 'closing'], true)) {
             return reject(new \LogicException('RPC authentication requires an active connection.'));
@@ -227,7 +229,7 @@ final class IpcClient extends EventEmitter
         }
         $flow = new OAuthFlow($this, $this->loop, $this->clientId);
         try {
-            $promise = $flow->start($scopes, $redirectUri, $exchange, $timeout);
+            $promise = $flow->start($scopes, $redirectUri, $exchange, Seconds::from($timeout));
         } catch (\InvalidArgumentException $error) {
             return reject($error);
         }

@@ -63,6 +63,18 @@ final class SessionTest extends DiscordTestCase
         });
     }
 
+    public function testStateIsPubliclyReadableButNotWritable(): void
+    {
+        [$session] = $this->sessionWith(fn () => null);
+
+        $this->assertSame($session->getToken(), $session->token);
+        $this->assertNull($session->key);
+        $this->assertSame($session->lobbies, $session->lobbies);
+
+        $this->expectException(\Error::class);
+        $session->key = 'stolen';
+    }
+
     public function testTheUserIsFetchedWithTheirOwnToken()
     {
         return wait(function (Discord $discord, $resolve) {

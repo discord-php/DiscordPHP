@@ -124,22 +124,6 @@ class CommandBuilder extends Builder implements JsonSerializable
     }
 
     /**
-     * Returns an array with all the options.
-     *
-     * @throws \LengthException
-     * @throws \DomainException
-     *
-     * @return array
-     *
-     * @deprecated 10.42.0 Use `jsonSerialize`
-     */
-    #[\Deprecated(message: 'Use `jsonSerialize`', since: '10.42.0')]
-    public function toArray(): array
-    {
-        return $this->jsonSerialize();
-    }
-
-    /**
      * @inheritDoc
      */
     #[\Override]

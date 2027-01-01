@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\Parts\Channel\Message;
 
+use Discord\Enums\MessageType;
 use Carbon\Carbon;
 use Discord\Builders\MessageBuilder;
 use Discord\Helpers\ExCollectionInterface;
@@ -79,7 +80,6 @@ use function React\Promise\reject;
  * @property      string|null                                              $application_id                  If the message is a response to an Interaction, this is the id of the interaction's application.
  * @property      int|null                                                 $flags                           Message flags.
  * @property      MessageReference|null                                    $message_reference               Message that is referenced by this message. Data showing the source of a crosspost, channel follow add, pin, or reply message.
- * @property-read MessageSnapshot|null                                     $message_snapshot                The first message associated with the `message_reference`. This is a minimal subset of fields in a message (e.g. `author` is excluded.).
  * @property      ExCollectionInterface<MessageSnapshot>|MessageSnapshot[] $message_snapshots               The messages associated with the `message_reference`. This is a minimal subset of fields in a message (e.g. `author` is excluded.).
  * @property      ?Message|null                                            $referenced_message              The referenced message, if available.
  * @property      MessageInteractionMetadata|null                          $interaction_metadata            Sent if the message is sent as a result of an interaction.
@@ -126,91 +126,45 @@ use function React\Promise\reject;
  */
 class Message extends Part
 {
-    public const int TYPE_DEFAULT = 0;
-    public const int TYPE_RECIPIENT_ADD = 1;
-    public const int TYPE_RECIPIENT_REMOVE = 2;
-    public const int TYPE_CALL = 3;
-    public const int TYPE_CHANNEL_NAME_CHANGE = 4;
-    public const int TYPE_CHANNEL_ICON_CHANGE = 5;
-    public const int TYPE_CHANNEL_PINNED_MESSAGE = 6;
-    public const int TYPE_USER_JOIN = 7;
-    public const int TYPE_GUILD_BOOST = 8;
-    public const int TYPE_GUILD_BOOST_TIER_1 = 9;
-    public const int TYPE_GUILD_BOOST_TIER_2 = 10;
-    public const int TYPE_GUILD_BOOST_TIER_3 = 11;
-    public const int TYPE_CHANNEL_FOLLOW_ADD = 12;
-    public const int TYPE_GUILD_DISCOVERY_DISQUALIFIED = 14;
-    public const int TYPE_GUILD_DISCOVERY_REQUALIFIED = 15;
-    public const int TYPE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING = 16;
-    public const int TYPE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING = 17;
-    public const int TYPE_THREAD_CREATED = 18;
-    public const int TYPE_REPLY = 19;
-    public const int TYPE_CHAT_INPUT_COMMAND = 20;
-    public const int TYPE_THREAD_STARTER_MESSAGE = 21;
-    public const int TYPE_GUILD_INVITE_REMINDER = 22;
-    public const int TYPE_CONTEXT_MENU_COMMAND = 23;
-    public const int TYPE_AUTO_MODERATION_ACTION = 24;
-    public const int TYPE_ROLE_SUBSCRIPTION_PURCHASE = 25;
-    public const int TYPE_INTERACTION_PREMIUM_UPSELL = 26;
-    public const int TYPE_STAGE_START = 27;
-    public const int TYPE_STAGE_END = 28;
-    public const int TYPE_STAGE_SPEAKER = 29;
-    public const int TYPE_STAGE_TOPIC = 31;
-    public const int TYPE_GUILD_APPLICATION_PREMIUM_SUBSCRIPTION = 32;
-    public const int TYPE_GUILD_INCIDENT_ALERT_MODE_ENABLED = 36;
-    public const int TYPE_GUILD_INCIDENT_ALERT_MODE_DISABLED = 37;
-    public const int TYPE_GUILD_INCIDENT_REPORT_RAID = 38;
-    public const int TYPE_GUILD_INCIDENT_REPORT_FALSE_ALARM = 39;
-    public const int TYPE_PURCHASE_NOTIFICATION = 44;
-    public const int TYPE_POLL_RESULT = 46;
-    public const int TYPE_EMOJI_ADDED = 63;
-    public const int TYPE_PREMIUM_GROUP_INVITE = 64;
-
-    /** @deprecated 7.1.0 Use `Message::TYPE_USER_JOIN` */
-    #[\Deprecated(message: 'Use `Message::TYPE_USER_JOIN`', since: '7.1.0')]
-    public const int GUILD_MEMBER_JOIN = self::TYPE_USER_JOIN;
-    /** @deprecated 7.1.0 Use `Message::TYPE_GUILD_BOOST` */
-    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_BOOST`', since: '7.1.0')]
-    public const int USER_PREMIUM_GUILD_SUBSCRIPTION = self::TYPE_GUILD_BOOST;
-    /** @deprecated 7.1.0 Use `Message::TYPE_GUILD_BOOST_TIER_1` */
-    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_BOOST_TIER_1`', since: '7.1.0')]
-    public const int USER_PREMIUM_GUILD_SUBSCRIPTION_TIER_1 = self::TYPE_GUILD_BOOST_TIER_1;
-    /** @deprecated 7.1.0 Use `Message::TYPE_GUILD_BOOST_TIER_2` */
-    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_BOOST_TIER_2`', since: '7.1.0')]
-    public const int USER_PREMIUM_GUILD_SUBSCRIPTION_TIER_2 = self::TYPE_GUILD_BOOST_TIER_2;
-    /** @deprecated 7.1.0 Use `Message::TYPE_GUILD_BOOST_TIER_3` */
-    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_BOOST_TIER_3`', since: '7.1.0')]
-    public const int USER_PREMIUM_GUILD_SUBSCRIPTION_TIER_3 = self::TYPE_GUILD_BOOST_TIER_3;
-    /** @deprecated 10.0.0 Use `Message::TYPE_DEFAULT` */
-    #[\Deprecated(message: 'Use `Message::TYPE_DEFAULT`', since: '10.0.0')]
-    public const int TYPE_NORMAL = self::TYPE_DEFAULT;
-    /** @deprecated 10.0.0 Use `Message::TYPE_RECIPIENT_ADD` */
-    #[\Deprecated(message: 'Use `Message::TYPE_RECIPIENT_ADD`', since: '10.0.0')]
-    public const int TYPE_USER_ADDED = self::TYPE_RECIPIENT_ADD;
-    /** @deprecated 10.0.0 Use `Message::TYPE_RECIPIENT_REMOVE` */
-    #[\Deprecated(message: 'Use `Message::TYPE_RECIPIENT_REMOVE`', since: '10.0.0')]
-    public const int TYPE_USER_REMOVED = self::TYPE_RECIPIENT_REMOVE;
-    /** @deprecated 10.0.0 Use `Message::TYPE_CHANNEL_PINNED_MESSAGE` */
-    #[\Deprecated(message: 'Use `Message::TYPE_CHANNEL_PINNED_MESSAGE`', since: '10.0.0')]
-    public const int CHANNEL_PINNED_MESSAGE = self::TYPE_CHANNEL_PINNED_MESSAGE;
-    /** @deprecated 10.0.0 Use `Message::TYPE_CHANNEL_FOLLOW_ADD` */
-    #[\Deprecated(message: 'Use `Message::TYPE_CHANNEL_FOLLOW_ADD`', since: '10.0.0')]
-    public const int CHANNEL_FOLLOW_ADD = self::TYPE_CHANNEL_FOLLOW_ADD;
-    /** @deprecated 10.0.0 Use `Message::TYPE_GUILD_DISCOVERY_DISQUALIFIED` */
-    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_DISCOVERY_DISQUALIFIED`', since: '10.0.0')]
-    public const int GUILD_DISCOVERY_DISQUALIFIED = self::TYPE_GUILD_DISCOVERY_DISQUALIFIED;
-    /** @deprecated 10.0.0 Use `Message::TYPE_GUILD_DISCOVERY_REQUALIFIED` */
-    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_DISCOVERY_REQUALIFIED`', since: '10.0.0')]
-    public const int GUILD_DISCOVERY_REQUALIFIED = self::TYPE_GUILD_DISCOVERY_REQUALIFIED;
-    /** @deprecated 10.0.0 Use `Message::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING` */
-    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING`', since: '10.0.0')]
-    public const int GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING = self::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING;
-    /** @deprecated 10.0.0 Use `Message::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING` */
-    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING`', since: '10.0.0')]
-    public const int GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING = self::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING;
-    /** @deprecated 10.0.0 Use `Message::TYPE_CHAT_INPUT_COMMAND` */
-    #[\Deprecated(message: 'Use `Message::TYPE_CHAT_INPUT_COMMAND`', since: '10.0.0')]
-    public const int TYPE_APPLICATION_COMMAND = self::TYPE_CHAT_INPUT_COMMAND;
+    public const int TYPE_DEFAULT = MessageType::Default->value;
+    public const int TYPE_RECIPIENT_ADD = MessageType::RecipientAdd->value;
+    public const int TYPE_RECIPIENT_REMOVE = MessageType::RecipientRemove->value;
+    public const int TYPE_CALL = MessageType::Call->value;
+    public const int TYPE_CHANNEL_NAME_CHANGE = MessageType::ChannelNameChange->value;
+    public const int TYPE_CHANNEL_ICON_CHANGE = MessageType::ChannelIconChange->value;
+    public const int TYPE_CHANNEL_PINNED_MESSAGE = MessageType::ChannelPinnedMessage->value;
+    public const int TYPE_USER_JOIN = MessageType::UserJoin->value;
+    public const int TYPE_GUILD_BOOST = MessageType::GuildBoost->value;
+    public const int TYPE_GUILD_BOOST_TIER_1 = MessageType::GuildBoostTier1->value;
+    public const int TYPE_GUILD_BOOST_TIER_2 = MessageType::GuildBoostTier2->value;
+    public const int TYPE_GUILD_BOOST_TIER_3 = MessageType::GuildBoostTier3->value;
+    public const int TYPE_CHANNEL_FOLLOW_ADD = MessageType::ChannelFollowAdd->value;
+    public const int TYPE_GUILD_DISCOVERY_DISQUALIFIED = MessageType::GuildDiscoveryDisqualified->value;
+    public const int TYPE_GUILD_DISCOVERY_REQUALIFIED = MessageType::GuildDiscoveryRequalified->value;
+    public const int TYPE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING = MessageType::GuildDiscoveryGracePeriodInitialWarning->value;
+    public const int TYPE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING = MessageType::GuildDiscoveryGracePeriodFinalWarning->value;
+    public const int TYPE_THREAD_CREATED = MessageType::ThreadCreated->value;
+    public const int TYPE_REPLY = MessageType::Reply->value;
+    public const int TYPE_CHAT_INPUT_COMMAND = MessageType::ChatInputCommand->value;
+    public const int TYPE_THREAD_STARTER_MESSAGE = MessageType::ThreadStarterMessage->value;
+    public const int TYPE_GUILD_INVITE_REMINDER = MessageType::GuildInviteReminder->value;
+    public const int TYPE_CONTEXT_MENU_COMMAND = MessageType::ContextMenuCommand->value;
+    public const int TYPE_AUTO_MODERATION_ACTION = MessageType::AutoModerationAction->value;
+    public const int TYPE_ROLE_SUBSCRIPTION_PURCHASE = MessageType::RoleSubscriptionPurchase->value;
+    public const int TYPE_INTERACTION_PREMIUM_UPSELL = MessageType::InteractionPremiumUpsell->value;
+    public const int TYPE_STAGE_START = MessageType::StageStart->value;
+    public const int TYPE_STAGE_END = MessageType::StageEnd->value;
+    public const int TYPE_STAGE_SPEAKER = MessageType::StageSpeaker->value;
+    public const int TYPE_STAGE_TOPIC = MessageType::StageTopic->value;
+    public const int TYPE_GUILD_APPLICATION_PREMIUM_SUBSCRIPTION = MessageType::GuildApplicationPremiumSubscription->value;
+    public const int TYPE_GUILD_INCIDENT_ALERT_MODE_ENABLED = MessageType::GuildIncidentAlertModeEnabled->value;
+    public const int TYPE_GUILD_INCIDENT_ALERT_MODE_DISABLED = MessageType::GuildIncidentAlertModeDisabled->value;
+    public const int TYPE_GUILD_INCIDENT_REPORT_RAID = MessageType::GuildIncidentReportRaid->value;
+    public const int TYPE_GUILD_INCIDENT_REPORT_FALSE_ALARM = MessageType::GuildIncidentReportFalseAlarm->value;
+    public const int TYPE_PURCHASE_NOTIFICATION = MessageType::PurchaseNotification->value;
+    public const int TYPE_POLL_RESULT = MessageType::PollResult->value;
+    public const int TYPE_EMOJI_ADDED = MessageType::EmojiAdded->value;
+    public const int TYPE_PREMIUM_GROUP_INVITE = MessageType::PremiumGroupInvite->value;
 
     public const int REACT_DELETE_ALL = 0;
     public const int REACT_DELETE_ME = 1;
@@ -226,9 +180,6 @@ class Message extends Part
     public const int FLAG_CROSSPOSTED = (1 << 0);
     /** This message originated from a message in another channel (via Channel Following). */
     public const int FLAG_IS_CROSSPOST = (1 << 1);
-    /** @deprecated Use `Message::FLAG_SUPPRESS_EMBEDS` instead. */
-    #[\Deprecated(message: 'Use `Message::FLAG_SUPPRESS_EMBEDS` instead.')]
-    public const int FLAG_SUPPRESS_EMBED = (1 << 2);
     /** Do not include any embeds when serializing this message. */
     public const int FLAG_SUPPRESS_EMBEDS = (1 << 2);
     /** The source message for this crosspost has been deleted (via Channel Following). */
@@ -249,9 +200,6 @@ class Message extends Part
     public const int FLAG_IS_VOICE_MESSAGE = (1 << 13);
     /** This message has a snapshot (via Message Forwarding). */
     public const int FLAG_HAS_SNAPSHOT = (1 << 14);
-    /** @deprecated Use `Message::FLAG_IS_COMPONENTS_V2` instead. */
-    #[\Deprecated(message: 'Use `Message::FLAG_IS_COMPONENTS_V2` instead.')]
-    public const int FLAG_IS_V2_COMPONENTS = (1 << 15);
     /** Allows you to create fully component-driven messages. Once a message has been sent with this flag, it can't be removed from that message. */
     public const int FLAG_IS_COMPONENTS_V2 = (1 << 15);
 
@@ -284,7 +232,6 @@ class Message extends Part
         'application_id',
         'flags',
         'message_reference',
-        'message_snapshot',
         'message_snapshots',
         'referenced_message',
         'interaction_metadata',
@@ -779,37 +726,7 @@ class Message extends Part
     }
 
     /**
-     * Returns the message_snapshot attribute, if present.
-     * For forwarded messages, this contains a snapshot of the original message.
-     *
-     * @return Message|null
-     *
-     * @deprecated Use `getMessageSnapshotsAttribute()`.
-     */
-    protected function getMessageSnapshotAttribute(): ?Message
-    {
-        // Only process if message_snapshot is present and is an array/object
-        if (! isset($this->attributes['message_snapshot'])) {
-            return null;
-        }
-
-        $snapshot = $this->attributes['message_snapshot'];
-
-        // Discord currently only supports a single snapshot
-        if (is_array($snapshot) && isset($snapshot[0])) {
-            $snapshot = $snapshot[0];
-        }
-
-        // The snapshot is a minimal message object, author is excluded
-        return $this->factory->part(
-            Message::class,
-            (array) $snapshot,
-            true
-        );
-    }
-
-    /**
-     * Returns the message_snapshot attribute, if present.
+     * Returns the message_snapshots attribute, if present.
      * For forwarded messages, this contains a snapshot of the original message.
      *
      * @return ExCollectionInterface<MessageSnapshot>|MessageSnapshot[]
@@ -1144,36 +1061,6 @@ class Message extends Part
         }
 
         return $this->http->put(Endpoint::bind(Endpoint::OWN_MESSAGE_REACTION, $this->channel_id, $this->id, urlencode($emoticon)));
-    }
-
-    /**
-     * Deletes a reaction.
-     *
-     * @deprecated 10.14.0 Use `Message::deleteAllReactions()`, `Message::deleteOwnReaction()`, `Message::deleteUserReaction()`, or `Message::deleteEmojiReactions()`.
-     *
-     * @link https://docs.discord.com/developers/resources/message#delete-own-reaction
-     * @link https://docs.discord.com/developers/resources/message#delete-user-reaction
-     *
-     * @param int               $type     The type of deletion to perform.
-     * @param Emoji|string|null $emoticon The emoticon to delete (if not all).
-     * @param string|null       $id       The user reaction to delete (if not all).
-     *
-     * @throws \UnexpectedValueException Invalid reaction `$type`.
-     * @throws NoPermissionsException    Missing manage_messages permission when deleting others reaction.
-     * @throws \DomainException          Missing emoji or user ID when deleting reaction by emoji or user ID.
-     *
-     * @return PromiseInterface
-     */
-    #[\Deprecated(message: 'Use `Message::deleteAllReactions()`, `Message::deleteOwnReaction()`, `Message::deleteUserReaction()`, or `Message::deleteEmojiReactions()`.', since: '10.14.0')]
-    public function deleteReaction(int $type, $emoticon = null, ?string $id = null): PromiseInterface
-    {
-        return match ($type) {
-            self::REACT_DELETE_ALL => $this->deleteAllReactions(),
-            self::REACT_DELETE_ME => $this->deleteOwnReaction($emoticon),
-            self::REACT_DELETE_ID => $this->deleteUserReaction($emoticon, $id),
-            self::REACT_DELETE_EMOJI => $this->deleteEmojiReactions($emoticon),
-            default => reject(new \UnexpectedValueException('Invalid reaction type')),
-        };
     }
 
     /**

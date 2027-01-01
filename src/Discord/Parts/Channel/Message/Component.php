@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace Discord\Parts\Channel\Message;
 
-use Discord\Builders\Components\ComponentObject;
+use Discord\Enums\ComponentType;
 use Discord\Helpers\ExCollectionInterface;
 use Discord\Parts\Part;
 
@@ -44,31 +44,31 @@ class Component extends Part
      */
     public const array TYPES = [
         0 => Component::class, // Fallback for unknown types
-        ComponentObject::TYPE_ACTION_ROW => ActionRow::class,
-        ComponentObject::TYPE_BUTTON => Button::class,
-        ComponentObject::TYPE_STRING_SELECT => StringSelect::class,
-        ComponentObject::TYPE_TEXT_INPUT => TextInput::class,
-        ComponentObject::TYPE_USER_SELECT => UserSelect::class,
-        ComponentObject::TYPE_ROLE_SELECT => RoleSelect::class,
-        ComponentObject::TYPE_MENTIONABLE_SELECT => MentionableSelect::class,
-        ComponentObject::TYPE_CHANNEL_SELECT => ChannelSelect::class,
-        ComponentObject::TYPE_SECTION => Section::class,
-        ComponentObject::TYPE_TEXT_DISPLAY => TextDisplay::class,
-        ComponentObject::TYPE_THUMBNAIL => Thumbnail::class,
-        ComponentObject::TYPE_MEDIA_GALLERY => MediaGallery::class,
-        ComponentObject::TYPE_FILE => File::class,
-        ComponentObject::TYPE_SEPARATOR => Separator::class,
-        ComponentObject::TYPE_CONTAINER => Container::class,
-        ComponentObject::TYPE_LABEL => Label::class,
-        ComponentObject::TYPE_FILE_UPLOAD => FileUpload::class,
-        ComponentObject::TYPE_RADIO_GROUP => RadioGroup::class,
-        ComponentObject::TYPE_CHECKBOX_GROUP => CheckboxGroup::class,
-        ComponentObject::TYPE_CHECKBOX => Checkbox::class,
-        ComponentObject::TYPE_COLLAPSIBLE => Collapsible::class,
-        ComponentObject::TYPE_OVERFLOW_MENU => OverflowMenu::class,
-        ComponentObject::TYPE_MENU_ACTION_ITEM => MenuActionItem::class,
-        ComponentObject::TYPE_COLOR_PICKER => ColorPicker::class,
-        ComponentObject::TYPE_SECTION_V2 => SectionV2::class,
+        ComponentType::ActionRow->value => ActionRow::class,
+        ComponentType::Button->value => Button::class,
+        ComponentType::StringSelect->value => StringSelect::class,
+        ComponentType::TextInput->value => TextInput::class,
+        ComponentType::UserSelect->value => UserSelect::class,
+        ComponentType::RoleSelect->value => RoleSelect::class,
+        ComponentType::MentionableSelect->value => MentionableSelect::class,
+        ComponentType::ChannelSelect->value => ChannelSelect::class,
+        ComponentType::Section->value => Section::class,
+        ComponentType::TextDisplay->value => TextDisplay::class,
+        ComponentType::Thumbnail->value => Thumbnail::class,
+        ComponentType::MediaGallery->value => MediaGallery::class,
+        ComponentType::File->value => File::class,
+        ComponentType::Separator->value => Separator::class,
+        ComponentType::Container->value => Container::class,
+        ComponentType::Label->value => Label::class,
+        ComponentType::FileUpload->value => FileUpload::class,
+        ComponentType::RadioGroup->value => RadioGroup::class,
+        ComponentType::CheckboxGroup->value => CheckboxGroup::class,
+        ComponentType::Checkbox->value => Checkbox::class,
+        ComponentType::Collapsible->value => Collapsible::class,
+        ComponentType::OverflowMenu->value => OverflowMenu::class,
+        ComponentType::MenuActionItem->value => MenuActionItem::class,
+        ComponentType::ColorPicker->value => ColorPicker::class,
+        ComponentType::SectionV2->value => SectionV2::class,
     ];
 
     /**
@@ -95,6 +95,6 @@ class Component extends Part
      */
     public function getComponentAttribute(): ?Component
     {
-        return $this->attributePartHelper('component', self::TYPES[$this->attributes['component']->type ?? 0]);
+        return $this->attributePartHelper('component', ComponentType::classFor($this->attributes['component']->type ?? null));
     }
 }

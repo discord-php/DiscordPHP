@@ -54,9 +54,6 @@ class Role extends Part implements Stringable
 {
     /** Role can be selected by members in an onboarding prompt. */
     public const int FLAG_IN_PROMPT = 1 << 0;
-    /** @deprecated 10.36.32 use `Role::FLAG_IN_PROMPT` */
-    #[\Deprecated(message: 'use `Role::FLAG_IN_PROMPT`', since: '10.36.32')]
-    public const int IN_PROMPT = self::FLAG_IN_PROMPT;
 
     /**
      * @inheritDoc
@@ -144,21 +141,6 @@ class Role extends Part implements Stringable
     protected function getGuildAttribute(): ?Guild
     {
         return $this->discord->guilds->get('id', $this->guild_id);
-    }
-
-    /**
-     * Sets the color for a role. RGB.
-     *
-     * @param int $red   The red value in RGB.
-     * @param int $green The green value in RGB.
-     * @param int $blue  The blue value in RGB.
-     *
-     * @deprecated 10.18.2 Use `Role::setColors()`. Color will still be returned by the API, but using the colors field is recommended when doing requests.
-     */
-    #[\Deprecated(message: 'Use `Role::setColors()`. Color will still be returned by the API, but using the colors field is recommended when doing requests.', since: '10.18.2')]
-    public function setColor(int $red = 0, int $green = 0, int $blue = 0): void
-    {
-        $this->color = ($red * 16 ** 4 + $green * 16 ** 2 + $blue);
     }
 
     /**

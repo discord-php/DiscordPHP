@@ -144,11 +144,6 @@ class Label extends Layout
             $component->setDisabled(null);
         }
 
-        // The label field on the Text Input is not allowed in favor of label on the Label component.
-        if ($component instanceof TextInput) {
-            $component->setLabel(null);
-        }
-
         $this->component = $component;
 
         return $this;

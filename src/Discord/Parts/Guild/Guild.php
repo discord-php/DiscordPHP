@@ -23,7 +23,6 @@ use Discord\Http\Endpoint;
 use Discord\Http\Exceptions\NoPermissionsException;
 use Discord\Parts\Channel\Channel;
 use Discord\Parts\Invite\Invite;
-use Discord\Parts\StageInstance\StageInstance;
 use Discord\Parts\Webhook\Webhook;
 use Discord\Parts\Part;
 use Discord\Parts\Guild\Member\Member;
@@ -182,7 +181,6 @@ use function React\Promise\resolve;
  * @property GuildTemplateRepository      $templates
  * @property VoiceStateRepository         $voice_states
  *
- * @property-read ExCollectionInterface<StageInstance>|StageInstance[] $stage_instances Deprecated; use `$channel->stage_instances`.
  */
 class Guild extends Part
 {
@@ -209,23 +207,14 @@ class Guild extends Part
 
     /** Unrestricted. */
     public const int LEVEL_NONE = 0;
-    /** @deprecated 10.36.32 use `GUILD::LEVEL_NONE` */
-    #[\Deprecated(message: 'use `GUILD::LEVEL_NONE`', since: '10.36.32')]
-    public const int LEVEL_OFF = 0;
     /** Must have verified email on account. */
     public const int LEVEL_LOW = 1;
     /** Must be registered on Discord for longer than 5 minutes. */
     public const int LEVEL_MEDIUM = 2;
     /** Must be a member of the server for longer than 10 minutes. */
     public const int LEVEL_HIGH = 3;
-    /** @deprecated 10.36.32 use `GUILD::LEVEL_HIGH` */
-    #[\Deprecated(message: 'use `GUILD::LEVEL_HIGH`', since: '10.36.32')]
-    public const int LEVEL_TABLEFLIP = self::LEVEL_HIGH;
     /** Must have a verified phone number. */
     public const int LEVEL_VERY_HIGH = 4;
-    /** @deprecated 10.36.32 use `GUILD::LEVEL_VERY_HIGH` */
-    #[\Deprecated(message: 'use `GUILD::LEVEL_VERY_HIGH`', since: '10.36.32')]
-    public const int LEVEL_DOUBLE_TABLEFLIP = self::LEVEL_VERY_HIGH;
 
     public const int NSFW_DEFAULT = 0;
     public const int NSFW_EXPLICIT = 1;
@@ -406,7 +395,15 @@ class Guild extends Part
      */
     public function createChannel($channel, ?string $reason = null): PromiseInterface
     {
-        return $this->channels->createChannel($this->id, $channel, $reason);
+        if (is_string($channel)) {
+            $channel = ChannelBuilder::new($channel);
+        }
+
+        if ($channel instanceof ChannelBuilder) {
+            $channel = $channel->create($this->channels);
+        }
+
+        return $channel->save($reason);
     }
 
     /**
@@ -702,28 +699,6 @@ class Guild extends Part
     protected function getJoinedAtAttribute(): ?Carbon
     {
         return $this->attributeCarbonHelper('joined_at');
-    }
-
-    /**
-     * Returns the channels stage instances.
-     *
-     * @deprecated 10.0.0 Use `$channel->stage_instances`
-     *
-     * @return ExCollectionInterface<StageInstance>|StageInstance[]
-     */
-    protected function getStageInstancesAttribute(): ExCollectionInterface
-    {
-        /** @var ExCollectionInterface<StageInstance> $stage_instances */
-        $stage_instances = $this->discord->getCollectionClass()::for(StageInstance::class);
-
-        if ($channels = $this->channels) {
-            /** @var Channel */
-            foreach ($channels as $channel) {
-                $stage_instances->merge($channel->stage_instances);
-            }
-        }
-
-        return $stage_instances;
     }
 
     /**
@@ -1133,29 +1108,6 @@ class Guild extends Part
             }
 
             return $this;
-        });
-    }
-
-    /**
-     * Validates the specified region.
-     *
-     * @deprecated 10.0.0 Use `Channel::$rtc_region`.
-     *
-     * @return PromiseInterface
-     *
-     * @see Guild::REGION_DEFAULT The default region.
-     */
-    #[\Deprecated(message: 'Use `Channel::$rtc_region`.', since: '10.0.0')]
-    public function validateRegion(): PromiseInterface
-    {
-        return $this->getVoiceRegions()->then(function () {
-            $regions = $this->regions->map(fn ($region) => $region->id)->jsonSerialize();
-
-            if (! in_array($this->region, $regions)) {
-                return self::REGION_DEFAULT;
-            }
-
-            return 'deprecated';
         });
     }
 
