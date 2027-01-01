@@ -40,6 +40,7 @@ class CommandPermissions extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'application_id',
@@ -70,6 +71,7 @@ class CommandPermissions extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return [
@@ -80,6 +82,7 @@ class CommandPermissions extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

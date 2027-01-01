@@ -28,9 +28,9 @@ use function Discord\promiseFromGenerator;
  */
 final class VoiceSessionsTest extends DiscordTestCase
 {
-    private const BOT = '999';
+    private const string BOT = '999';
 
-    private const GUILD = '10';
+    private const string GUILD = '10';
 
     public function testTheClientKeepsVoiceSessionsInARepositoryByGuild()
     {

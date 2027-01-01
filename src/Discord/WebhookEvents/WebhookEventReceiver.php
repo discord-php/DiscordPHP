@@ -47,13 +47,13 @@ use React\Socket\SocketServer;
 class WebhookEventReceiver
 {
     /** A request Discord sends to check the URL is ready. */
-    public const TYPE_PING = 0;
+    public const int TYPE_PING = 0;
 
     /** A request carrying an event. */
-    public const TYPE_EVENT = 1;
+    public const int TYPE_EVENT = 1;
 
     /** The events Discord sends as webhooks. Any other type is acknowledged and dropped. */
-    public const EVENTS = [
+    public const array EVENTS = [
         Event::APPLICATION_AUTHORIZED,
         Event::APPLICATION_DEAUTHORIZED,
         Event::ENTITLEMENT_CREATE,
@@ -68,7 +68,7 @@ class WebhookEventReceiver
     ];
 
     /** The events the gateway delivers as well. A webhook copy of one the gateway already delivered is dropped. */
-    public const GATEWAY_EVENTS = [
+    public const array GATEWAY_EVENTS = [
         Event::ENTITLEMENT_CREATE,
         Event::ENTITLEMENT_UPDATE,
         Event::ENTITLEMENT_DELETE,

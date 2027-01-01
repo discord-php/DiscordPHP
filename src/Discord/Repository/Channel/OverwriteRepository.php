@@ -37,6 +37,7 @@ class OverwriteRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'delete' => Endpoint::CHANNEL_PERMISSIONS,
     ];
@@ -44,5 +45,6 @@ class OverwriteRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Overwrite::class;
 }

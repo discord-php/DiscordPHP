@@ -33,6 +33,7 @@ class Separator extends Layout
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

@@ -29,6 +29,7 @@ class GameServerUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $oldGameServer = null;

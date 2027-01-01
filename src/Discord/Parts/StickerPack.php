@@ -40,6 +40,7 @@ class StickerPack extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'stickers',
@@ -61,6 +62,7 @@ class StickerPack extends Part implements Stringable
     }
 
     /** @return string The sticker pack id. */
+    #[\Override]
     public function __toString(): string
     {
         return $this->id;

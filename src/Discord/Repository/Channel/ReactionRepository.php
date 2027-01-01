@@ -38,6 +38,7 @@ class ReactionRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'get' => Endpoint::MESSAGE_REACTION_EMOJI,
         'delete' => Endpoint::MESSAGE_REACTION_EMOJI,
@@ -46,6 +47,7 @@ class ReactionRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Reaction::class;
 
     /**
@@ -59,6 +61,7 @@ class ReactionRepository extends AbstractRepository
      *
      * @since 10.0.0
      */
+    #[\Override]
     public function delete($part, ?string $reason = null): PromiseInterface
     {
         // Deal with unicode emoji

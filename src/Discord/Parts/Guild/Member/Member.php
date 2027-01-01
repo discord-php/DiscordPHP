@@ -92,29 +92,30 @@ use function React\Promise\reject;
 class Member extends Part implements Stringable
 {
     /** Member has left and rejoined the guild. */
-    public const FLAGS_DID_REJOIN = (1 << 0);
+    public const int FLAGS_DID_REJOIN = (1 << 0);
     /** Member has completed onboarding. */
-    public const FLAGS_COMPLETED_ONBOARDING = (1 << 1);
+    public const int FLAGS_COMPLETED_ONBOARDING = (1 << 1);
     /** Member is exempt from guild verification requirements. */
-    public const FLAGS_BYPASSES_VERIFICATION = (1 << 2);
+    public const int FLAGS_BYPASSES_VERIFICATION = (1 << 2);
     /** Member has started onboarding. */
-    public const FLAGS_STARTED_ONBOARDING = (1 << 3);
+    public const int FLAGS_STARTED_ONBOARDING = (1 << 3);
     /** Member is a guest and can only access the voice channel they were invited to. */
-    public const FLAGS_IS_GUEST = (1 << 4);
+    public const int FLAGS_IS_GUEST = (1 << 4);
     /** Member has started Server Guide new member actions. */
-    public const FLAGS_STARTED_HOME_ACTIONS = (1 << 5);
+    public const int FLAGS_STARTED_HOME_ACTIONS = (1 << 5);
     /** Member has completed Server Guide new member actions. */
-    public const FLAGS_COMPLETED_HOME_ACTIONS = (1 << 6);
+    public const int FLAGS_COMPLETED_HOME_ACTIONS = (1 << 6);
     /** Member's username, display name, or nickname is blocked by AutoMod. */
-    public const FLAGS_AUTOMOD_QUARANTINED_USERNAME = (1 << 7);
+    public const int FLAGS_AUTOMOD_QUARANTINED_USERNAME = (1 << 7);
     /** Member has dismissed the DM settings upsell. */
-    public const FLAGS_DM_SETTINGS_UPSELL_ACKNOWLEDGED = (1 << 9);
+    public const int FLAGS_DM_SETTINGS_UPSELL_ACKNOWLEDGED = (1 << 9);
     /** Member's guild tag is blocked by AutoMod. */
-    public const FLAGS_AUTOMOD_QUARANTINED_GUILD_TAG = (1 << 10);
+    public const int FLAGS_AUTOMOD_QUARANTINED_GUILD_TAG = (1 << 10);
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'user',
         'nick',
@@ -848,7 +849,7 @@ class Member extends Part implements Stringable
             if (! in_array($format, $allowed)) {
                 $format = 'webp';
             }
-        } elseif (strpos($this->attributes['avatar'], 'a_') === 0) {
+        } elseif (str_starts_with($this->attributes['avatar'], 'a_')) {
             $format = 'gif';
         } else {
             $format = 'webp';
@@ -858,7 +859,7 @@ class Member extends Part implements Stringable
         $size = clamp($size, 16, 4096);
         $size = 2 ** (int) round(log($size, 2));
 
-        $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['avatar'], 'a_') === 0) ? '&animated=true' : '';
+        $animated = (in_array($format, ['webp', 'avif'], true) && str_starts_with($this->attributes['avatar'], 'a_')) ? '&animated=true' : '';
 
         return "https://cdn.discordapp.com/guilds/{$this->guild_id}/users/{$this->id}/avatars/{$this->attributes['avatar']}.{$format}?size={$size}{$animated}";
     }
@@ -893,7 +894,7 @@ class Member extends Part implements Stringable
             if (! in_array($format, $allowed)) {
                 $format = 'webp';
             }
-        } elseif (strpos($this->attributes['banner'], 'a_') === 0) {
+        } elseif (str_starts_with($this->attributes['banner'], 'a_')) {
             $format = 'gif';
         } else {
             $format = 'webp';
@@ -903,7 +904,7 @@ class Member extends Part implements Stringable
         $size = clamp($size, 16, 4096);
         $size = 2 ** (int) round(log($size, 2));
 
-        $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['banner'], 'a_') === 0) ? '&animated=true' : '';
+        $animated = (in_array($format, ['webp', 'avif'], true) && str_starts_with($this->attributes['banner'], 'a_')) ? '&animated=true' : '';
 
         return "https://cdn.discordapp.com/guilds/{$this->guild_id}/users/{$this->id}/banners/{$this->attributes['banner']}.{$format}?size={$size}{$animated}";
     }
@@ -1045,6 +1046,7 @@ class Member extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/guild#modify-guild-member-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return [
@@ -1061,6 +1063,7 @@ class Member extends Part implements Stringable
      *
      * @return MemberRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): MemberRepository|null
     {
         if (! isset($this->attributes['guild_id'])) {
@@ -1076,6 +1079,7 @@ class Member extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (! isset($this->attributes['guild_id'])) {
@@ -1112,6 +1116,7 @@ class Member extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [
@@ -1124,6 +1129,7 @@ class Member extends Part implements Stringable
      *
      * @return string
      */
+    #[\Override]
     public function __toString(): string
     {
         return "<@{$this->id}>";

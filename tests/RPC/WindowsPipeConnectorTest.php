@@ -126,7 +126,7 @@ final class WindowsPipeConnectorTest extends DiscordTestCase
     public function testMissingHelperRejectsWithoutBlockingLoop(): void
     {
         $this->requireWindows();
-        $result = $this->await((new WindowsPipeConnector('C:\\missing-dphp-node.exe', $this->loop, 0.2))->connect($this->path));
+        $result = $this->await(new WindowsPipeConnector('C:\\missing-dphp-node.exe', $this->loop, 0.2)->connect($this->path));
         $this->assertInstanceOf(RuntimeException::class, $result->error);
         // A failed process spawn may reject synchronously; it must never wait on a pipe.
     }
@@ -137,11 +137,11 @@ final class WindowsPipeConnectorTest extends DiscordTestCase
         $attempt = new WindowsPipeAttempt($this->loop, $this->node, 9, 2);
         $pending = $attempt->start();
         // Discover the internal ephemeral endpoint to simulate an unrelated local process.
-        $listener = (new ReflectionProperty($attempt, 'server'))->getValue($attempt);
+        $listener = new ReflectionProperty($attempt, 'server')->getValue($attempt);
         $this->assertStringStartsWith('tcp://127.0.0.1:', $listener->getAddress());
         $received = '';
         $closed = new Deferred();
-        $rogue = (new Connector(['dns' => false, 'tls' => false], $this->loop))->connect($listener->getAddress())->then(function ($peer) use (&$received, $closed) {
+        $rogue = new Connector(['dns' => false, 'tls' => false], $this->loop)->connect($listener->getAddress())->then(function ($peer) use (&$received, $closed) {
             $peer->on('data', function ($bytes) use (&$received) {
                 $received .= $bytes;
             });
@@ -157,7 +157,7 @@ final class WindowsPipeConnectorTest extends DiscordTestCase
         $result->value[0]->close();
         $this->loop->addTimer(0.15, fn () => $this->loop->stop());
         $this->loop->run();
-        $this->assertNull((new ReflectionProperty($attempt, 'helper'))->getValue($attempt), 'Closed helpers must be reaped and release their poll timer.');
+        $this->assertNull(new ReflectionProperty($attempt, 'helper')->getValue($attempt), 'Closed helpers must be reaped and release their poll timer.');
     }
 
     public function testCancellationAndConnectorDeadline(): void

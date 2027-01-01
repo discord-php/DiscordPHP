@@ -34,6 +34,7 @@ class InteractionCreate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var Interaction */
@@ -57,8 +58,8 @@ class InteractionCreate extends Event
                 // From the raw payload: `(array)` on a hydrated Member has none of its attributes.
                 $resolved = $data->data->resolved ?? null;
                 foreach ($resolved->members ?? [] as $snowflake => $member) {
-                    if (isset($resolved->users->$snowflake)) {
-                        $this->cacheMember($members, ['user' => $resolved->users->$snowflake] + (array) $member);
+                    if (isset($resolved->users->{$snowflake})) {
+                        $this->cacheMember($members, ['user' => $resolved->users->{$snowflake}] + (array) $member);
                     }
                 }
 
@@ -132,6 +133,7 @@ class InteractionCreate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected function cacheMember(MemberRepository $members, array $memberdata): void
     {
         if (! $id = $memberdata['user']->id ?? $memberdata['id'] ?? null) {

@@ -49,6 +49,26 @@ directly.
   the PHP 8.1/8.2 syntax-only matrices and the 8.0–8.4 Docker images are gone.
 - ``list()`` (deprecated in PHP 8.6) is replaced with short array destructuring,
   and avatar size bounds use ``clamp()``.
+- PHP 8.x idioms applied across ``src/``, ``tests/``, ``scripts/`` and ``examples/``
+  (Rector ``UP_TO_PHP_86`` level set plus reflection-checked scripts):
+
+  - ``#[\Override]`` on ~376 overriding methods, ~281 overriding properties and
+    39 redeclared class constants (PHP 8.6), so silent signature drift is a
+    compile-time error.
+  - Typed class constants (PHP 8.3) on ~890 constants. **Breaking:** subclasses
+    that redeclare a constant must keep its type.
+  - ``readonly`` properties/classes and constructor promotion on value objects
+    (``AccessToken``, ``DeviceAuthorization``, ``CacheTokenStore``,
+    ``WindowsPipeConnector``, OpenAPI tooling). **Breaking:** these can no longer
+    be mutated or extended.
+  - ``#[\Deprecated]`` (PHP 8.4) mirroring ``@deprecated`` on 72 public methods
+    and constants. Magic ``get/set*Attribute`` mutators and ``AbstractRepository``
+    cache/ArrayAccess methods keep docblock-only deprecation because the library
+    still calls them internally.
+  - ``#[\SensitiveParameter]`` on all secrets, ``new Foo()->bar()`` without extra
+    parentheses, ``array_first()``, ``array_any()`` / ``array_all()``,
+    ``str_contains()`` / ``str_starts_with()`` / ``str_ends_with()``, ``match``,
+    first-class callables, ``never`` return types and ``??=``.
 
 2. Modern PHP 8.4–8.6 Syntax & API Improvements
 -----------------------------------------------

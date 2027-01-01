@@ -30,15 +30,16 @@ use Discord\Parts\Part;
  */
 class SharedClientTheme extends Part
 {
-    public const TYPE_BASE_THEME_UNSET = 0;
-    public const TYPE_BASE_THEME_DARK = 1;
-    public const TYPE_BASE_THEME_LIGHT = 2;
-    public const TYPE_BASE_THEME_DARKER = 3;
-    public const TYPE_BASE_THEME_MIDNIGHT = 4;
+    public const int TYPE_BASE_THEME_UNSET = 0;
+    public const int TYPE_BASE_THEME_DARK = 1;
+    public const int TYPE_BASE_THEME_LIGHT = 2;
+    public const int TYPE_BASE_THEME_DARKER = 3;
+    public const int TYPE_BASE_THEME_MIDNIGHT = 4;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'colors',
         'gradient_angle',

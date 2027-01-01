@@ -52,6 +52,7 @@ class Widget extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'name',
@@ -62,25 +63,25 @@ class Widget extends Part
     ];
 
     /** Shield style widget with Discord icon and guild members online count. */
-    public const STYLE_SHIELD = 'shield';
+    public const string STYLE_SHIELD = 'shield';
 
     /** Large image with guild icon, name and online count. "POWERED BY DISCORD" as the footer of the widget. */
-    public const STYLE_BANNER1 = 'banner1';
+    public const string STYLE_BANNER1 = 'banner1';
 
     /** * Smaller widget style with guild icon, name and online count. Split on the right with Discord logo. */
-    public const STYLE_BANNER2 = 'banner2';
+    public const string STYLE_BANNER2 = 'banner2';
 
     /** Large image with guild icon, name and online count. In the footer, Discord logo on the left and "Chat Now" on the right. */
-    public const STYLE_BANNER3 = 'banner3';
+    public const string STYLE_BANNER3 = 'banner3';
 
     /**
      * Large Discord logo at the top of the widget. Guild icon, name and online
      * count in the middle portion of the widget and a "JOIN MY SERVER" button
      * at the bottom.
      */
-    public const STYLE_BANNER4 = 'banner4';
+    public const string STYLE_BANNER4 = 'banner4';
 
-    public const STYLE = [
+    public const array STYLE = [
         self::STYLE_SHIELD,
         self::STYLE_BANNER1,
         self::STYLE_BANNER2,
@@ -91,6 +92,7 @@ class Widget extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function fetch(): PromiseInterface
     {
         return $this->http->get(Endpoint::bind(Endpoint::GUILD_WIDGET, $this->id))

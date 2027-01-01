@@ -45,6 +45,7 @@ class GuildJoinRequestRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_JOIN_REQUESTS,
         'update' => Endpoint::GUILD_JOIN_REQUEST,
@@ -53,6 +54,7 @@ class GuildJoinRequestRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = GuildJoinRequest::class;
 
     /**
@@ -70,6 +72,7 @@ class GuildJoinRequestRepository extends AbstractRepository
      *
      * @throws \Exception
      */
+    #[\Override]
     public function freshen(array $queryparams = []): PromiseInterface
     {
         $resolver = (new OptionsResolver())
@@ -114,6 +117,7 @@ class GuildJoinRequestRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected function cacheFreshen($response): PromiseInterface
     {
         /** @var GuildJoinRequests $response */

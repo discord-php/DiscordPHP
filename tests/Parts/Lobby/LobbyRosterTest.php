@@ -204,14 +204,14 @@ final class LobbyRosterTest extends DiscordTestCase
             $read = new Deferred();
             $write = new Deferred();
             $cache = $this->getMockBuilder(CacheWrapper::class)->disableOriginalConstructor()->onlyMethods(['get', 'set'])->getMock();
-            (new \ReflectionProperty($cache, 'discord'))->setValue($cache, $mock);
+            new \ReflectionProperty($cache, 'discord')->setValue($cache, $mock);
             $cache->expects($this->once())->method('get')->with('1')->willReturn($read->promise());
             $cache->expects($this->once())->method('set')->with('1', $lobby)->willReturnCallback(function () use ($lobby, $write) {
                 $this->assertNotNull($lobby->members->get('id', '7'));
 
                 return $write->promise();
             });
-            (new \ReflectionProperty($mock->lobbies, 'cache'))->setValue($mock->lobbies, $cache);
+            new \ReflectionProperty($mock->lobbies, 'cache')->setValue($mock->lobbies, $cache);
             $settled = false;
             $promise = $mock->lobbies->addMember('1', '7')->then(function (Member $member) use (&$settled) {
                 $settled = true;

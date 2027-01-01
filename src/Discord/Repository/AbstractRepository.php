@@ -110,10 +110,11 @@ abstract class AbstractRepository extends Collection implements AbstractReposito
     }
 
     /** @return array */
+    #[\Override]
     public function __debugInfo(): array
     {
         $vars = get_object_vars($this);
-        $vars['class'] = $this::class;
+        $vars['class'] = static::class;
         unset(
             $vars['http'],
             $vars['factory'],

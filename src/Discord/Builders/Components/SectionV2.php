@@ -36,13 +36,16 @@ class SectionV2 extends Layout implements Contracts\ComponentV2
 {
     use ComponentsTrait;
 
-    public const USAGE = ['Message'];
+    #[\Override]
+
+    public const array USAGE = ['Message'];
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_SECTION_V2;
 
     /**
@@ -189,6 +192,7 @@ class SectionV2 extends Layout implements Contracts\ComponentV2
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         if (empty($this->components)) {

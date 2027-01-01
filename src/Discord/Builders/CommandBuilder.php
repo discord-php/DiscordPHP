@@ -133,6 +133,7 @@ class CommandBuilder extends Builder implements JsonSerializable
      *
      * @deprecated 10.42.0 Use `jsonSerialize`
      */
+    #[\Deprecated(message: 'Use `jsonSerialize`', since: '10.42.0')]
     public function toArray(): array
     {
         return $this->jsonSerialize();
@@ -141,6 +142,7 @@ class CommandBuilder extends Builder implements JsonSerializable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $arrCommand = [
@@ -162,8 +164,8 @@ class CommandBuilder extends Builder implements JsonSerializable
         ];
 
         foreach ($optionals as $optional) {
-            if (property_exists($this, $optional) && $this->$optional !== null) {
-                $arrCommand[$optional] = $this->$optional;
+            if (property_exists($this, $optional) && $this->{$optional} !== null) {
+                $arrCommand[$optional] = $this->{$optional};
             }
         }
 

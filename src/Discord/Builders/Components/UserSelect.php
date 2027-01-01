@@ -36,6 +36,7 @@ class UserSelect extends SelectMenu
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_USER_SELECT;
 
     /**

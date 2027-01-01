@@ -36,6 +36,7 @@ class Container extends Layout
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

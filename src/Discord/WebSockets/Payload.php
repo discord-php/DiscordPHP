@@ -82,6 +82,7 @@ class Payload implements JsonSerializable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data['op'] = $this->op;

@@ -176,6 +176,7 @@ class MediaGalleryItem implements JsonSerializable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data = [

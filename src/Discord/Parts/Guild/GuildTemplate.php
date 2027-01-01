@@ -54,6 +54,7 @@ class GuildTemplate extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'code',
         'name',
@@ -195,6 +196,7 @@ class GuildTemplate extends Part implements Stringable
      *
      * @return string The URL to the guild template.
      */
+    #[\Override]
     public function __toString(): string
     {
         return 'https://discord.new/'.$this->code;
@@ -205,6 +207,7 @@ class GuildTemplate extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/guild-template#create-guild-template-json-params
      */
+    #[\Override]
     public function getCreatableAttributes(): array
     {
         return [
@@ -219,6 +222,7 @@ class GuildTemplate extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/guild-template#modify-guild-template-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return $this->makeOptionalAttributes([
@@ -263,6 +267,7 @@ class GuildTemplate extends Part implements Stringable
      *
      * @return GuildTemplateRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): GuildTemplateRepository|null
     {
         if (! isset($this->attributes['source_guild_id'])) {
@@ -278,6 +283,7 @@ class GuildTemplate extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['source_guild_id'])) {
@@ -299,6 +305,7 @@ class GuildTemplate extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

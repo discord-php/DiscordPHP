@@ -29,13 +29,15 @@ namespace Discord\Builders\Components;
  */
 class Collapsible extends Layout implements Contracts\ComponentV2
 {
-    public const USAGE = ['Message'];
+    #[\Override]
+    public const array USAGE = ['Message'];
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_COLLAPSIBLE;
 
     /**
@@ -130,6 +132,7 @@ class Collapsible extends Layout implements Contracts\ComponentV2
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         if ($this->items === []) {

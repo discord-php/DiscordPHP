@@ -37,11 +37,13 @@ class StickerPackRepository extends AbstractRepository
      *
      * @var string Discriminator.
      */
+    #[\Override]
     protected $discrim = 'id';
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::STICKER_PACKS,
         'get' => Endpoint::STICKER_PACK,
@@ -50,5 +52,6 @@ class StickerPackRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = StickerPack::class;
 }

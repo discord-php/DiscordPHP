@@ -230,6 +230,7 @@ class Option extends Component
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

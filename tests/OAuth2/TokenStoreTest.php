@@ -57,7 +57,7 @@ final class TokenStoreTest extends DiscordTestCase
             $cache = $this->psr16();
             $cache->fail = true;
 
-            (new CacheTokenStore($cache))->get('key')
+            new CacheTokenStore($cache)->get('key')
                 ->then(
                     fn () => $this->fail('a failing cache should reject'),
                     fn (\Throwable $e) => $this->assertSame('cache is down', $e->getMessage())

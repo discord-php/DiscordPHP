@@ -40,7 +40,7 @@ class Intents
      * - STAGE_INSTANCE_UPDATE
      * - STAGE_INSTANCE_DELETE
      */
-    public const GUILDS = (1 << 0);
+    public const int GUILDS = (1 << 0);
 
     /**
      * Guild member events (Privileged).
@@ -49,7 +49,7 @@ class Intents
      * - GUILD_MEMBER_UPDATE
      * - GUILD_MEMBER_REMOVE
      */
-    public const GUILD_MEMBERS = (1 << 1);
+    public const int GUILD_MEMBERS = (1 << 1);
 
     /**
      * Guild moderation events.
@@ -57,7 +57,7 @@ class Intents
      * - GUILD_BAN_ADD
      * - GUILD_BAN_REMOVE.
      */
-    public const GUILD_MODERATION = (1 << 2);
+    public const int GUILD_MODERATION = (1 << 2);
 
     /**
      * Guild emoji and sticker events.
@@ -65,7 +65,7 @@ class Intents
      * - GUILD_EMOJIS_UPDATE
      * - GUILD_STICKERS_UPDATE
      */
-    public const GUILD_EMOJIS_AND_STICKERS = (1 << 3);
+    public const int GUILD_EMOJIS_AND_STICKERS = (1 << 3);
 
     /**
      * Guild integration events.
@@ -75,14 +75,14 @@ class Intents
      * - INTEGRATION_UPDATE
      * - INTEGRATION_DELETE
      */
-    public const GUILD_INTEGRATIONS = (1 << 4);
+    public const int GUILD_INTEGRATIONS = (1 << 4);
 
     /**
      * Guild webhook events.
      *
      * - WEBHOOKS_UPDATE
      */
-    public const GUILD_WEBHOOKS = (1 << 5);
+    public const int GUILD_WEBHOOKS = (1 << 5);
 
     /**
      * Guild invite events.
@@ -90,7 +90,7 @@ class Intents
      * - INVITE_CREATE
      * - INVITE_DELETE
      */
-    public const GUILD_INVITES = (1 << 6);
+    public const int GUILD_INVITES = (1 << 6);
 
     /**
      * Guild voice state events.
@@ -98,14 +98,14 @@ class Intents
      * - VOICE_STATE_UPDATE
      * - VOICE_CHANNEL_EFFECT_SEND
      */
-    public const GUILD_VOICE_STATES = (1 << 7);
+    public const int GUILD_VOICE_STATES = (1 << 7);
 
     /**
      * Guild presence events (Privileged).
      *
      * - PRESENCE_UPDATE
      */
-    public const GUILD_PRESENCES = (1 << 8);
+    public const int GUILD_PRESENCES = (1 << 8);
 
     /**
      * Guild message events.
@@ -115,7 +115,7 @@ class Intents
      * - MESSAGE_DELETE
      * - MESSAGE_DELETE_BULK
      */
-    public const GUILD_MESSAGES = (1 << 9);
+    public const int GUILD_MESSAGES = (1 << 9);
 
     /**
      * Guild message reaction events.
@@ -125,14 +125,14 @@ class Intents
      * - MESSAGE_REACTION_REMOVE_ALL
      * - MESSAGE_REACTION_REMOVE_EMOJI
      */
-    public const GUILD_MESSAGE_REACTIONS = (1 << 10);
+    public const int GUILD_MESSAGE_REACTIONS = (1 << 10);
 
     /**
      * Guild typing events.
      *
      * - TYPING_START
      */
-    public const GUILD_MESSAGE_TYPING = (1 << 11);
+    public const int GUILD_MESSAGE_TYPING = (1 << 11);
 
     /**
      * Direct message events.
@@ -143,7 +143,7 @@ class Intents
      * - MESSAGE_DELETE
      * - CHANNEL_PINS_UPDATE
      */
-    public const DIRECT_MESSAGES = (1 << 12);
+    public const int DIRECT_MESSAGES = (1 << 12);
 
     /**
      * Direct message reaction events.
@@ -153,14 +153,14 @@ class Intents
      * - MESSAGE_REACTION_REMOVE_ALL
      * - MESSAGE_REACTION_REMOVE_EMOJI
      */
-    public const DIRECT_MESSAGE_REACTIONS = (1 << 13);
+    public const int DIRECT_MESSAGE_REACTIONS = (1 << 13);
 
     /**
      * Direct message typing events.
      *
      * - TYPING_START
      */
-    public const DIRECT_MESSAGE_TYPING = (1 << 14);
+    public const int DIRECT_MESSAGE_TYPING = (1 << 14);
 
     /**
      * Message content intent (Privileged).
@@ -170,7 +170,7 @@ class Intents
      *
      * @since 7.3.0
      */
-    public const MESSAGE_CONTENT = (1 << 15);
+    public const int MESSAGE_CONTENT = (1 << 15);
 
     /**
      * Guild scheduled events events.
@@ -181,7 +181,7 @@ class Intents
      * - GUILD_SCHEDULED_EVENT_USER_ADD
      * - GUILD_SCHEDULED_EVENT_USER_REMOVE
      */
-    public const GUILD_SCHEDULED_EVENTS = (1 << 16);
+    public const int GUILD_SCHEDULED_EVENTS = (1 << 16);
 
     /**
      * Auto moderation rule events.
@@ -190,14 +190,14 @@ class Intents
      * - AUTO_MODERATION_RULE_UPDATE
      * - AUTO_MODERATION_RULE_DELETE
      */
-    public const AUTO_MODERATION_CONFIGURATION = (1 << 20);
+    public const int AUTO_MODERATION_CONFIGURATION = (1 << 20);
 
     /**
      * Auto moderation execution events.
      *
      * - AUTO_MODERATION_ACTION_EXECUTION
      */
-    public const AUTO_MODERATION_EXECUTION = (1 << 21);
+    public const int AUTO_MODERATION_EXECUTION = (1 << 21);
 
     /**
      * Guild message poll events.
@@ -205,7 +205,7 @@ class Intents
      * - MESSAGE_POLL_VOTE_ADD
      * - MESSAGE_POLL_VOTE_REMOVE
      */
-    public const GUILD_MESSAGE_POLLS = (1 << 24);
+    public const int GUILD_MESSAGE_POLLS = (1 << 24);
 
     /**
      * Direct message poll events.
@@ -213,7 +213,7 @@ class Intents
      *  - MESSAGE_POLL_VOTE_ADD
      *  - MESSAGE_POLL_VOTE_REMOVE
      */
-    public const DIRECT_MESSAGE_POLLS = (1 << 25);
+    public const int DIRECT_MESSAGE_POLLS = (1 << 25);
 
     /**
      * Returns an array of valid intents.
@@ -222,7 +222,7 @@ class Intents
      */
     public static function getValidIntents(): array
     {
-        $reflect = new \ReflectionClass(__CLASS__);
+        $reflect = new \ReflectionClass(self::class);
 
         return array_values($reflect->getConstants());
     }
@@ -276,7 +276,7 @@ class Intents
     public static function getIntentArray(int $intents): array
     {
         $results = [];
-        $reflect = new \ReflectionClass(__CLASS__);
+        $reflect = new \ReflectionClass(self::class);
 
         foreach ($reflect->getConstants() as $intent => $val) {
             if ($intents & $val) {

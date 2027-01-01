@@ -51,6 +51,7 @@ class PollAnswer extends Part
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected $fillable = [
         'answer_id',
         'poll_media',

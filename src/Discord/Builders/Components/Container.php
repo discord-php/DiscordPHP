@@ -34,13 +34,16 @@ class Container extends Layout implements Contracts\ComponentV2
 {
     use ComponentsTrait;
 
-    public const USAGE = ['Message'];
+    #[\Override]
+
+    public const array USAGE = ['Message'];
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_CONTAINER;
 
     /**
@@ -186,6 +189,7 @@ class Container extends Layout implements Contracts\ComponentV2
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

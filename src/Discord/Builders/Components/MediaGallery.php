@@ -27,13 +27,15 @@ namespace Discord\Builders\Components;
  */
 class MediaGallery extends Content implements Contracts\ComponentV2
 {
-    public const USAGE = ['Message'];
+    #[\Override]
+    public const array USAGE = ['Message'];
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_MEDIA_GALLERY;
 
     /**
@@ -93,6 +95,7 @@ class MediaGallery extends Content implements Contracts\ComponentV2
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         if (empty($this->items)) {

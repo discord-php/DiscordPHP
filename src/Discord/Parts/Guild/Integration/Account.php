@@ -31,6 +31,7 @@ class Account extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'name',

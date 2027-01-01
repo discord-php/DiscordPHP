@@ -37,12 +37,13 @@ use Discord\Parts\Guild\Guild;
  */
 class Onboarding extends Part
 {
-    public const MODE_ONBOARDING_DEFAULT = 0;
-    public const MODE_ONBOARDING_ADVANCED = 1;
+    public const int MODE_ONBOARDING_DEFAULT = 0;
+    public const int MODE_ONBOARDING_ADVANCED = 1;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'guild_id',
         'prompts',

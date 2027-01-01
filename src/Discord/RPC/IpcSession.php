@@ -33,8 +33,8 @@ use function React\Promise\reject;
  */
 final class IpcSession extends EventEmitter
 {
-    private ?ConnectorInterface $connector;
-    private FrameDecoder $decoder;
+    private readonly ?ConnectorInterface $connector;
+    private readonly FrameDecoder $decoder;
     private string $state = 'disconnected';
     private int $generation = 0;
     private ?ConnectionInterface $connection = null;
@@ -44,7 +44,7 @@ final class IpcSession extends EventEmitter
     private bool $reading = false;
 
     /** Options have already been validated by the owning client. */
-    public function __construct(private LoopInterface $loop, ?ConnectorInterface $connector, private array $options)
+    public function __construct(private readonly LoopInterface $loop, ?ConnectorInterface $connector, private array $options)
     {
         $this->connector = $connector ?? (PHP_OS_FAMILY === 'Windows' ? null : new Connector(['tcp' => false, 'tls' => false, 'dns' => false], $loop));
         $this->decoder = new FrameDecoder($options['max_frame_bytes'], $options['max_buffer_bytes']);
@@ -103,7 +103,7 @@ final class IpcSession extends EventEmitter
                     $this->loop->futureTick(fn () => $this->tryPath($generation, $index + 1));
                 }
             });
-        } catch (\Throwable $error) {
+        } catch (\Throwable) {
             if ($generation === $this->generation) {
                 $this->disconnect(new \RuntimeException('IPC connection setup failed.'));
             }
@@ -122,7 +122,7 @@ final class IpcSession extends EventEmitter
         $this->state = 'connected';
         try {
             $this->attach($connection, $generation);
-        } catch (\Throwable $error) {
+        } catch (\Throwable) {
             $this->disconnect(new \RuntimeException('IPC connection setup failed.'));
 
             return;
@@ -145,7 +145,7 @@ final class IpcSession extends EventEmitter
                 try {
                     $this->decoder->append($bytes);
                     $this->scheduleRead($generation);
-                } catch (ProtocolException $error) {
+                } catch (ProtocolException) {
                     $this->disconnect(new ProtocolException('Invalid IPC framing.'));
                 }
             },
@@ -176,7 +176,7 @@ final class IpcSession extends EventEmitter
         for ($count = 0; $count < $this->options['frames_per_tick']; $count++) {
             try {
                 $frame = $this->decoder->next();
-            } catch (ProtocolException $error) {
+            } catch (ProtocolException) {
                 $this->disconnect(new ProtocolException('Invalid IPC framing.'));
 
                 return;

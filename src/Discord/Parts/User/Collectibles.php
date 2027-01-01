@@ -28,6 +28,7 @@ class Collectibles extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'nameplate',
     ];

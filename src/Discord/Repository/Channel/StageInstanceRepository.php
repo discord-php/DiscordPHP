@@ -38,6 +38,7 @@ class StageInstanceRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'get' => Endpoint::STAGE_INSTANCE,
         'create' => Endpoint::STAGE_INSTANCES,
@@ -48,5 +49,6 @@ class StageInstanceRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = StageInstance::class;
 }

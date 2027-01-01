@@ -30,7 +30,7 @@ use function React\Promise\reject;
  *
  * @SuppressWarnings(PHPMD.StaticAccess) Optional global-loop default matches IpcClient.
  */
-final class WindowsPipeConnector implements ConnectorInterface
+final readonly class WindowsPipeConnector implements ConnectorInterface
 {
     private LoopInterface $loop;
 
@@ -43,6 +43,7 @@ final class WindowsPipeConnector implements ConnectorInterface
     }
 
     /** @return PromiseInterface<\React\Socket\ConnectionInterface> Native pipe connected, before RPC READY. */
+    #[\Override]
     public function connect($uri): PromiseInterface
     {
         if (! is_string($uri) || ! preg_match('~^\\\\\\\\[?.]\\\\pipe\\\\discord-ipc-([0-9])$~D', $uri, $match)) {
@@ -52,6 +53,6 @@ final class WindowsPipeConnector implements ConnectorInterface
             return reject(new \RuntimeException('The Windows pipe helper requires Windows CLI PHP with proc_open enabled.'));
         }
 
-        return (new WindowsPipeAttempt($this->loop, $this->nodeBinary, (int) $match[1], $this->timeout))->start();
+        return new WindowsPipeAttempt($this->loop, $this->nodeBinary, (int) $match[1], $this->timeout)->start();
     }
 }

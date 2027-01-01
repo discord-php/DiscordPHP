@@ -32,6 +32,7 @@ use Discord\Parts\Part;
 class GuildJoinRequestUpdateData extends Part
 {
     /** @inheritDoc */
+    #[\Override]
     protected $fillable = [
         'guild_id',
         'status',

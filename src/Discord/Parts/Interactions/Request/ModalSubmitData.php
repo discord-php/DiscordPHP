@@ -32,6 +32,7 @@ use Discord\Parts\Channel\Message\Component;
  */
 class ModalSubmitData extends InteractionData
 {
+    #[\Override]
     protected $fillable = [
         'custom_id',
         'components',

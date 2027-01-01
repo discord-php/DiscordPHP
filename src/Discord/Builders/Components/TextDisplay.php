@@ -35,13 +35,15 @@ use function Discord\poly_strlen;
  */
 class TextDisplay extends Content implements Contracts\ComponentV2
 {
-    public const USAGE = ['Message'];
+    #[\Override]
+    public const array USAGE = ['Message'];
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_TEXT_DISPLAY;
 
     /**
@@ -99,6 +101,7 @@ class TextDisplay extends Content implements Contracts\ComponentV2
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data = [

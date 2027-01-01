@@ -32,6 +32,7 @@ namespace Discord\Parts\Guild\JoinRequest;
 class ParagraphFormFieldResponse extends FormFieldResponse
 {
     /** @inheritDoc */
+    #[\Override]
     protected $fillable = [
         'field_type',
         'label',

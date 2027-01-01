@@ -31,6 +31,7 @@ class RequestChannelInfo extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'guild_id',
         'fields',

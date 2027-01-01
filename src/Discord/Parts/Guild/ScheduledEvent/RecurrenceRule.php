@@ -40,6 +40,7 @@ class RecurrenceRule extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'start',

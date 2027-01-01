@@ -123,6 +123,7 @@ class OldReceiveStream extends EventEmitter implements DuplexStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function isReadable()
     {
         return ! $this->isPaused && ! $this->isClosed;
@@ -131,6 +132,7 @@ class OldReceiveStream extends EventEmitter implements DuplexStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function isWritable()
     {
         return $this->isReadable();
@@ -139,6 +141,7 @@ class OldReceiveStream extends EventEmitter implements DuplexStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function write($data)
     {
         $this->writePCM($data);
@@ -148,6 +151,7 @@ class OldReceiveStream extends EventEmitter implements DuplexStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function end($data = null)
     {
         if ($this->isClosed) {
@@ -161,6 +165,7 @@ class OldReceiveStream extends EventEmitter implements DuplexStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function close()
     {
         if ($this->isClosed) {
@@ -176,6 +181,7 @@ class OldReceiveStream extends EventEmitter implements DuplexStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function pause()
     {
         if ($this->isClosed) {
@@ -192,6 +198,7 @@ class OldReceiveStream extends EventEmitter implements DuplexStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function resume()
     {
         if ($this->isClosed) {
@@ -216,6 +223,7 @@ class OldReceiveStream extends EventEmitter implements DuplexStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function pipe(WritableStreamInterface $dest, array $options = [])
     {
         $this->pipePCM($dest, $options);
@@ -244,7 +252,7 @@ class OldReceiveStream extends EventEmitter implements DuplexStreamInterface
 
         $dest->on('drain', fn () => $this->resume());
 
-        $end = isset($options['end']) ? $options['end'] : true;
+        $end = $options['end'] ?? true;
         if ($end && $this !== $dest) {
             $this->on('end', fn () => $dest->end());
         }
@@ -272,7 +280,7 @@ class OldReceiveStream extends EventEmitter implements DuplexStreamInterface
 
         $dest->on('drain', fn () => $this->resume());
 
-        $end = isset($options['end']) ? $options['end'] : true;
+        $end = $options['end'] ?? true;
         if ($end && $this !== $dest) {
             $this->on('end', fn () => $dest->end());
         }

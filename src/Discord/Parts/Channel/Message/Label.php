@@ -33,6 +33,7 @@ class Label extends Layout
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',
@@ -46,6 +47,7 @@ class Label extends Layout
      *
      * @return Component
      */
+    #[\Override]
     public function getComponentAttribute(): Component
     {
         $component = $this->attributes['component'] ?? null;

@@ -32,6 +32,7 @@ class MessagePin extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'pinned_at',
         'message',

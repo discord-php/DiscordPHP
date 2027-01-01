@@ -32,14 +32,14 @@ abstract class ComponentObject extends Component
      *
      * @var string[]
      */
-    public const USAGE = [];
+    public const array USAGE = [];
 
     /**
      * Available components and their respective classes.
      *
      * @var array<int, string>
      */
-    public const TYPES = [
+    public const array TYPES = [
         0 => ComponentObject::class, // Fallback for unknown types
         ComponentObject::TYPE_ACTION_ROW => ActionRow::class,
         ComponentObject::TYPE_BUTTON => Button::class,
@@ -69,63 +69,82 @@ abstract class ComponentObject extends Component
     ];
 
     /** Container to display a row of interactive components. */
-    public const TYPE_ACTION_ROW = 1;
+    #[\Override]
+    public const int TYPE_ACTION_ROW = 1;
     /** Button object. */
-    public const TYPE_BUTTON = 2;
+    #[\Override]
+    public const int TYPE_BUTTON = 2;
     /** Select menu for picking from defined text options. */
-    public const TYPE_STRING_SELECT = 3;
+    #[\Override]
+    public const int TYPE_STRING_SELECT = 3;
     /** Text input object. */
-    public const TYPE_TEXT_INPUT = 4;
+    #[\Override]
+    public const int TYPE_TEXT_INPUT = 4;
     /** Select menu for users. */
-    public const TYPE_USER_SELECT = 5;
+    #[\Override]
+    public const int TYPE_USER_SELECT = 5;
     /** Select menu for roles. */
-    public const TYPE_ROLE_SELECT = 6;
+    #[\Override]
+    public const int TYPE_ROLE_SELECT = 6;
     /** Select menu for mentionables (users and roles). */
-    public const TYPE_MENTIONABLE_SELECT = 7;
+    #[\Override]
+    public const int TYPE_MENTIONABLE_SELECT = 7;
     /** Select menu for channels. */
-    public const TYPE_CHANNEL_SELECT = 8;
+    #[\Override]
+    public const int TYPE_CHANNEL_SELECT = 8;
 
     // Requires IS_COMPONENTS_V2 flag
     /** Container to display text alongside an accessory component. See also TYPE_SECTION_V2. */
-    public const TYPE_SECTION = 9;
+    #[\Override]
+    public const int TYPE_SECTION = 9;
     /** Markdown text. */
-    public const TYPE_TEXT_DISPLAY = 10;
+    #[\Override]
+    public const int TYPE_TEXT_DISPLAY = 10;
     /** Small image that can be used as an accessory. */
-    public const TYPE_THUMBNAIL = 11;
+    #[\Override]
+    public const int TYPE_THUMBNAIL = 11;
     /** Display images and other media. */
-    public const TYPE_MEDIA_GALLERY = 12;
+    #[\Override]
+    public const int TYPE_MEDIA_GALLERY = 12;
     /** Displays an attached file. */
-    public const TYPE_FILE = 13;
+    #[\Override]
+    public const int TYPE_FILE = 13;
     /** Component to add vertical padding between other components. */
-    public const TYPE_SEPARATOR = 14;
+    #[\Override]
+    public const int TYPE_SEPARATOR = 14;
     /** Undocumented. */
-    public const TYPE_CONTENT_INVENTORY_ENTRY = 16;
+    #[\Override]
+    public const int TYPE_CONTENT_INVENTORY_ENTRY = 16;
     /** Container that visually groups a set of components. */
-    public const TYPE_CONTAINER = 17;
+    #[\Override]
+    public const int TYPE_CONTAINER = 17;
 
     /** Container associating a label and description with a component. */
-    public const TYPE_LABEL = 18;
+    #[\Override]
+    public const int TYPE_LABEL = 18;
     /** Component for uploading files. */
-    public const TYPE_FILE_UPLOAD = 19;
+    #[\Override]
+    public const int TYPE_FILE_UPLOAD = 19;
     /** Undocumented. Used by the client for checkpoint. */
-    public const TYPE_CHECKPOINT_CARD = 20;
+    #[\Override]
+    public const int TYPE_CHECKPOINT_CARD = 20;
 
     /** Single-choice set of radio options. */
-    public const TYPE_RADIO_GROUP = 21;
+    public const int TYPE_RADIO_GROUP = 21;
     /** Multi-select group of checkboxes. */
-    public const TYPE_CHECKBOX_GROUP = 22;
+    public const int TYPE_CHECKBOX_GROUP = 22;
     /** Single checkbox for binary choice. */
-    public const TYPE_CHECKBOX = 23;
+    public const int TYPE_CHECKBOX = 23;
     /** Expandable group of components. */
-    public const TYPE_COLLAPSIBLE = 24;
+    public const int TYPE_COLLAPSIBLE = 24;
     /** Opens a grouped menu of actions. */
-    public const TYPE_OVERFLOW_MENU = 25;
+    public const int TYPE_OVERFLOW_MENU = 25;
     /** An action within an overflow menu. */
-    public const TYPE_MENU_ACTION_ITEM = 26;
+    public const int TYPE_MENU_ACTION_ITEM = 26;
     /** Color picker for choosing a color in a modal. */
-    public const TYPE_COLOR_PICKER = 28;
+    public const int TYPE_COLOR_PICKER = 28;
     /** Container to display text with optional leading and trailing accessories. */
-    public const TYPE_SECTION_V2 = 29;
+    public const int TYPE_SECTION_V2 = 29;
 
     /**
      * The type of the component.
@@ -146,6 +165,7 @@ abstract class ComponentObject extends Component
      *
      * @return int
      */
+    #[\Override]
     public function getType(): int
     {
         return $this->type;

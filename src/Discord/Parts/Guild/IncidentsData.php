@@ -34,6 +34,7 @@ class IncidentsData extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'invites_disabled_until',
         'dms_disabled_until',

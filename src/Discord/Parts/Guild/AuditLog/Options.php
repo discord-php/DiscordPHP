@@ -42,6 +42,7 @@ class Options extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'application_id',
         'auto_moderation_rule_name',

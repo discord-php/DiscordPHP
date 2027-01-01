@@ -30,6 +30,7 @@ class TypingStart extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $typing = $this->factory->part(TypingStartPart::class, (array) $data, true);

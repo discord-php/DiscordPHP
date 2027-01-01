@@ -279,11 +279,7 @@ class Handlers
      */
     public function getHandler(string $event): ?array
     {
-        if (isset($this->handlers[$event])) {
-            return $this->handlers[$event];
-        }
-
-        return null;
+        return $this->handlers[$event] ?? null;
     }
 
     /**

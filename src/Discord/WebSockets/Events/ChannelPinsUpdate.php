@@ -28,6 +28,7 @@ class ChannelPinsUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         return $this->factory->part(ChannelPinsUpdateData::class, (array) $data, true);

@@ -31,6 +31,7 @@ class ApplicationAuthorized extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $this->cacheUser($data->user);

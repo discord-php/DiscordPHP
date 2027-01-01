@@ -34,39 +34,42 @@ class Op
      */
 
     /** Dispatches an event. */
-    public const OP_DISPATCH = 0;
+    public const int OP_DISPATCH = 0;
     /** Used for ping checking. */
-    public const OP_HEARTBEAT = 1;
+    public const int OP_HEARTBEAT = 1;
     /** Used for client handshake. */
-    public const OP_IDENTIFY = 2;
+    public const int OP_IDENTIFY = 2;
     /** Used to update the client presence. */
-    public const OP_UPDATE_PRESENCE = 3;
+    public const int OP_UPDATE_PRESENCE = 3;
     /** @deprecated 10.18.31 Use `OP_UPDATE_PRESENCE` */
-    public const OP_PRESENCE_UPDATE = self::OP_UPDATE_PRESENCE;
+    #[\Deprecated(message: 'Use `OP_UPDATE_PRESENCE`', since: '10.18.31')]
+    public const int OP_PRESENCE_UPDATE = self::OP_UPDATE_PRESENCE;
     /** Used to join/move/leave voice channels. */
-    public const OP_UPDATE_VOICE_STATE = 4;
+    public const int OP_UPDATE_VOICE_STATE = 4;
     /** @deprecated 10.18.31 Use `OP_UPDATE_VOICE_STATE` */
-    public const OP_VOICE_STATE_UPDATE = self::OP_UPDATE_VOICE_STATE;
+    #[\Deprecated(message: 'Use `OP_UPDATE_VOICE_STATE`', since: '10.18.31')]
+    public const int OP_VOICE_STATE_UPDATE = self::OP_UPDATE_VOICE_STATE;
     /** Used for voice ping checking. */
-    public const OP_VOICE_SERVER_PING = 5;
+    public const int OP_VOICE_SERVER_PING = 5;
     /** Used to resume a closed connection. */
-    public const OP_RESUME = 6;
+    public const int OP_RESUME = 6;
     /** Used to redirect clients to a new gateway. */
-    public const OP_RECONNECT = 7;
+    public const int OP_RECONNECT = 7;
     /** Used to request member chunks. */
-    public const OP_REQUEST_GUILD_MEMBERS = 8;
+    public const int OP_REQUEST_GUILD_MEMBERS = 8;
     /** @deprecated 10.18.31 Use `OP_REQUEST_GUILD_MEMBERS` */
-    public const OP_GUILD_MEMBER_CHUNK = self::OP_REQUEST_GUILD_MEMBERS;
+    #[\Deprecated(message: 'Use `OP_REQUEST_GUILD_MEMBERS`', since: '10.18.31')]
+    public const int OP_GUILD_MEMBER_CHUNK = self::OP_REQUEST_GUILD_MEMBERS;
     /** Used to notify clients when they have an invalid session. */
-    public const OP_INVALID_SESSION = 9;
+    public const int OP_INVALID_SESSION = 9;
     /** Used to pass through the heartbeat interval. */
-    public const OP_HELLO = 10;
+    public const int OP_HELLO = 10;
     /** Used to acknowledge heartbeats. */
-    public const OP_HEARTBEAT_ACK = 11;
+    public const int OP_HEARTBEAT_ACK = 11;
     /** Request soundboard sounds. */
-    public const OP_REQUEST_SOUNDBOARD_SOUNDS = 31;
+    public const int OP_REQUEST_SOUNDBOARD_SOUNDS = 31;
     /** Request ephemeral channel data for channels in a guild. */
-    public const OP_REQUEST_CHANNEL_INFO = 43;
+    public const int OP_REQUEST_CHANNEL_INFO = 43;
 
     /**
      * Voice Opcodes.
@@ -77,33 +80,35 @@ class Op
      */
 
     /** Used to begin a voice WebSocket connection. */
-    public const VOICE_IDENTIFY = 0;
+    public const int VOICE_IDENTIFY = 0;
     /** Used to select the voice protocol. */
-    public const VOICE_SELECT_PROTOCOL = 1;
+    public const int VOICE_SELECT_PROTOCOL = 1;
     /** @deprecated use VOICE_SELECT_PROTOCOL */
-    public const VOICE_SELECT_PROTO = self::VOICE_SELECT_PROTOCOL;
+    #[\Deprecated(message: 'use VOICE_SELECT_PROTOCOL')]
+    public const int VOICE_SELECT_PROTO = self::VOICE_SELECT_PROTOCOL;
     /** Used to complete the WebSocket handshake. */
-    public const VOICE_READY = 2;
+    public const int VOICE_READY = 2;
     /** Used to keep the WebSocket connection alive. */
-    public const VOICE_HEARTBEAT = 3;
+    public const int VOICE_HEARTBEAT = 3;
     /** Used to describe the session. */
-    public const VOICE_SESSION_DESCRIPTION = 4;
+    public const int VOICE_SESSION_DESCRIPTION = 4;
     /** @deprecated use VOICE_SESSION_DESCRIPTION */
-    public const VOICE_DESCRIPTION = self::VOICE_SESSION_DESCRIPTION;
+    #[\Deprecated(message: 'use VOICE_SESSION_DESCRIPTION')]
+    public const int VOICE_DESCRIPTION = self::VOICE_SESSION_DESCRIPTION;
     /** Used to identify which users are speaking. */
-    public const VOICE_SPEAKING = 5;
+    public const int VOICE_SPEAKING = 5;
     /** Sent by the Discord servers to acknowledge heartbeat */
-    public const VOICE_HEARTBEAT_ACK = 6;
+    public const int VOICE_HEARTBEAT_ACK = 6;
     /** Resume a connection. */
-    public const VOICE_RESUME = 7;
+    public const int VOICE_RESUME = 7;
     /** Hello packet used to pass heartbeat interval */
-    public const VOICE_HELLO = 8;
+    public const int VOICE_HELLO = 8;
     /** Acknowledge a successful session resume. */
-    public const VOICE_RESUMED = 9;
+    public const int VOICE_RESUMED = 9;
     /** One or more clients have connected to the voice channel */
-    public const VOICE_CLIENT_CONNECT = 11;
+    public const int VOICE_CLIENT_CONNECT = 11;
     /** A client has disconnected from the voice channel. */
-    public const VOICE_CLIENT_DISCONNECT = 13;
+    public const int VOICE_CLIENT_DISCONNECT = 13;
     /**
      * Which users' voice data the client wants to receive. Sent by the client and the server.
      *
@@ -111,36 +116,37 @@ class Op
      *
      * @since 10.79.0
      */
-    public const VOICE_MEDIA_SINK_WANTS = 15;
+    public const int VOICE_MEDIA_SINK_WANTS = 15;
     /** @deprecated 10.79.0 Use `Op::VOICE_MEDIA_SINK_WANTS`. */
-    public const VOICE_CLIENT_UNKNOWN_15 = self::VOICE_MEDIA_SINK_WANTS;
+    #[\Deprecated(message: 'Use `Op::VOICE_MEDIA_SINK_WANTS`.', since: '10.79.0')]
+    public const int VOICE_CLIENT_UNKNOWN_15 = self::VOICE_MEDIA_SINK_WANTS;
     /** Undocumented. */
-    public const VOICE_CLIENT_UNKNOWN_18 = 18;
+    public const int VOICE_CLIENT_UNKNOWN_18 = 18;
     /** Undocumented. Assumed to be the platform type in which the user is. */
-    public const VOICE_CLIENT_PLATFORM = 20;
+    public const int VOICE_CLIENT_PLATFORM = 20;
 
     /** A downgrade from the DAVE protocol is upcoming. */
-    public const VOICE_DAVE_PREPARE_TRANSITION = 21;
+    public const int VOICE_DAVE_PREPARE_TRANSITION = 21;
     /** Execute a previously announced protocol transition. */
-    public const VOICE_DAVE_EXECUTE_TRANSITION = 22;
+    public const int VOICE_DAVE_EXECUTE_TRANSITION = 22;
     /** Acknowledge readiness previously announced transition. */
-    public const VOICE_DAVE_TRANSITION_READY = 23;
+    public const int VOICE_DAVE_TRANSITION_READY = 23;
     /** A DAVE protocol version or group change is upcoming. */
-    public const VOICE_DAVE_PREPARE_EPOCH = 24;
+    public const int VOICE_DAVE_PREPARE_EPOCH = 24;
     /** Credential and public key for MLS external sender. */
-    public const VOICE_DAVE_MLS_EXTERNAL_SENDER = 25;
+    public const int VOICE_DAVE_MLS_EXTERNAL_SENDER = 25;
     /** MLS Key Package for pending group member. */
-    public const VOICE_DAVE_MLS_KEY_PACKAGE = 26;
+    public const int VOICE_DAVE_MLS_KEY_PACKAGE = 26;
     /** MLS Proposals to be appended or revoked. */
-    public const VOICE_DAVE_MLS_PROPOSALS = 27;
+    public const int VOICE_DAVE_MLS_PROPOSALS = 27;
     /** MLS Commit with optional MLS Welcome messages. */
-    public const VOICE_DAVE_MLS_COMMIT_WELCOME = 28;
+    public const int VOICE_DAVE_MLS_COMMIT_WELCOME = 28;
     /** MLS Commit to be processed for upcoming transition. */
-    public const VOICE_DAVE_MLS_ANNOUNCE_COMMIT_TRANSITION = 29;
+    public const int VOICE_DAVE_MLS_ANNOUNCE_COMMIT_TRANSITION = 29;
     /** MLS Welcome to group for upcoming transition. */
-    public const VOICE_DAVE_MLS_WELCOME = 30;
+    public const int VOICE_DAVE_MLS_WELCOME = 30;
     /** Flag invalid commit or welcome, request re-add */
-    public const VOICE_DAVE_MLS_INVALID_COMMIT_WELCOME = 31;
+    public const int VOICE_DAVE_MLS_INVALID_COMMIT_WELCOME = 31;
 
     /**
      * Gateway Close Event Codes.
@@ -155,39 +161,39 @@ class Op
      */
 
     /** Normal close or heartbeat is invalid. */
-    public const CLOSE_NORMAL = 1000;
+    public const int CLOSE_NORMAL = 1000;
     /** Abnormal close. */
-    public const CLOSE_ABNORMAL = 1006;
+    public const int CLOSE_ABNORMAL = 1006;
     /** Unknown error. */
-    public const CLOSE_UNKNOWN_ERROR = 4000;
+    public const int CLOSE_UNKNOWN_ERROR = 4000;
     /** Unknown opcode was sent. */
-    public const CLOSE_INVALID_OPCODE = 4001;
+    public const int CLOSE_INVALID_OPCODE = 4001;
     /** Invalid message was sent. */
-    public const CLOSE_INVALID_MESSAGE = 4002;
+    public const int CLOSE_INVALID_MESSAGE = 4002;
     /** Not authenticated. */
-    public const CLOSE_NOT_AUTHENTICATED = 4003;
+    public const int CLOSE_NOT_AUTHENTICATED = 4003;
     /** Invalid token on IDENTIFY. */
-    public const CLOSE_INVALID_TOKEN = 4004;
+    public const int CLOSE_INVALID_TOKEN = 4004;
     /** Already authenticated. */
-    public const CONST_ALREADY_AUTHD = 4005;
+    public const int CONST_ALREADY_AUTHD = 4005;
     /** Session is invalid. */
-    public const CLOSE_INVALID_SESSION = 4006;
+    public const int CLOSE_INVALID_SESSION = 4006;
     /** Invalid RESUME sequence. */
-    public const CLOSE_INVALID_SEQ = 4007;
+    public const int CLOSE_INVALID_SEQ = 4007;
     /** Too many messages sent. */
-    public const CLOSE_TOO_MANY_MSG = 4008;
+    public const int CLOSE_TOO_MANY_MSG = 4008;
     /** Session timeout. */
-    public const CLOSE_SESSION_TIMEOUT = 4009;
+    public const int CLOSE_SESSION_TIMEOUT = 4009;
     /** Invalid shard. */
-    public const CLOSE_INVALID_SHARD = 4010;
+    public const int CLOSE_INVALID_SHARD = 4010;
     /** Sharding required. */
-    public const CLOSE_SHARDING_REQUIRED = 4011;
+    public const int CLOSE_SHARDING_REQUIRED = 4011;
     /** Invalid API version. */
-    public const CLOSE_INVALID_VERSION = 4012;
+    public const int CLOSE_INVALID_VERSION = 4012;
     /** Invalid intents. */
-    public const CLOSE_INVALID_INTENTS = 4013;
+    public const int CLOSE_INVALID_INTENTS = 4013;
     /** Disallowed intents. */
-    public const CLOSE_DISALLOWED_INTENTS = 4014;
+    public const int CLOSE_DISALLOWED_INTENTS = 4014;
 
     /**
      * Voice Close Event Codes.
@@ -196,23 +202,23 @@ class Op
      */
 
     /** Can't find the server. */
-    public const CLOSE_VOICE_SERVER_NOT_FOUND = 4011;
+    public const int CLOSE_VOICE_SERVER_NOT_FOUND = 4011;
     /** Unknown protocol. */
-    public const CLOSE_VOICE_UNKNOWN_PROTO = 4012;
+    public const int CLOSE_VOICE_UNKNOWN_PROTO = 4012;
     /** Disconnected from channel. */
-    public const CLOSE_VOICE_DISCONNECTED = 4014;
+    public const int CLOSE_VOICE_DISCONNECTED = 4014;
     /** Voice server crashed. */
-    public const CLOSE_VOICE_SERVER_CRASH = 4015;
+    public const int CLOSE_VOICE_SERVER_CRASH = 4015;
     /** Unknown encryption mode. */
-    public const CLOSE_VOICE_UNKNOWN_ENCRYPT = 4016;
+    public const int CLOSE_VOICE_UNKNOWN_ENCRYPT = 4016;
     /** E2EE/DAVE protocol required. */
-    public const CLOSE_VOICE_E2EE_DAVE_REQUIRED = 4017;
+    public const int CLOSE_VOICE_E2EE_DAVE_REQUIRED = 4017;
     /** You sent a malformed request. */
-    public const CLOSE_VOICE_BAD_REQUEST = 4020;
+    public const int CLOSE_VOICE_BAD_REQUEST = 4020;
     /** Disconnect due to rate limit exceeded. Should not reconnect. */
-    public const CLOSE_VOICE_DISCONNECTED_RATE_LIMITED = 4021;
+    public const int CLOSE_VOICE_DISCONNECTED_RATE_LIMITED = 4021;
     /** Disconnect all clients due to call terminated (channel deleted, voice server changed, etc.). Should not reconnect. */
-    public const CLOSE_VOICE_DISCONNECTED_CALL_TERMINATED = 4022;
+    public const int CLOSE_VOICE_DISCONNECTED_CALL_TERMINATED = 4022;
 
     /**
      * Returns the critical event codes that we should not reconnect after.

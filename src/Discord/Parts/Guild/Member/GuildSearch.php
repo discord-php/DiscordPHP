@@ -18,7 +18,6 @@ use Discord\Helpers\ExCollectionInterface;
 use Discord\Parts\Channel\Message\Message;
 use Discord\Parts\Part;
 use Discord\Parts\Channel\Thread\Thread;
-use Discord\Parts\Guild\Guild;
 
 /**
  * Represents a Guild Search result.
@@ -42,6 +41,7 @@ class GuildSearch extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'analytics_id',
         'messages',
@@ -103,7 +103,7 @@ class GuildSearch extends Part
             }
 
             if (! isset($memberPart)) {
-                $member->user = $this->attributes['users']->$snowflake;
+                $member->user = $this->attributes['users']->{$snowflake};
                 $member = $memberPart = $this->factory->part(Member::class, (array) $member, true);
             }
 

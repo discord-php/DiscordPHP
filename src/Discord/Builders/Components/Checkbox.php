@@ -31,11 +31,13 @@ class Checkbox extends Interactive
     /**
      * @inheritDoc
      */
-    public const USAGE = ['Modal'];
+    #[\Override]
+    public const array USAGE = ['Modal'];
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_CHECKBOX;
 
     /**
@@ -56,7 +58,7 @@ class Checkbox extends Interactive
     {
         $this->setCustomId($custom_id ?? self::generateUuid());
     }
-    
+
     /**
      * Creates a new checkbox component.
      *
@@ -96,6 +98,7 @@ class Checkbox extends Interactive
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

@@ -30,6 +30,7 @@ abstract class Interactive extends Component
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

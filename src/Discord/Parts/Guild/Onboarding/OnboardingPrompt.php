@@ -40,12 +40,13 @@ use Discord\Parts\Guild\Guild;
  */
 class OnboardingPrompt extends Part
 {
-    public const TYPE_MULTIPLE_CHOICE = 0;
-    public const TYPE_DROPDOWN = 1;
+    public const int TYPE_MULTIPLE_CHOICE = 0;
+    public const int TYPE_DROPDOWN = 1;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',

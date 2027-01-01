@@ -20,7 +20,7 @@ final class IpcOptionsTest extends DiscordTestCase
 {
     public function testDefaultsAndOverridesPreserveTypesAndValues(): void
     {
-        $defaults = (new IpcOptions())->values();
+        $defaults = new IpcOptions()->values();
         $this->assertCount(7, $defaults);
         $this->assertSame(IpcOptions::candidatePaths(), $defaults['paths']);
         $this->assertSame(10.0, $defaults['connect_timeout']);
@@ -30,23 +30,23 @@ final class IpcOptionsTest extends DiscordTestCase
         $this->assertSame(4194304, $defaults['max_queue_bytes']);
         $this->assertSame(32, $defaults['frames_per_tick']);
         $overrides = ['paths' => ['unix:///synthetic/discord-ipc-0'], 'connect_timeout' => '2.5'];
-        $this->assertSame($overrides + $defaults, (new IpcOptions($overrides))->values());
+        $this->assertSame($overrides + $defaults, new IpcOptions($overrides)->values());
         $defaults['frames_per_tick'] = 1;
-        $this->assertSame(32, (new IpcOptions())->values()['frames_per_tick']);
+        $this->assertSame(32, new IpcOptions()->values()['frames_per_tick']);
     }
 
     public function testResourceBoundariesAndNativePipePaths(): void
     {
         $options = ['max_frame_bytes' => 67108856, 'max_buffer_bytes' => 67108864, 'max_pending_requests' => 10000, 'max_queue_bytes' => 67108864, 'frames_per_tick' => 1024];
-        $this->assertSame(67108856, (new IpcOptions($options))->values()['max_frame_bytes']);
+        $this->assertSame(67108856, new IpcOptions($options)->values()['max_frame_bytes']);
         $minimal = ['max_frame_bytes' => 1, 'max_buffer_bytes' => 9, 'max_pending_requests' => 1, 'max_queue_bytes' => 1, 'frames_per_tick' => 1];
-        $this->assertSame(9, (new IpcOptions($minimal))->values()['max_buffer_bytes']);
+        $this->assertSame(9, new IpcOptions($minimal)->values()['max_buffer_bytes']);
         $paths = IpcOptions::candidatePaths([], true);
         $this->assertCount(10, $paths);
         $this->assertSame('\\\\?\\pipe\\discord-ipc-0', $paths[0]);
         $this->assertSame('\\\\?\\pipe\\discord-ipc-9', $paths[9]);
         $paths[] = '\\\\.\\pipe\\discord-ipc-0';
-        $this->assertSame($paths, (new IpcOptions(['paths' => $paths]))->values()['paths']);
+        $this->assertSame($paths, new IpcOptions(['paths' => $paths])->values()['paths']);
     }
 
     #[DataProvider('invalidOptions')]

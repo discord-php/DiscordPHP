@@ -28,6 +28,7 @@ class MessagePollVoteAdd extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         // A vote names an answer of the poll, but is not one: the cached poll keeps its answers as they are.

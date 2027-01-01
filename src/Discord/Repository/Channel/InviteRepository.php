@@ -38,6 +38,7 @@ class InviteRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::CHANNEL_INVITES,
         'get' => Endpoint::INVITE,
@@ -48,6 +49,7 @@ class InviteRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Invite::class;
 
     /**
@@ -62,6 +64,7 @@ class InviteRepository extends AbstractRepository
      *
      * @throws \Exception
      */
+    #[\Override]
     public function freshen(array $queryparams = []): PromiseInterface
     {
         return parent::freshen($queryparams);

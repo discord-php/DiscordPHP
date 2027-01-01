@@ -46,6 +46,7 @@ class StringSelect extends SelectMenu
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

@@ -34,18 +34,20 @@ use function Discord\poly_strlen;
  */
 class TextInput extends Interactive
 {
-    public const USAGE = ['Message', 'Modal'];
+    #[\Override]
+    public const array USAGE = ['Message', 'Modal'];
 
     /** Single-line input. */
-    public const STYLE_SHORT = 1;
+    public const int STYLE_SHORT = 1;
     /** Multi-line input. */
-    public const STYLE_PARAGRAPH = 2;
+    public const int STYLE_PARAGRAPH = 2;
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_TEXT_INPUT;
 
     /**
@@ -268,6 +270,7 @@ class TextInput extends Interactive
      *
      * @return string
      */
+    #[\Override]
     public function getCustomId(): string
     {
         return $this->custom_id;
@@ -316,6 +319,7 @@ class TextInput extends Interactive
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

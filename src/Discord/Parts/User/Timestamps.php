@@ -31,6 +31,7 @@ class Timestamps extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'start',
         'end',

@@ -16,5 +16,5 @@ namespace Discord\Parts\Channel\Message\Embed;
 
 class EmbedArticle extends Embed
 {
-    public const TYPE = self::TYPE_ARTICLE;
+    public const string TYPE = self::TYPE_ARTICLE;
 }

@@ -37,6 +37,7 @@ class Assets extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'large_image',
         'large_text',

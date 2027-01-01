@@ -40,7 +40,7 @@ class ComponentEmbedBuilder extends Builder implements JsonSerializable
     /** Creates a website preview from a Container builder or an API-shaped array. */
     public static function new(Container|array $component): self
     {
-        return (new self())->setComponent($component);
+        return new self()->setComponent($component);
     }
 
     /**
@@ -48,9 +48,10 @@ class ComponentEmbedBuilder extends Builder implements JsonSerializable
      *
      * @throws \BadMethodCallException
      */
+    #[\Override]
     public static function fromPart(Part $part): self
     {
-        throw new \BadMethodCallException('Author a website preview with a Container builder or array instead of received '.get_class($part).'.');
+        throw new \BadMethodCallException('Author a website preview with a Container builder or array instead of received '.$part::class.'.');
     }
 
     /**
@@ -78,6 +79,7 @@ class ComponentEmbedBuilder extends Builder implements JsonSerializable
     }
 
     /** @inheritDoc */
+    #[\Override]
     public function jsonSerialize(): array
     {
         if ($this->component === null) {

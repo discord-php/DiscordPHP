@@ -53,6 +53,7 @@ class AutoModerationActionExecution extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'guild_id',
         'action',

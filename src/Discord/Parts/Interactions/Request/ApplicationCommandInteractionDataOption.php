@@ -33,6 +33,7 @@ use Discord\Helpers\ExCollectionInterface;
  */
 class ApplicationCommandInteractionDataOption extends InteractionData
 {
+    #[\Override]
     protected $fillable = [
         'name',
         'type',

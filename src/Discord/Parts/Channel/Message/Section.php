@@ -36,6 +36,7 @@ class Section extends Layout
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

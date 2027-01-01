@@ -43,6 +43,7 @@ class Lobby extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'application_id',

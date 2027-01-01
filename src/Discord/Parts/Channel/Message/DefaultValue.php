@@ -31,6 +31,7 @@ class DefaultValue extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',

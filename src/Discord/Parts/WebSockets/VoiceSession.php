@@ -48,6 +48,7 @@ class VoiceSession extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'guild_id',
         'channel_id',
@@ -60,6 +61,7 @@ class VoiceSession extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $hidden = [
         'token',
     ];
@@ -110,6 +112,7 @@ class VoiceSession extends Part
      *
      * @since 10.66.1
      */
+    #[\Override]
     public function __toString(): string
     {
         return (string) $this->session_id;

@@ -41,21 +41,22 @@ class Command extends Part implements Stringable
     use CommandAttributes;
 
     /** Slash commands; a text-based command that shows up when a user types / */
-    public const CHAT_INPUT = 1;
+    public const int CHAT_INPUT = 1;
     /** A UI-based command that shows up when you right click or tap on a user */
-    public const USER = 2;
+    public const int USER = 2;
     /** A UI-based command that shows up when you right click or tap on a message */
-    public const MESSAGE = 3;
+    public const int MESSAGE = 3;
     /** A UI-based command that represents the primary way to invoke an app's Activity */
-    public const PRIMARY_ENTRY_POINT = 4;
+    public const int PRIMARY_ENTRY_POINT = 4;
     /** The app handles the interaction using an interaction token */
-    public const APP_HANDLER = 1;
+    public const int APP_HANDLER = 1;
     /** Discord handles the interaction by launching an Activity and sending a follow-up message without coordinating with the app */
-    public const DISCORD_LAUNCH_ACTIVITY = 2;
+    public const int DISCORD_LAUNCH_ACTIVITY = 2;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',
@@ -120,6 +121,7 @@ class Command extends Part implements Stringable
      * @link https://docs.discord.com/developers/interactions/application-commands#create-global-application-command-json-params
      * @link https://docs.discord.com/developers/interactions/application-commands#create-guild-application-command-json-params
      */
+    #[\Override]
     public function getCreatableAttributes(): array
     {
         $attr = [
@@ -151,6 +153,7 @@ class Command extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/interactions/application-commands#edit-global-application-command-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         $attr = $this->makeOptionalAttributes([
@@ -185,6 +188,7 @@ class Command extends Part implements Stringable
      *
      * @return GuildCommandRepository|GlobalCommandRepository The repository.
      */
+    #[\Override]
     public function getRepository(): GuildCommandRepository|GlobalCommandRepository
     {
         if (isset($this->attributes['guild_id'])) {
@@ -200,6 +204,7 @@ class Command extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         return $this->getRepository()->save($this, $reason);
@@ -208,6 +213,7 @@ class Command extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [
@@ -220,6 +226,7 @@ class Command extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data = parent::jsonSerialize();
@@ -239,6 +246,7 @@ class Command extends Part implements Stringable
      *
      * @return string A formatted mention of the command.
      */
+    #[\Override]
     public function __toString(): string
     {
         return "</{$this->name}:{$this->id}>";

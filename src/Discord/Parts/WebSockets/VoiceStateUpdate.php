@@ -55,6 +55,7 @@ class VoiceStateUpdate extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'guild_id',
         'channel_id',
@@ -154,6 +155,7 @@ class VoiceStateUpdate extends Part
      *
      * @return VoiceStateRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): VoiceStateRepository|null
     {
         if (! isset($this->attributes['guild_id'], $this->attributes['user_id'])) {
@@ -169,6 +171,7 @@ class VoiceStateUpdate extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['guild_id'], $this->attributes['user_id'])) {
@@ -192,6 +195,7 @@ class VoiceStateUpdate extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

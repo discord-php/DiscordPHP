@@ -56,6 +56,7 @@ class Reaction extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id', // internal
         'count',
@@ -74,6 +75,7 @@ class Reaction extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function isPartial(): bool
     {
         return $this->message === null;
@@ -82,6 +84,7 @@ class Reaction extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function fetch(): PromiseInterface
     {
         return $this->http->get(Endpoint::bind(Endpoint::CHANNEL_MESSAGE, $this->channel_id, $this->message_id))
@@ -317,6 +320,7 @@ class Reaction extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

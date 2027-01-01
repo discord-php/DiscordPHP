@@ -27,15 +27,15 @@ namespace Discord\OAuth2;
  *
  * @link https://docs.discord.com/developers/topics/oauth2#authorization-code-grant-access-token-response
  */
-final class AccessToken implements \JsonSerializable
+final readonly class AccessToken implements \JsonSerializable
 {
     /** Origin is local metadata, never inferred from a token response or its scopes. */
-    public const ORIGIN_UNKNOWN = 'unknown';
-    public const ORIGIN_OAUTH2 = 'oauth2';
-    public const ORIGIN_PROVISIONAL_BOT = 'provisional_bot';
-    public const ORIGIN_PROVISIONAL_EXTERNAL = 'provisional_external';
-    public const ORIGIN_PROVISIONAL_PUBLIC = 'provisional_public';
-    public const ORIGIN_CHILD = 'child';
+    public const string ORIGIN_UNKNOWN = 'unknown';
+    public const string ORIGIN_OAUTH2 = 'oauth2';
+    public const string ORIGIN_PROVISIONAL_BOT = 'provisional_bot';
+    public const string ORIGIN_PROVISIONAL_EXTERNAL = 'provisional_external';
+    public const string ORIGIN_PROVISIONAL_PUBLIC = 'provisional_public';
+    public const string ORIGIN_CHILD = 'child';
 
     /**
      * @param string      $access_token  The token itself.
@@ -47,13 +47,13 @@ final class AccessToken implements \JsonSerializable
      * @param string      $origin        Local issuance provenance; unknown preserves legacy refresh behavior.
      */
     public function __construct(
-        public readonly string $access_token,
-        public readonly string $token_type = 'Bearer',
-        public readonly ?string $refresh_token = null,
-        public readonly ?int $expires_at = null,
-        public readonly array $scopes = [],
-        public readonly ?string $id_token = null,
-        public readonly string $origin = self::ORIGIN_UNKNOWN,
+        public string $access_token,
+        public string $token_type = 'Bearer',
+        public ?string $refresh_token = null,
+        public ?int $expires_at = null,
+        public array $scopes = [],
+        public ?string $id_token = null,
+        public string $origin = self::ORIGIN_UNKNOWN,
     ) {
         if (! in_array($origin, [
             self::ORIGIN_UNKNOWN, self::ORIGIN_OAUTH2, self::ORIGIN_PROVISIONAL_BOT,
@@ -143,6 +143,7 @@ final class AccessToken implements \JsonSerializable
     }
 
     /** @return array<string, mixed> */
+    #[\Override]
     public function jsonSerialize(): array
     {
         return [

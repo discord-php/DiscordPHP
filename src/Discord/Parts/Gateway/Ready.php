@@ -40,6 +40,7 @@ class Ready extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'v',
         'user',

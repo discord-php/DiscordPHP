@@ -36,20 +36,16 @@ final class CommandRegistry
     protected array $aliases = [];
 
     /**
-     * Whether command names/aliases should be treated case-insensitively.
-     *
-     * @var bool
-     */
-    protected bool $caseInsensitive;
-
-    /**
      * Creates a command registry instance.
      *
      * @param bool $caseInsensitive Whether command names/aliases should be treated case-insensitively.
      */
-    public function __construct(bool $caseInsensitive = false)
-    {
-        $this->caseInsensitive = $caseInsensitive;
+    public function __construct(
+        /**
+         * Whether command names/aliases should be treated case-insensitively.
+         */
+        protected bool $caseInsensitive = false,
+    ) {
     }
 
     /**

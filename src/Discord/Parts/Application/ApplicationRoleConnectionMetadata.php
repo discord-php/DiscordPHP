@@ -36,25 +36,26 @@ use Discord\Parts\Part;
 class ApplicationRoleConnectionMetadata extends Part
 {
     /** The metadata value (integer) is less than or equal to the guild's configured value (integer). */
-    public const TYPE_INTEGER_LESS_THAN_OR_EQUAL = 1;
+    public const int TYPE_INTEGER_LESS_THAN_OR_EQUAL = 1;
     /** The metadata value (integer) is less than or equal to the guild's configured value (integer). */
-    public const TYPE_INTEGER_GREATER_THAN_OR_EQUAL = 2;
+    public const int TYPE_INTEGER_GREATER_THAN_OR_EQUAL = 2;
     /** The metadata value (integer) is equal to the guild's configured value (integer). */
-    public const TYPE_INTEGER_EQUAL = 3;
+    public const int TYPE_INTEGER_EQUAL = 3;
     /** The metadata value (integer) is not equal to the guild's configured value (integer). */
-    public const TYPE_INTEGER_NOT_EQUAL = 4;
+    public const int TYPE_INTEGER_NOT_EQUAL = 4;
     /** The metadata value (ISO8601 string) is less than or equal to the guild's configured value (integer; days before current date). */
-    public const TYPE_DATETIME_LESS_THAN_OR_EQUAL = 5;
+    public const int TYPE_DATETIME_LESS_THAN_OR_EQUAL = 5;
     /** The metadata value (ISO8601 string) is greater than or equal to the guild's configured value (integer; days before current date). */
-    public const TYPE_DATETIME_GREATER_THAN_OR_EQUAL = 6;
+    public const int TYPE_DATETIME_GREATER_THAN_OR_EQUAL = 6;
     /** The metadata value (integer) is equal to the guild's configured value (integer; 1). */
-    public const TYPE_BOOLEAN_EQUAL = 7;
+    public const int TYPE_BOOLEAN_EQUAL = 7;
     /** The metadata value (integer) is not equal to the guild's configured value (integer; 1). */
-    public const TYPE_BOOLEAN_NOT_EQUAL = 8;
+    public const int TYPE_BOOLEAN_NOT_EQUAL = 8;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'key',

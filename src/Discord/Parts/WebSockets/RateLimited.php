@@ -38,6 +38,7 @@ class RateLimited extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'opcode',
         'retry_after',

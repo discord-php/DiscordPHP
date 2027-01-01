@@ -41,6 +41,7 @@ class GuildCommandRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_APPLICATION_COMMANDS,
         'get' => Endpoint::GUILD_APPLICATION_COMMAND,
@@ -52,6 +53,7 @@ class GuildCommandRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Command::class;
 
     /**

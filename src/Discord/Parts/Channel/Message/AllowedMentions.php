@@ -33,11 +33,11 @@ use JsonSerializable;
 class AllowedMentions implements JsonSerializable
 {
     /** Controls role mentions. */
-    public const TYPE_ROLE = 'roles';
+    public const string TYPE_ROLE = 'roles';
     /** Controls user mentions. */
-    public const TYPE_USER = 'users';
+    public const string TYPE_USER = 'users';
     /** Controls @everyone and @here mentions. */
-    public const TYPE_EVERYONE = 'everyone';
+    public const string TYPE_EVERYONE = 'everyone';
 
     /**
      * An array of allowed mention types to parse from the content.
@@ -144,9 +144,7 @@ class AllowedMentions implements JsonSerializable
             }
         }
 
-        if (! isset($this->parse)) {
-            $this->parse = [];
-        }
+        $this->parse ??= [];
 
         foreach ($items as $item) {
             if (! in_array($item, $this->parse, true)) {
@@ -238,9 +236,7 @@ class AllowedMentions implements JsonSerializable
             $item = (string) $item;
         }
 
-        if (! isset($this->roles)) {
-            $this->roles = [];
-        }
+        $this->roles ??= [];
 
         foreach ($items as $item) {
             if (! in_array($item, $this->roles, true)) {
@@ -330,9 +326,7 @@ class AllowedMentions implements JsonSerializable
             $item = (string) $item;
         }
 
-        if (! isset($this->users)) {
-            $this->users = [];
-        }
+        $this->users ??= [];
 
         foreach ($items as $item) {
             if (! in_array($item, $this->users, true)) {
@@ -400,6 +394,7 @@ class AllowedMentions implements JsonSerializable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data = [];

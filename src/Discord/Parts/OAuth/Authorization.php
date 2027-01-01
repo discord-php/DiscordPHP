@@ -37,6 +37,7 @@ class Authorization extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'application',
         'scopes',

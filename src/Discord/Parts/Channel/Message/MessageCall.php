@@ -38,6 +38,7 @@ class MessageCall extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'participants',
         'ended_timestamp',

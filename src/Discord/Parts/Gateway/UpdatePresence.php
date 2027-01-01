@@ -34,6 +34,7 @@ class UpdatePresence extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'since',
         'activities',
@@ -53,7 +54,7 @@ class UpdatePresence extends Part
     public function setActivities(array $activities = []): self
     {
         $this->activities = [];
-        
+
         foreach ($activities as $activity) {
             $this->addActivity($activity);
         }
@@ -104,6 +105,7 @@ class UpdatePresence extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data = [

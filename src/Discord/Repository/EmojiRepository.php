@@ -39,6 +39,7 @@ class EmojiRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::APPLICATION_EMOJIS,
         'get' => Endpoint::APPLICATION_EMOJI,
@@ -50,6 +51,7 @@ class EmojiRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Emoji::class;
 
     /**
@@ -67,6 +69,7 @@ class EmojiRepository extends AbstractRepository
      *
      * @return PromiseInterface<static>
      */
+    #[\Override]
     protected function cacheFreshen($response): PromiseInterface
     {
         foreach ($response as $value) {

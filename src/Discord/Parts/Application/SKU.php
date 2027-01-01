@@ -36,24 +36,25 @@ use Discord\Repository\Monetization\SubscriptionRepository;
 class SKU extends Part
 {
     /** Durable one-time purchase. */
-    public const TYPE_DURABLE = 2;
+    public const int TYPE_DURABLE = 2;
     /** Consumable one-time purchase. */
-    public const TYPE_CONSUMABLE = 3;
+    public const int TYPE_CONSUMABLE = 3;
     /** Represents a recurring subscription. */
-    public const TYPE_SUBSCRIPTION = 5;
+    public const int TYPE_SUBSCRIPTION = 5;
     /** System-generated group for each SUBSCRIPTION SKU created. */
-    public const TYPE_SUBSCRIPTION_GROUP = 6;
+    public const int TYPE_SUBSCRIPTION_GROUP = 6;
 
     /** SKU is available for purchase. */
-    public const FLAG_AVAILABLE = 1 << 2;
+    public const int FLAG_AVAILABLE = 1 << 2;
     /** Recurring SKU that can be purchased by a user and applied to a single server. Grants access to every user in that server. */
-    public const FLAG_GUILD_SUBSCRIPTION = 1 << 7;
+    public const int FLAG_GUILD_SUBSCRIPTION = 1 << 7;
     /** Recurring SKU purchased by a user for themselves. Grants access to the purchasing user in every server. */
-    public const FLAG_USER_SUBSCRIPTION = 1 << 8;
+    public const int FLAG_USER_SUBSCRIPTION = 1 << 8;
 
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',
@@ -66,6 +67,7 @@ class SKU extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $repositories = [
         'subscriptions' => SubscriptionRepository::class,
     ];

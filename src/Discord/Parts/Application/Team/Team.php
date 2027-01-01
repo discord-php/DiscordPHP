@@ -37,6 +37,7 @@ class Team extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'icon',

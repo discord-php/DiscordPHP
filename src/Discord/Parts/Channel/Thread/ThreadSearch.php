@@ -33,6 +33,7 @@ use Discord\Parts\Channel\Thread\Member as ThreadMember;
 class ThreadSearch extends Part
 {
     /** @inheritDoc */
+    #[\Override]
     protected $fillable = [
         'threads',
         'members',

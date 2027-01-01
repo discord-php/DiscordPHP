@@ -32,6 +32,7 @@ class Resume extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'token',
         'session_id',

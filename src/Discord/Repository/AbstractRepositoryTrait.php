@@ -560,13 +560,7 @@ trait AbstractRepositoryTrait
      */
     public function has(...$keys): bool
     {
-        foreach ($keys as $key) {
-            if (! isset($this->items[$key]) || nowait($this->cache->has($key)) === false) {
-                return false;
-            }
-        }
-
-        return true;
+        return array_all($keys, fn ($key) => !(! isset($this->items[$key]) || nowait($this->cache->has($key)) === false));
     }
 
     /**
@@ -781,7 +775,7 @@ trait AbstractRepositoryTrait
     public function __get(string $key)
     {
         if (in_array($key, ['discrim', 'cache'])) {
-            return $this->$key;
+            return $this->{$key};
         }
     }
 

@@ -33,6 +33,7 @@ class GetGatewayBot extends GetGateway
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'url',
         'shards',

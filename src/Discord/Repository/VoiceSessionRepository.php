@@ -41,15 +41,18 @@ class VoiceSessionRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $discrim = 'guild_id';
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [];
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = VoiceSession::class;
 }

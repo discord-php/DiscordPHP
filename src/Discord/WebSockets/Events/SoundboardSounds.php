@@ -29,6 +29,7 @@ class SoundboardSounds extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var Guild|null */

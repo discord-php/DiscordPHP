@@ -37,11 +37,12 @@ use function Discord\poly_strlen;
 class PollCreateRequest extends Part
 {
     /** The, uhm, default layout type. */
-    public const LAYOUT_DEFAULT = 1;
+    public const int LAYOUT_DEFAULT = 1;
 
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected $fillable = [
         'question',
         'answers',

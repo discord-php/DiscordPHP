@@ -58,7 +58,7 @@ final class GatewayEventsTest extends DiscordTestCase
         $mock->sounds->pushItem($mock->getFactory()->part(Sound::class, ['sound_id' => '1', 'name' => 'quack', 'volume' => 1.0], true));
 
         /** @var VoiceChannelEffect */
-        $effect = (new VoiceChannelEffectSend($mock))->handle((object) [
+        $effect = new VoiceChannelEffectSend($mock)->handle((object) [
             'channel_id' => '20',
             'guild_id' => '10',
             'user_id' => '5',
@@ -134,7 +134,7 @@ final class GatewayEventsTest extends DiscordTestCase
             $mock = getMockDiscord();
             $mock->application = $mock->getFactory()->part(Application::class, ['id' => '7'], true);
 
-            promiseFromGenerator((new SubscriptionDelete($mock))->handle((object) ['id' => '90', 'user_id' => '5', 'sku_ids' => ['91'], 'status' => 2]))
+            promiseFromGenerator(new SubscriptionDelete($mock)->handle((object) ['id' => '90', 'user_id' => '5', 'sku_ids' => ['91'], 'status' => 2]))
                 ->then(function (Subscription $subscription) {
                     $this->assertSame('90', $subscription->id);
                     $this->assertFalse($subscription->created);

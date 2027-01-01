@@ -21,14 +21,14 @@ if (file_exists($envPath)) {
         if ($line === '' || $line[0] === '#') {
             continue;
         }
-        if (strpos($line, '=') === false) {
+        if (!str_contains($line, '=')) {
             continue;
         }
         [$key, $value] = explode('=', $line, 2);
         $key = trim($key);
         $value = trim($value);
         // strip surrounding quotes
-        if (strlen($value) > 1 && (($value[0] === '"' && substr($value, -1) === '"') || ($value[0] === "'" && substr($value, -1) === "'"))) {
+        if (strlen($value) > 1 && (($value[0] === '"' && str_ends_with($value, '"')) || ($value[0] === "'" && str_ends_with($value, "'")))) {
             $value = substr($value, 1, -1);
         }
         if ($key !== '' && getenv($key) === false) {

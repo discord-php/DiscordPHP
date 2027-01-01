@@ -38,6 +38,7 @@ class RoleRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_ROLES,
         'get' => Endpoint::GUILD_ROLE,
@@ -49,6 +50,7 @@ class RoleRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Role::class;
 
     /**

@@ -28,6 +28,7 @@ class GuildScheduledEventCreate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var ScheduledEvent */

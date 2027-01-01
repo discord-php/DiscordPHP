@@ -30,6 +30,7 @@ class ThreadUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $threadPart = $oldThread = null;
@@ -49,10 +50,8 @@ class ThreadUpdate extends Event
             }
         }
 
-        if ($threadPart === null) {
-            /** @var Thread */
-            $threadPart = $this->factory->part(ChannelBuilder::TYPES[$data->type] ?? Thread::class, (array) $data, true);
-        }
+        /** @var Thread */
+        $threadPart ??= $this->factory->part(ChannelBuilder::TYPES[$data->type] ?? Thread::class, (array) $data, true);
 
         if (isset($parent)) {
             $parent->threads->set($data->id, $threadPart);

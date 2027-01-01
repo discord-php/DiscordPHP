@@ -23,7 +23,6 @@ use Discord\Repository\Guild\EmojiRepository as GuildEmojiRepository;
 use React\Promise\PromiseInterface;
 use Stringable;
 use Discord\Parts\Guild\Role\Role;
-use Discord\Parts\Guild\Integration\Integration;
 
 use function React\Promise\reject;
 
@@ -57,6 +56,7 @@ class Emoji extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'name',
@@ -141,13 +141,14 @@ class Emoji extends Part implements Stringable
      *
      * @return string
      */
+    #[\Override]
     public function __toString(): string
     {
         if ($this->id) {
             return '<'.($this->animated ? 'a:' : ':')."{$this->name}:{$this->id}>";
         }
 
-        return $this->name;
+        return (string) $this->name;
     }
 
     /**
@@ -155,6 +156,7 @@ class Emoji extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/emoji#modify-guild-emoji-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return $this->makeOptionalAttributes([
@@ -172,6 +174,7 @@ class Emoji extends Part implements Stringable
      *
      * @return EmojiRepository|GuildEmojiRepository The repository.
      */
+    #[\Override]
     public function getRepository(): EmojiRepository|GuildEmojiRepository
     {
         if (isset($this->attributes['guild_id'])) {
@@ -195,6 +198,7 @@ class Emoji extends Part implements Stringable
      *
      * @throws NoPermissionsException Missing the permission Discord requires for this change.
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['guild_id'])) {
@@ -222,6 +226,7 @@ class Emoji extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

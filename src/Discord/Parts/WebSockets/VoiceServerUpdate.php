@@ -34,6 +34,7 @@ class VoiceServerUpdate extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'token',
         'guild_id',

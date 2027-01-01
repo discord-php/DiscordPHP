@@ -30,6 +30,7 @@ class MessageDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $messagePart = null;

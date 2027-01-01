@@ -34,6 +34,7 @@ class SessionDescription extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'video_codec',
         'secure_frames_version',
@@ -61,6 +62,7 @@ class SessionDescription extends Part
     /**
      * @return array
      */
+    #[\Override]
     public function __debugInfo(): array
     {
         $array = $this->jsonSerialize();

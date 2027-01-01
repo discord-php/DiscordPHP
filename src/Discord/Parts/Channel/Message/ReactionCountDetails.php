@@ -31,6 +31,7 @@ class ReactionCountDetails extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'burst',
         'normal',

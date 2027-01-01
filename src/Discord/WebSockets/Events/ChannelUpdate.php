@@ -32,6 +32,7 @@ class ChannelUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $oldChannel = $repository = null;

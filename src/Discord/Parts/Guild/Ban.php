@@ -40,6 +40,7 @@ class Ban extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'reason',
         'user',
@@ -58,15 +59,7 @@ class Ban extends Part
      */
     protected function getUserIdAttribute(): ?string
     {
-        if (isset($this->attributes['user_id'])) {
-            return $this->attributes['user_id'];
-        }
-
-        if (isset($this->attributes['user']->id)) {
-            return $this->attributes['user']->id;
-        }
-
-        return null;
+        return $this->attributes['user_id'] ?? $this->attributes['user']->id ?? null;
     }
 
     /**
@@ -102,6 +95,7 @@ class Ban extends Part
      *
      * @return BanRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): BanRepository|null
     {
         if (! isset($this->attributes['guild_id'])) {
@@ -117,6 +111,7 @@ class Ban extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['guild_id'])) {
@@ -137,6 +132,7 @@ class Ban extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

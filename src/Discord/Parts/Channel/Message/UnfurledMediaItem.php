@@ -37,11 +37,12 @@ use Discord\Parts\Part;
 class UnfurledMediaItem extends Part
 {
     /** This image is animated. */
-    public const FLAG_IS_ANIMATED = 1 << 0;
+    public const int FLAG_IS_ANIMATED = 1 << 0;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'url',
         'proxy_url',

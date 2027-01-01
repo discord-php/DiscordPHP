@@ -38,6 +38,7 @@ class WebhookMessageRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'get' => Endpoint::WEBHOOK_MESSAGE,
         'update' => Endpoint::WEBHOOK_MESSAGE,
@@ -47,5 +48,6 @@ class WebhookMessageRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Message::class;
 }

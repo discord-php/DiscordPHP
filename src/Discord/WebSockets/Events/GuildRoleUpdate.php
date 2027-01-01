@@ -28,6 +28,7 @@ class GuildRoleUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $role = (array) $data->role + ['guild_id' => $data->guild_id];
@@ -45,10 +46,8 @@ class GuildRoleUpdate extends Event
             }
         }
 
-        if ($rolePart === null) {
-            /** @var Role */
-            $rolePart = $this->factory->part(Role::class, $role, true);
-        }
+        /** @var Role */
+        $rolePart ??= $this->factory->part(Role::class, $role, true);
 
         $guild?->roles->set($data->role->id, $rolePart);
 

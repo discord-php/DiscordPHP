@@ -43,6 +43,7 @@ class Poll extends Part
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected $fillable = [
         'question',
         'expiry',
@@ -61,6 +62,7 @@ class Poll extends Part
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected $repositories = [
         'answers' => PollAnswerRepository::class,
     ];

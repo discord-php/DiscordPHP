@@ -29,11 +29,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 final class ThreadEditPermissionsTest extends DiscordTestCase
 {
-    private const GUILD = '10';
-    private const PARENT = '20';
-    private const THREAD = '30';
-    private const BOT = '500';
-    private const OTHER_USER = '42';
+    private const string GUILD = '10';
+    private const string PARENT = '20';
+    private const string THREAD = '30';
+    private const string BOT = '500';
+    private const string OTHER_USER = '42';
     private const MANAGE_THREADS = 1 << 34;
     private const SEND_MESSAGES_IN_THREADS = 1 << 38;
     private const VIEW_CHANNEL = 1 << 10;

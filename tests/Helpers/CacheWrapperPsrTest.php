@@ -125,12 +125,12 @@ class CacheWrapperPsrTest extends TestCase
         $class = User::class;
         $exception = new RuntimeException('decode failed');
         $cache = new class(getMockDiscord(), new CacheConfig($backend), $items, $class, [], $exception) extends CacheWrapper {
-            public function __construct($discord, $config, &$items, &$class, $vars, private RuntimeException $exception)
+            public function __construct($discord, $config, &$items, &$class, $vars, private readonly RuntimeException $exception)
             {
                 parent::__construct($discord, $config, $items, $class, $vars);
             }
 
-            public function unserializer($value)
+            public function unserializer($value): never
             {
                 throw $this->exception;
             }

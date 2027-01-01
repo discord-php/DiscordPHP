@@ -63,6 +63,7 @@ class PresenceUpdate extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'user',
         'guild_id',
@@ -74,6 +75,7 @@ class PresenceUpdate extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $visible = [
         'game',
 

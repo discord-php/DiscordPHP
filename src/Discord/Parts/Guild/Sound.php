@@ -49,6 +49,7 @@ class Sound extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'name',
         'sound_id',
@@ -107,6 +108,7 @@ class Sound extends Part implements Stringable
      *
      * @return string
      */
+    #[\Override]
     public function __toString(): string
     {
         return $this->name;
@@ -117,6 +119,7 @@ class Sound extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/soundboard#modify-guild-soundboard-sound
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return $this->makeOptionalAttributes([
@@ -136,6 +139,7 @@ class Sound extends Part implements Stringable
      *
      * @return SoundRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): SoundRepository|null
     {
         if (! isset($this->attributes['guild_id'])) {
@@ -151,6 +155,7 @@ class Sound extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['guild_id'])) {
@@ -181,6 +186,7 @@ class Sound extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

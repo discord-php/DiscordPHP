@@ -41,6 +41,7 @@ use Discord\Parts\Websockets\PresenceUpdate;
  */
 class GuildMembersChunkData extends Part
 {
+    #[\Override]
     protected $fillable = [
         'guild_id',
         'members',

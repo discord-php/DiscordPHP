@@ -36,6 +36,7 @@ use Discord\Parts\Part;
 class ChannelPinsUpdateData extends Part
 {
     /** @inheritDoc */
+    #[\Override]
     protected $fillable = [
         'guild_id',
         'channel_id',

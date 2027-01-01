@@ -27,6 +27,7 @@ class GuildUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $oldGuild = null;

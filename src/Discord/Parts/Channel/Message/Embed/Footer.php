@@ -32,6 +32,7 @@ class Footer extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'text',
         'icon_url',

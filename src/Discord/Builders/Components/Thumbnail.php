@@ -32,24 +32,26 @@ use function Discord\poly_strlen;
  */
 class Thumbnail extends Content implements Contracts\ComponentV2
 {
-    public const USAGE = ['Message'];
+    #[\Override]
+    public const array USAGE = ['Message'];
 
     /** Large on larger screens, medium on small screens (default). */
-    public const SIZE_LARGE_RESPONSIVE = 0;
+    public const int SIZE_LARGE_RESPONSIVE = 0;
     /** Large (85px). */
-    public const SIZE_LARGE = 1;
+    public const int SIZE_LARGE = 1;
     /** Medium on larger screens, small on small screens. */
-    public const SIZE_MEDIUM_RESPONSIVE = 2;
+    public const int SIZE_MEDIUM_RESPONSIVE = 2;
     /** Medium (60px). */
-    public const SIZE_MEDIUM = 3;
+    public const int SIZE_MEDIUM = 3;
     /** Small (40px). */
-    public const SIZE_SMALL = 4;
+    public const int SIZE_SMALL = 4;
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_THUMBNAIL;
 
     /**
@@ -214,6 +216,7 @@ class Thumbnail extends Content implements Contracts\ComponentV2
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

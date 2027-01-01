@@ -59,6 +59,7 @@ class AuditLog extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'application_commands',
         'webhooks',
@@ -189,7 +190,7 @@ class AuditLog extends Part
      */
     public function searchByType(int $action_type): ExCollectionInterface
     {
-        $types = array_values((new ReflectionClass(Entry::class))->getConstants());
+        $types = array_values(new ReflectionClass(Entry::class)->getConstants());
 
         if (! in_array($action_type, $types)) {
             throw new \InvalidArgumentException("The given action type `{$action_type}` is not valid.");

@@ -31,7 +31,7 @@ use Discord\Parts\Channel\Message\Container;
  */
 class EmbedComponents extends Embed
 {
-    public const TYPE = self::TYPE_COMPONENTS;
+    public const string TYPE = self::TYPE_COMPONENTS;
 
     /** @inheritDoc */
     public function __construct(Discord $discord, array $attributes = [], bool $created = false)

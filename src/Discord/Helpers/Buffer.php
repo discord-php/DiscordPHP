@@ -67,6 +67,7 @@ class Buffer extends EventEmitter implements WritableStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function write($data): bool
     {
         if ($this->closed) {
@@ -144,7 +145,7 @@ class Buffer extends EventEmitter implements WritableStreamInterface
                     throw new \RuntimeException('Error unpacking buffer.');
                 }
 
-                return reset($unpacked);
+                return array_first($unpacked);
             }
 
             return $d;
@@ -182,6 +183,7 @@ class Buffer extends EventEmitter implements WritableStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function isWritable()
     {
         return $this->closed;
@@ -190,6 +192,7 @@ class Buffer extends EventEmitter implements WritableStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function end($data = null): void
     {
         $this->write($data);
@@ -199,6 +202,7 @@ class Buffer extends EventEmitter implements WritableStreamInterface
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function close(): void
     {
         if ($this->closed) {

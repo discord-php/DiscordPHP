@@ -43,6 +43,7 @@ class MentionableSelect extends SelectMenu
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

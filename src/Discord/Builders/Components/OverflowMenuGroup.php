@@ -47,7 +47,7 @@ class OverflowMenuGroup extends Builder implements JsonSerializable
      */
     public static function new(?string $label = null): self
     {
-        return (new self())->setLabel($label);
+        return new self()->setLabel($label);
     }
 
     /**
@@ -57,6 +57,7 @@ class OverflowMenuGroup extends Builder implements JsonSerializable
      * @throws \InvalidArgumentException If the part is not a OverflowMenuGroupPart.
      * @return self
      */
+    #[\Override]
     public static function fromPart(Part $part): self
     {
         if (! $part instanceof OverflowMenuGroupPart) {
@@ -133,6 +134,7 @@ class OverflowMenuGroup extends Builder implements JsonSerializable
      * @throws \DomainException                                        If the group contains no actions.
      * @return array{components: list<MenuActionItem>, label?: string}
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         if ($this->components === []) {

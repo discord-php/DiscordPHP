@@ -41,6 +41,7 @@ class ThreadRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_THREADS_ACTIVE,
         'get' => Endpoint::THREAD,
@@ -52,11 +53,13 @@ class ThreadRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Thread::class;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected function cacheFreshen($response): PromiseInterface
     {
         foreach ($response->threads as $value) {

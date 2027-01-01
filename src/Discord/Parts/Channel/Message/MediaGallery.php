@@ -36,6 +36,7 @@ class MediaGallery extends Content
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

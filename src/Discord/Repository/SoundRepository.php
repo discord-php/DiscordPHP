@@ -38,11 +38,13 @@ class SoundRepository extends AbstractRepository
      *
      * @var string Discriminator.
      */
+    #[\Override]
     protected $discrim = 'sound_id';
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::SOUNDBOARD_DEFAULT_SOUNDS,
     ];
@@ -50,5 +52,6 @@ class SoundRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Sound::class;
 }

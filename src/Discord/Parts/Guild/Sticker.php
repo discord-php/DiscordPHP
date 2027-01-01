@@ -48,18 +48,19 @@ use function React\Promise\reject;
 class Sticker extends Part implements Stringable
 {
     /** An official sticker in a pack. */
-    public const TYPE_STANDARD = 1;
+    public const int TYPE_STANDARD = 1;
     /** A sticker uploaded to a guild for the guild's members. */
-    public const TYPE_GUILD = 2;
+    public const int TYPE_GUILD = 2;
 
-    public const FORMAT_TYPE_PNG = 1;
-    public const FORMAT_TYPE_APNG = 2;
-    public const FORMAT_TYPE_LOTTIE = 3;
-    public const FORMAT_TYPE_GIF = 4;
+    public const int FORMAT_TYPE_PNG = 1;
+    public const int FORMAT_TYPE_APNG = 2;
+    public const int FORMAT_TYPE_LOTTIE = 3;
+    public const int FORMAT_TYPE_GIF = 4;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'name',
@@ -77,6 +78,7 @@ class Sticker extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function isPartial(): bool
     {
         $partial = array_filter($this->attributes, fn ($var) => isset($var));
@@ -147,6 +149,7 @@ class Sticker extends Part implements Stringable
      *
      * @return string The URL to the sticker.
      */
+    #[\Override]
     public function __toString(): string
     {
         $format = 'png';
@@ -168,6 +171,7 @@ class Sticker extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/sticker#modify-guild-sticker-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return $this->makeOptionalAttributes([
@@ -186,6 +190,7 @@ class Sticker extends Part implements Stringable
      *
      * @return StickerRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): StickerRepository|null
     {
         if (! isset($this->attributes['guild_id'])) {
@@ -201,6 +206,7 @@ class Sticker extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['guild_id'])) {
@@ -226,6 +232,7 @@ class Sticker extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         if ($this->type === self::TYPE_GUILD) {

@@ -33,6 +33,7 @@ use Discord\WebSockets\Events\Data\GuildJoinRequestCreateData;
 class GuildJoinRequestCreate extends Event
 {
     /** @inheritDoc */
+    #[\Override]
     public function handle($data)
     {
         /** @var GuildJoinRequestCreateData $data */

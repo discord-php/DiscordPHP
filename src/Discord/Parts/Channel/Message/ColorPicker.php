@@ -33,6 +33,7 @@ class ColorPicker extends Interactive
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

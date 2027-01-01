@@ -28,6 +28,7 @@ class IntegrationCreate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var Integration */

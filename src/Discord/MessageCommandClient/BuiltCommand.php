@@ -27,19 +27,16 @@ final class BuiltCommand
     public Command $command;
 
     /**
-     * Resolved options for the command.
-     *
-     * @var array<string,mixed>
-     */
-    public array $options;
-
-    /**
      * @param Command             $command The registered application command.
      * @param array<string,mixed> $options The resolved option values for the invocation.
      */
-    public function __construct(Command $command, array $options)
-    {
+    public function __construct(
+        Command $command,
+        /**
+         * Resolved options for the command.
+         */
+        public array $options,
+    ) {
         $this->command = $command;
-        $this->options = $options;
     }
 }

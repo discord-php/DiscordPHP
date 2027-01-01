@@ -37,6 +37,7 @@ class StringSelect extends SelectMenu
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_STRING_SELECT;
 
     /**
@@ -44,6 +45,7 @@ class StringSelect extends SelectMenu
      *
      * @var Option[]
      */
+    #[\Override]
     protected $options = [];
 
     /**
@@ -117,6 +119,7 @@ class StringSelect extends SelectMenu
      *
      * @return array
      */
+    #[\Override]
     public function getOptions(): array
     {
         return $this->options;

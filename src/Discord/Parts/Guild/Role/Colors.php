@@ -38,6 +38,7 @@ class Colors extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'primary_color',
         'secondary_color',

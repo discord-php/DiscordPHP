@@ -53,6 +53,7 @@ class MessageReaction extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'user_id',
         'channel_id',
@@ -65,6 +66,7 @@ class MessageReaction extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function isPartial(): bool
     {
         return $this->user === null ||
@@ -75,6 +77,7 @@ class MessageReaction extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function fetch(): PromiseInterface
     {
         $promise = resolve(null);

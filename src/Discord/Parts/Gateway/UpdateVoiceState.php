@@ -33,6 +33,7 @@ class UpdateVoiceState extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'guild_id',
         'channel_id',
@@ -43,6 +44,7 @@ class UpdateVoiceState extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data = [

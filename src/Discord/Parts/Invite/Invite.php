@@ -72,19 +72,20 @@ use function React\Promise\reject;
  */
 class Invite extends Part implements Stringable
 {
-    public const TYPE_GUILD = 0;
-    public const TYPE_GROUP_DM = 1;
-    public const TYPE_FRIEND = 2;
+    public const int TYPE_GUILD = 0;
+    public const int TYPE_GROUP_DM = 1;
+    public const int TYPE_FRIEND = 2;
 
-    public const TARGET_TYPE_STREAM = 1;
-    public const TARGET_TYPE_EMBEDDED_APPLICATION = 2;
+    public const int TARGET_TYPE_STREAM = 1;
+    public const int TARGET_TYPE_EMBEDDED_APPLICATION = 2;
 
     /** This invite is a guest invite for a voice channel. */
-    public const FLAG_IS_GUEST_INVITE = 1 << 0;
+    public const int FLAG_IS_GUEST_INVITE = 1 << 0;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'code',
@@ -149,15 +150,7 @@ class Invite extends Part implements Stringable
      */
     protected function getGuildIdAttribute(): ?string
     {
-        if (isset($this->attributes['guild_id'])) {
-            return $this->attributes['guild_id'];
-        }
-
-        if (isset($this->attributes['guild']->id)) {
-            return $this->attributes['guild']->id;
-        }
-
-        return null;
+        return $this->attributes['guild_id'] ?? $this->attributes['guild']->id ?? null;
     }
 
     /**
@@ -193,15 +186,7 @@ class Invite extends Part implements Stringable
      */
     protected function getChannelIdAttribute(): ?string
     {
-        if (isset($this->attributes['channel_id'])) {
-            return $this->attributes['channel_id'];
-        }
-
-        if (isset($this->attributes['channel']->id)) {
-            return $this->attributes['channel']->id;
-        }
-
-        return null;
+        return $this->attributes['channel_id'] ?? $this->attributes['channel']->id ?? null;
     }
 
     /**
@@ -595,6 +580,7 @@ class Invite extends Part implements Stringable
      *
      * @return InviteRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): InviteRepository|null
     {
         if (! isset($this->attributes['channel_id'])) {
@@ -610,12 +596,13 @@ class Invite extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (! $this->guild_id) {
             return parent::save($reason);
         }
-        
+
         if (isset($this->attributes['channel_id'])) {
             /** @var Channel $channel */
             $channel = $this->channel ?? $this->factory->part(Channel::class, ['id' => $this->attributes['channel_id']], true);
@@ -634,6 +621,7 @@ class Invite extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [
@@ -642,6 +630,7 @@ class Invite extends Part implements Stringable
     }
 
     /** @return string The \`discord.gg/<code>\` short URL. */
+    #[\Override]
     public function __toString(): string
     {
         return 'discord.gg/'.$this->code;

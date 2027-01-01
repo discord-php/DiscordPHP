@@ -33,6 +33,7 @@ class Flags extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'user_id',
         'flags',

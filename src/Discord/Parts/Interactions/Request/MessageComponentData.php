@@ -29,6 +29,7 @@ namespace Discord\Parts\Interactions\Request;
  */
 class MessageComponentData extends InteractionData
 {
+    #[\Override]
     protected $fillable = [
         'id',
         'custom_id',

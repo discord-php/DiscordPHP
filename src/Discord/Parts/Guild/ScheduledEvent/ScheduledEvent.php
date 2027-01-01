@@ -62,20 +62,21 @@ use function React\Promise\reject;
 class ScheduledEvent extends Part
 {
     /** The scheduled event is only accessible to guild members. */
-    public const PRIVACY_LEVEL_GUILD_ONLY = 2;
+    public const int PRIVACY_LEVEL_GUILD_ONLY = 2;
 
-    public const ENTITY_TYPE_STAGE_INSTANCE = 1;
-    public const ENTITY_TYPE_VOICE = 2;
-    public const ENTITY_TYPE_EXTERNAL = 3;
+    public const int ENTITY_TYPE_STAGE_INSTANCE = 1;
+    public const int ENTITY_TYPE_VOICE = 2;
+    public const int ENTITY_TYPE_EXTERNAL = 3;
 
-    public const STATUS_SCHEDULED = 1;
-    public const STATUS_ACTIVE = 2;
-    public const STATUS_COMPLETED = 3;
-    public const STATUS_CANCELED = 4;
+    public const int STATUS_SCHEDULED = 1;
+    public const int STATUS_ACTIVE = 2;
+    public const int STATUS_COMPLETED = 3;
+    public const int STATUS_CANCELED = 4;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'guild_id',
@@ -491,6 +492,7 @@ class ScheduledEvent extends Part
      *
      * @link https://docs.discord.com/developers/resources/guild-scheduled-event#create-guild-scheduled-event-json-params
      */
+    #[\Override]
     public function getCreatableAttributes(): array
     {
         return [
@@ -511,6 +513,7 @@ class ScheduledEvent extends Part
      *
      * @link https://docs.discord.com/developers/resources/guild-scheduled-event#modify-guild-scheduled-event-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         $attr = [
@@ -547,6 +550,7 @@ class ScheduledEvent extends Part
      *
      * @return ScheduledEventRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): ScheduledEventRepository|null
     {
         if (! isset($this->attributes['guild_id'])) {
@@ -562,6 +566,7 @@ class ScheduledEvent extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['guild_id'])) {
@@ -590,6 +595,7 @@ class ScheduledEvent extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

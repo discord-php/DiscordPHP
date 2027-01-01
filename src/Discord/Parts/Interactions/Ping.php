@@ -33,6 +33,7 @@ class Ping extends Interaction
     /**
      * Returns the data associated with the interaction: a ping has none.
      */
+    #[\Override]
     protected function getDataAttribute(): ?InteractionData
     {
         return null;

@@ -24,7 +24,7 @@ final class WindowsPipeProcess
     private $process = null;
     private ?TimerInterface $poll = null;
 
-    public function __construct(private LoopInterface $loop, private string $node, private array $environment, private \Closure $onExit)
+    public function __construct(private readonly LoopInterface $loop, private readonly string $node, private array $environment, private readonly \Closure $onExit)
     {
     }
 

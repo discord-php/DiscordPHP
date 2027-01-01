@@ -33,6 +33,7 @@ use Discord\Parts\Part;
  */
 class InviteDeleteData extends Part
 {
+    #[\Override]
     protected $fillable = [
         'channel_id',
         'guild_id',

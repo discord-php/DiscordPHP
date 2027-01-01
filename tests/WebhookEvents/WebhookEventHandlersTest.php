@@ -48,7 +48,7 @@ final class WebhookEventHandlersTest extends DiscordTestCase
         $mock = getMockDiscord();
 
         /** @var ApplicationAuthorizedPart $authorized */
-        $authorized = (new ApplicationAuthorized($mock))->handle($this->decode([
+        $authorized = new ApplicationAuthorized($mock)->handle($this->decode([
             'integration_type' => 1,
             'scopes' => ['applications.commands'],
             'user' => $this->user('5', 'player'),
@@ -104,7 +104,7 @@ final class WebhookEventHandlersTest extends DiscordTestCase
             [$mock, $driver] = $this->client();
 
             /** @var GameDirectMessage $message */
-            $message = (new GameDirectMessageCreate($mock))->handle($this->decode([
+            $message = new GameDirectMessageCreate($mock)->handle($this->decode([
                 'id' => '9',
                 'type' => 0,
                 'content' => 'get in friend',
@@ -138,7 +138,7 @@ final class WebhookEventHandlersTest extends DiscordTestCase
     {
         [$mock] = $this->client();
 
-        $message = (new GameDirectMessageUpdate($mock))->handle($this->decode([
+        $message = new GameDirectMessageUpdate($mock)->handle($this->decode([
             'id' => '9',
             'content' => 'almost ready to queue?',
             'channel_id' => '6',
@@ -191,12 +191,12 @@ final class WebhookEventHandlersTest extends DiscordTestCase
             $calls = [
                 'startThread' => fn () => $message->startThread('thread'),
                 'reply' => fn () => $message->reply('hi'),
-                'crosspost' => fn () => $message->crosspost(),
+                'crosspost' => $message->crosspost(...),
                 'delayedReply' => fn () => $message->delayedReply('hi', 10),
                 'delayedDelete' => fn () => $message->delayedDelete(10),
                 'react' => fn () => $message->react('👍'),
                 'deleteReaction' => fn () => $message->deleteReaction(ChannelMessage::REACT_DELETE_ALL),
-                'deleteAllReactions' => fn () => $message->deleteAllReactions(),
+                'deleteAllReactions' => $message->deleteAllReactions(...),
                 'deleteOwnReaction' => fn () => $message->deleteOwnReaction('👍'),
                 'deleteUserReaction' => fn () => $message->deleteUserReaction('👍', '6'),
                 'deleteEmojiReactions' => fn () => $message->deleteEmojiReactions('👍'),
@@ -205,7 +205,7 @@ final class WebhookEventHandlersTest extends DiscordTestCase
                 'createReactionCollector' => fn () => $message->createReactionCollector(static fn () => true),
                 'addEmbed' => fn () => $message->addEmbed(new Embed($mock)),
                 'save' => fn () => $message->save(),
-                'fetch' => fn () => $message->fetch(),
+                'fetch' => $message->fetch(...),
             ];
 
             $rejected = [];

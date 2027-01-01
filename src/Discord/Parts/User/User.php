@@ -25,7 +25,6 @@ use Discord\Parts\Part;
 use Discord\Repository\UserRepository;
 use React\Promise\PromiseInterface;
 use Stringable;
-use Discord\Parts\Guild\Member\Member;
 
 use function React\Promise\resolve;
 
@@ -67,68 +66,76 @@ use function React\Promise\resolve;
 class User extends Part implements Stringable
 {
     /** Discord Employee. */
-    public const FLAG_STAFF = (1 << 0);
+    public const int FLAG_STAFF = (1 << 0);
     /** @deprecated 10.36.32 use `User::FLAG_STAFF` */
-    public const FLAG_DISCORD_EMPLOYEE = self::FLAG_STAFF;
+    #[\Deprecated(message: 'use `User::FLAG_STAFF`', since: '10.36.32')]
+    public const int FLAG_DISCORD_EMPLOYEE = self::FLAG_STAFF;
     /** Partnered Server Owner. */
-    public const FLAG_PARTNER = (1 << 1);
+    public const int FLAG_PARTNER = (1 << 1);
     /** @deprecated 10.36.32 use `User::FLAG_PARTNER` */
-    public const FLAG_DISCORD_PARTNER = self::FLAG_PARTNER;
+    #[\Deprecated(message: 'use `User::FLAG_PARTNER`', since: '10.36.32')]
+    public const int FLAG_DISCORD_PARTNER = self::FLAG_PARTNER;
     /** HypeSquad Events Member. */
-    public const FLAG_HYPESQUAD = (1 << 2);
+    public const int FLAG_HYPESQUAD = (1 << 2);
     /** @deprecated 10.36.32 use `User::FLAG_HYPESQUAD` */
-    public const FLAG_HYPESQUAD_EVENTS = (1 << 2);
+    #[\Deprecated(message: 'use `User::FLAG_HYPESQUAD`', since: '10.36.32')]
+    public const int FLAG_HYPESQUAD_EVENTS = (1 << 2);
     /** Bug Hunter Level 1. */
-    public const FLAG_BUG_HUNTER_LEVEL_1 = (1 << 3);
+    public const int FLAG_BUG_HUNTER_LEVEL_1 = (1 << 3);
     /** House Bravery Member. */
-    public const HYPESQUAD_ONLINE_HOUSE_1 = (1 << 6);
+    public const int HYPESQUAD_ONLINE_HOUSE_1 = (1 << 6);
     /** House Bravery Member. */
-    public const FLAG_HOUSE_BRAVERY = self::HYPESQUAD_ONLINE_HOUSE_1;
+    public const int FLAG_HOUSE_BRAVERY = self::HYPESQUAD_ONLINE_HOUSE_1;
     /** House Brilliance Member. */
-    public const FLAG_HYPESQUAD_ONLINE_HOUSE_2 = (1 << 7);
+    public const int FLAG_HYPESQUAD_ONLINE_HOUSE_2 = (1 << 7);
     /** House Brilliance Member. */
-    public const FLAG_HOUSE_BRILLIANCE = self::FLAG_HYPESQUAD_ONLINE_HOUSE_2;
+    public const int FLAG_HOUSE_BRILLIANCE = self::FLAG_HYPESQUAD_ONLINE_HOUSE_2;
     /** House Balance Member. */
-    public const FLAG_HYPESQUAD_ONLINE_HOUSE_3 = (1 << 8);
+    public const int FLAG_HYPESQUAD_ONLINE_HOUSE_3 = (1 << 8);
     /** House Balance Member. */
-    public const FLAG_HOUSE_BALANCE = self::FLAG_HYPESQUAD_ONLINE_HOUSE_3;
+    public const int FLAG_HOUSE_BALANCE = self::FLAG_HYPESQUAD_ONLINE_HOUSE_3;
     /** Early Nitro Supporter. */
-    public const FLAG_PREMIUM_EARLY_SUPPORTER = (1 << 9);
+    public const int FLAG_PREMIUM_EARLY_SUPPORTER = (1 << 9);
     /** @deprecated 10.36.32 use `User::FLAG_PREMIUM_EARLY_SUPPORTER` */
-    public const FLAG_EARLY_SUPPORTER = (1 << 9);
+    #[\Deprecated(message: 'use `User::FLAG_PREMIUM_EARLY_SUPPORTER`', since: '10.36.32')]
+    public const int FLAG_EARLY_SUPPORTER = (1 << 9);
     /** User is a team. */
-    public const FLAG_TEAM_PSEUDO_USER = (1 << 10);
+    public const int FLAG_TEAM_PSEUDO_USER = (1 << 10);
     /** @deprecated 10.36.32 use `User::FLAG_TEAM_PSEUDO_USER` */
-    public const FLAG_TEAM_USER = (1 << 10);
+    #[\Deprecated(message: 'use `User::FLAG_TEAM_PSEUDO_USER`', since: '10.36.32')]
+    public const int FLAG_TEAM_USER = (1 << 10);
     /** Undocumented. */
-    public const FLAG_SYSTEM = (1 << 12);
+    public const int FLAG_SYSTEM = (1 << 12);
     /** Bug Hunter Level 2. */
-    public const FLAG_BUG_HUNTER_LEVEL_2 = (1 << 14);
+    public const int FLAG_BUG_HUNTER_LEVEL_2 = (1 << 14);
     /** Verified Bot. */
-    public const FLAG_VERIFIED_BOT = (1 << 16);
+    public const int FLAG_VERIFIED_BOT = (1 << 16);
     /** Early Verified Bot Developer. */
-    public const FLAG_VERIFIED_DEVELOPER = (1 << 17);
+    public const int FLAG_VERIFIED_DEVELOPER = (1 << 17);
     /** @deprecated 10.36.32 use `User::FLAG_VERIFIED_DEVELOPER` */
-    public const FLAG_VERIFIED_BOT_DEVELOPER = self::FLAG_VERIFIED_DEVELOPER;
+    #[\Deprecated(message: 'use `User::FLAG_VERIFIED_DEVELOPER`', since: '10.36.32')]
+    public const int FLAG_VERIFIED_BOT_DEVELOPER = self::FLAG_VERIFIED_DEVELOPER;
     /** Moderator Programs Alumni. */
-    public const FLAG_CERTIFIED_MODERATOR = (1 << 18);
+    public const int FLAG_CERTIFIED_MODERATOR = (1 << 18);
     /** @deprecated 10.36.32 use `User::FLAG_CERTIFIED_MODERATOR` */
-    public const FLAG_DISCORD_CERTIFIED_MODERATOR = self::FLAG_CERTIFIED_MODERATOR;
+    #[\Deprecated(message: 'use `User::FLAG_CERTIFIED_MODERATOR`', since: '10.36.32')]
+    public const int FLAG_DISCORD_CERTIFIED_MODERATOR = self::FLAG_CERTIFIED_MODERATOR;
     /** Bot uses only HTTP interactions and is shown in the online member list. */
-    public const FLAG_BOT_HTTP_INTERACTIONS = (1 << 19);
+    public const int FLAG_BOT_HTTP_INTERACTIONS = (1 << 19);
     /** Undocumented. */
-    public const FLAG_SUSPECTED_SPAM = (1 << 20); // Not documented
+    public const int FLAG_SUSPECTED_SPAM = (1 << 20); // Not documented
     /** User is an Active Developer. */
-    public const FLAG_ACTIVE_DEVELOPER = (1 << 22);
+    public const int FLAG_ACTIVE_DEVELOPER = (1 << 22);
 
-    public const PREMIUM_NONE = 0;
-    public const PREMIUM_NITRO_CLASSIC = 1;
-    public const PREMIUM_NITRO = 2;
-    public const PREMIUM_NITRO_BASIC = 3;
+    public const int PREMIUM_NONE = 0;
+    public const int PREMIUM_NITRO_CLASSIC = 1;
+    public const int PREMIUM_NITRO = 2;
+    public const int PREMIUM_NITRO_BASIC = 3;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'username',
@@ -241,7 +248,7 @@ class User extends Part implements Stringable
             if (! in_array($format, $allowed)) {
                 $format = 'webp';
             }
-        } elseif (strpos($this->attributes['avatar'], 'a_') === 0) {
+        } elseif (str_starts_with($this->attributes['avatar'], 'a_')) {
             $format = 'gif';
         } else {
             $format = 'webp';
@@ -251,7 +258,7 @@ class User extends Part implements Stringable
         $size = clamp($size, 16, 4096);
         $size = 2 ** (int) round(log($size, 2));
 
-        $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['avatar'], 'a_') === 0) ? '&animated=true' : '';
+        $animated = (in_array($format, ['webp', 'avif'], true) && str_starts_with($this->attributes['avatar'], 'a_')) ? '&animated=true' : '';
 
         return "https://cdn.discordapp.com/avatars/{$this->id}/{$this->attributes['avatar']}.{$format}?size={$size}{$animated}";
     }
@@ -287,13 +294,13 @@ class User extends Part implements Stringable
             if (! in_array($format, $allowed)) {
                 $format = 'png';
             }
-        } elseif (strpos($this->attributes['banner'], 'a_') === 0) {
+        } elseif (str_starts_with($this->attributes['banner'], 'a_')) {
             $format = 'gif';
         } else {
             $format = 'png';
         }
 
-        $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['banner'], 'a_') === 0) ? '&animated=true' : '';
+        $animated = (in_array($format, ['webp', 'avif'], true) && str_starts_with($this->attributes['banner'], 'a_')) ? '&animated=true' : '';
 
         return "https://cdn.discordapp.com/banners/{$this->id}/{$this->attributes['banner']}.{$format}?size={$size}{$animated}";
     }
@@ -400,6 +407,7 @@ class User extends Part implements Stringable
      *
      * @return UserRepository The repository.
      */
+    #[\Override]
     public function getRepository(): UserRepository
     {
         return $this->discord->users;
@@ -408,6 +416,7 @@ class User extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if ($this->id === $this->discord->id) {
@@ -422,7 +431,7 @@ class User extends Part implements Stringable
                 $data['banner'] = $this->banner_hash;
             }
 
-            return $this->discord->users->modifyCurrentUser($data, $reason)->then(function ($user) {
+            return $this->discord->users->modifyCurrentUser($data)->then(function ($user) {
                 $this->fill((array) $user);
 
                 return $this;
@@ -435,6 +444,7 @@ class User extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [
@@ -447,6 +457,7 @@ class User extends Part implements Stringable
      *
      * @return string A formatted mention.
      */
+    #[\Override]
     public function __toString(): string
     {
         return "<@{$this->id}>";

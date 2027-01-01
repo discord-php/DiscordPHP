@@ -37,11 +37,12 @@ use Discord\Parts\Part;
 class Video extends Part
 {
     /** This video is a Clip from a stream. */
-    public const FLAG_IS_CLIP = Attachment::FLAG_IS_CLIP;
+    public const int FLAG_IS_CLIP = Attachment::FLAG_IS_CLIP;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'url',
         'proxy_url',

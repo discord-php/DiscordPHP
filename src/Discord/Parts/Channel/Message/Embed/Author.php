@@ -33,6 +33,7 @@ class Author extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'name',
         'url',

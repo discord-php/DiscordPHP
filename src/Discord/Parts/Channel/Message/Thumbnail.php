@@ -35,6 +35,7 @@ class Thumbnail extends Content
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

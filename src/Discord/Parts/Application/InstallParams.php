@@ -31,6 +31,7 @@ class InstallParams extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'scopes',
         'permissions',

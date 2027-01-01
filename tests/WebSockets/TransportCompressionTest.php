@@ -27,9 +27,9 @@ final class TransportCompressionTest extends DiscordTestCase
     public function testEveryConnectionStartsWithFreshDecompressors(): void
     {
         $client = getMockDiscord();
-        $set = static fn (string $name, $value) => (new ReflectionProperty(Discord::class, $name))->setValue($client, $value);
-        $get = static fn (string $name) => (new ReflectionProperty(Discord::class, $name))->getValue($client);
-        $connect = static fn () => (new ReflectionMethod(Discord::class, 'buildParams'))->invoke($client, new Deferred(), 'wss://gateway.discord.gg');
+        $set = static fn (string $name, $value) => new ReflectionProperty(Discord::class, $name)->setValue($client, $value);
+        $get = static fn (string $name) => new ReflectionProperty(Discord::class, $name)->getValue($client);
+        $connect = static fn () => new ReflectionMethod(Discord::class, 'buildParams')->invoke($client, new Deferred(), 'wss://gateway.discord.gg');
 
         // Left over from the previous connection.
         $set('zstdDecompressor', new stdClass());
@@ -74,7 +74,7 @@ final class TransportCompressionTest extends DiscordTestCase
                 $this->seen[] = $data;
             }
         };
-        (new ReflectionProperty(Discord::class, 'zstdDecompressor'))->setValue($client, zstd_uncompress_init());
+        new ReflectionProperty(Discord::class, 'zstdDecompressor')->setValue($client, zstd_uncompress_init());
 
         $payloads = [
             json_encode(['op' => 10, 'd' => ['heartbeat_interval' => 41250]]),

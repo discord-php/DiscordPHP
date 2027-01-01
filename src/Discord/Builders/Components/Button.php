@@ -44,26 +44,28 @@ use function Discord\poly_strlen;
  */
 class Button extends Interactive
 {
-    public const USAGE = ['Message'];
+    #[\Override]
+    public const array USAGE = ['Message'];
 
     /** The most important or recommended action in a group of options. */
-    public const STYLE_PRIMARY = 1;
+    public const int STYLE_PRIMARY = 1;
     /** Alternative or supporting actions. */
-    public const STYLE_SECONDARY = 2;
+    public const int STYLE_SECONDARY = 2;
     /**	Positive confirmation or completion actions. */
-    public const STYLE_SUCCESS = 3;
+    public const int STYLE_SUCCESS = 3;
     /** An action with irreversible consequences. */
-    public const STYLE_DANGER = 4;
+    public const int STYLE_DANGER = 4;
     /** Navigates to a URL. */
-    public const STYLE_LINK = 5;
+    public const int STYLE_LINK = 5;
     /** Purchase. */
-    public const STYLE_PREMIUM = 6;
+    public const int STYLE_PREMIUM = 6;
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_BUTTON;
 
     /**
@@ -178,9 +180,7 @@ class Button extends Interactive
     {
         $button = new self(self::STYLE_PRIMARY);
 
-        if (! isset($custom_id)) {
-            $custom_id = self::generateUuid();
-        }
+        $custom_id ??= self::generateUuid();
 
         return $button->setCustomId($custom_id);
     }
@@ -196,9 +196,7 @@ class Button extends Interactive
     {
         $button = new self(self::STYLE_SECONDARY);
 
-        if (! isset($custom_id)) {
-            $custom_id = self::generateUuid();
-        }
+        $custom_id ??= self::generateUuid();
 
         return $button->setCustomId($custom_id);
     }
@@ -214,9 +212,7 @@ class Button extends Interactive
     {
         $button = new self(self::STYLE_SUCCESS);
 
-        if (! isset($custom_id)) {
-            $custom_id = self::generateUuid();
-        }
+        $custom_id ??= self::generateUuid();
 
         return $button->setCustomId($custom_id);
     }
@@ -232,9 +228,7 @@ class Button extends Interactive
     {
         $button = new self(self::STYLE_DANGER);
 
-        if (! isset($custom_id)) {
-            $custom_id = self::generateUuid();
-        }
+        $custom_id ??= self::generateUuid();
 
         return $button->setCustomId($custom_id);
     }
@@ -381,6 +375,7 @@ class Button extends Interactive
      *
      * @return self
      */
+    #[\Override]
     public function setCustomId(?string $custom_id): self
     {
         if ($this->style === Button::STYLE_LINK || $this->style === Button::STYLE_PREMIUM) {
@@ -484,9 +479,7 @@ class Button extends Interactive
             throw new \LogicException('You cannot add a listener to a link or premium button.');
         }
 
-        if (! isset($this->custom_id)) {
-            $this->custom_id = self::generateUuid();
-        }
+        $this->custom_id ??= self::generateUuid();
 
         // Remove any existing listener
         if ($this->listener) {
@@ -621,6 +614,7 @@ class Button extends Interactive
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [
@@ -676,7 +670,7 @@ class Button extends Interactive
     public function __debugInfo(): array
     {
         $vars = get_object_vars($this);
-        $vars['class'] = $this::class;
+        $vars['class'] = static::class;
         unset($vars['discord']);
         if (isset($vars['listener'])) {
             $vars['listener'] = 'object(Closure)';

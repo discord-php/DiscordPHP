@@ -183,6 +183,7 @@ class GroupOption extends Component
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

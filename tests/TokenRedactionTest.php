@@ -30,7 +30,7 @@ use Psr\Log\NullLogger;
  */
 final class TokenRedactionTest extends TestCase
 {
-    private const TOKEN = 'redaction-test-token-value';
+    private const string TOKEN = 'redaction-test-token-value';
 
     public static function sensitiveParameters(): array
     {
@@ -63,7 +63,7 @@ final class TokenRedactionTest extends TestCase
     #[DataProvider('sensitiveParameters')]
     public function testTokenBearingParametersAreSensitive(string $class, string $method, string $parameter)
     {
-        foreach ((new ReflectionMethod($class, $method))->getParameters() as $param) {
+        foreach (new ReflectionMethod($class, $method)->getParameters() as $param) {
             if ($param->getName() === $parameter) {
                 $this->assertNotEmpty($param->getAttributes(SensitiveParameter::class), "$class::$method(\$$parameter)");
 
@@ -112,8 +112,8 @@ final class TokenRedactionTest extends TestCase
 
     public function testAGivenNameserverSkipsTheSystemDnsLookup()
     {
-        $discord = (new ReflectionClass(Discord::class))->newInstanceWithoutConstructor();
-        $options = (new ReflectionMethod(Discord::class, 'resolveOptions'))->invoke($discord, [
+        $discord = new ReflectionClass(Discord::class)->newInstanceWithoutConstructor();
+        $options = new ReflectionMethod(Discord::class, 'resolveOptions')->invoke($discord, [
             'token' => self::TOKEN,
             'logger' => new NullLogger(),
             'socket_options' => ['dns' => '1.1.1.1'],

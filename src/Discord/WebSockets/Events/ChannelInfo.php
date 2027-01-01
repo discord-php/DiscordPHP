@@ -29,6 +29,7 @@ class ChannelInfo extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $channels = [];

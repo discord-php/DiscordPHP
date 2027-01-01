@@ -33,6 +33,7 @@ use Discord\WebSockets\Events\Data\GuildJoinRequestDeleteData;
 class GuildJoinRequestDelete extends Event
 {
     /** @inheritDoc */
+    #[\Override]
     public function handle($data)
     {
         /** @var GuildJoinRequestDeleteData */

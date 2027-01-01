@@ -35,6 +35,7 @@ class Speaking extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'user_id',
         'ssrc',
@@ -85,6 +86,7 @@ class Speaking extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $body = [

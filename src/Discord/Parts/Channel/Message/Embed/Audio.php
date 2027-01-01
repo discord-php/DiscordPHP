@@ -31,6 +31,7 @@ use Discord\Parts\Part;
 class Audio extends Part
 {
     /** @inheritDoc */
+    #[\Override]
     protected $fillable = [
         'url',
         'proxy_url',
@@ -39,6 +40,7 @@ class Audio extends Part
     ];
 
     /** @inheritDoc */
+    #[\Override]
     public function jsonSerialize(): array
     {
         return $this->getRawAttributes();

@@ -35,6 +35,7 @@ class TriggerMetadata extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'keyword_filter',
         'regex_patterns',

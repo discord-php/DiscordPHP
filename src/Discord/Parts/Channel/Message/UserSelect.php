@@ -45,6 +45,7 @@ class UserSelect extends SelectMenu
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

@@ -32,11 +32,13 @@ class RadioGroup extends Group
     /**
      * @inheritDoc
      */
-    public const USAGE = ['Modal'];
+    #[\Override]
+    public const array USAGE = ['Modal'];
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_RADIO_GROUP;
 
     /**
@@ -50,7 +52,7 @@ class RadioGroup extends Group
     {
         $this->setCustomId($custom_id ?? self::generateUuid());
     }
-    
+
     /**
      * Creates a new radio group component.
      *
@@ -66,6 +68,7 @@ class RadioGroup extends Group
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

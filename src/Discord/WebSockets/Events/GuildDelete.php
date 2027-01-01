@@ -26,6 +26,7 @@ class GuildDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         return yield $this->discord->guilds->cachePull($data->id, $data)->then(fn ($guildPart) => [$guildPart, $data->unavailable ?? false]);

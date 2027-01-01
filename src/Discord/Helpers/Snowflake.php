@@ -41,7 +41,7 @@ class Snowflake implements Stringable
     use DynamicPropertyMutatorTrait;
 
     /** Discord Epoch (2015-01-01T00:00:00Z), in milliseconds since the Unix Epoch. */
-    public const DISCORD_EPOCH = 1420070400000;
+    public const int DISCORD_EPOCH = 1420070400000;
 
     /** The snowflake ID as a numeric string. */
     protected string $id;
@@ -199,6 +199,7 @@ class Snowflake implements Stringable
     /**
      * @return string The snowflake ID.
      */
+    #[\Override]
     public function __toString(): string
     {
         return $this->id;

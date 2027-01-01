@@ -28,6 +28,7 @@ class GuildScheduledEventUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $scheduledEventPart = $oldScheduledEvent = null;
@@ -44,10 +45,8 @@ class GuildScheduledEventUpdate extends Event
             }
         }
 
-        if ($scheduledEventPart === null) {
-            /** @var ScheduledEvent */
-            $scheduledEventPart = $this->factory->part(ScheduledEvent::class, (array) $data, true);
-        }
+        /** @var ScheduledEvent */
+        $scheduledEventPart ??= $this->factory->part(ScheduledEvent::class, (array) $data, true);
 
         $guild?->guild_scheduled_events->set($data->id, $scheduledEventPart);
 

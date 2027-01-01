@@ -43,14 +43,15 @@ use Discord\Parts\Part;
  */
 class PrimaryProfileData extends Part
 {
-    public const STRING_FIELDS = ['season', 'rank_name', 'highest_rank', 'featured_played_character'];
-    public const MEDIA_FIELDS = ['rank_image', 'highest_rank_image', 'featured_played_character_image'];
-    public const INTEGER_FIELDS = [
+    public const array STRING_FIELDS = ['season', 'rank_name', 'highest_rank', 'featured_played_character'];
+    public const array MEDIA_FIELDS = ['rank_image', 'highest_rank_image', 'featured_played_character_image'];
+    public const array INTEGER_FIELDS = [
         'total_wins', 'current_period_wins', 'total_games', 'current_period_games',
         'total_kills', 'current_period_kills', 'total_assists', 'current_period_assists',
         'total_deaths', 'current_period_deaths',
     ];
 
+    #[\Override]
     protected $fillable = [
         'season', 'rank_name', 'rank_image', 'highest_rank', 'highest_rank_image',
         'featured_played_character', 'featured_played_character_image', 'playtime_hours',
@@ -90,6 +91,7 @@ class PrimaryProfileData extends Part
     }
 
     /** @inheritDoc */
+    #[\Override]
     public function jsonSerialize(): array
     {
         return $this->getRawAttributes();

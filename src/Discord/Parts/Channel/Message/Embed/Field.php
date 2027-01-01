@@ -32,6 +32,7 @@ class Field extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'name',
         'value',

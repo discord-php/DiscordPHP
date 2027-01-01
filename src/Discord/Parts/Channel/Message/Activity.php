@@ -28,14 +28,15 @@ use Discord\Parts\Part;
  */
 class Activity extends Part
 {
-    public const TYPE_JOIN = 1;
-    public const TYPE_SPECTATE = 2;
-    public const TYPE_LISTEN = 3;
-    public const TYPE_JOIN_REQUEST = 5;
-    public const TYPE_STREAM_REQUEST = 6;
+    public const int TYPE_JOIN = 1;
+    public const int TYPE_SPECTATE = 2;
+    public const int TYPE_LISTEN = 3;
+    public const int TYPE_JOIN_REQUEST = 5;
+    public const int TYPE_STREAM_REQUEST = 6;
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'party_id',

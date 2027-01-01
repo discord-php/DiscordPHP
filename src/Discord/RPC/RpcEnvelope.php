@@ -25,7 +25,7 @@ final class RpcEnvelope
     {
         try {
             $object = json_decode($payload, false, 64, JSON_THROW_ON_ERROR);
-        } catch (\JsonException $error) {
+        } catch (\JsonException) {
             throw new ProtocolException('Invalid IPC JSON.');
         }
         if (! $object instanceof \stdClass) {

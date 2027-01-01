@@ -29,7 +29,7 @@ require_once __DIR__.'/OpenApiAutoCodePatcher.php';
  * Only a newly added, unformatted scalar property in a mapped stable response schema can be added to a
  * Part's docblock and `$fillable` list. Anything less certain is reported as skipped for a human to implement.
  */
-final class OpenApiAutoCode
+final readonly class OpenApiAutoCode
 {
     private OpenApiAutoCodeMapper $mapper;
 

@@ -40,6 +40,7 @@ class GlobalCommandRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GLOBAL_APPLICATION_COMMANDS,
         'get' => Endpoint::GLOBAL_APPLICATION_COMMAND,
@@ -51,6 +52,7 @@ class GlobalCommandRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Command::class;
 
     /**

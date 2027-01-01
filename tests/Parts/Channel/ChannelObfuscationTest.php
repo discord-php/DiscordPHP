@@ -31,8 +31,8 @@ use function Discord\promiseFromGenerator;
  */
 final class ChannelObfuscationTest extends DiscordTestCase
 {
-    private const GUILD = '10';
-    private const BOT = '500';
+    private const string GUILD = '10';
+    private const string BOT = '500';
     private const VIEW_CHANNEL = 1 << 10;
     private const SEND_MESSAGES = 1 << 11;
     private const MANAGE_GUILD_EXPRESSIONS = 1 << 30;
@@ -97,7 +97,7 @@ final class ChannelObfuscationTest extends DiscordTestCase
             // The payload Discord sends leaves out the topic and rate limit entirely.
             $hidden = $this->obfuscated('100') + ['guild_id' => self::GUILD];
 
-            promiseFromGenerator((new ChannelUpdate($mock))->handle((object) $hidden))
+            promiseFromGenerator(new ChannelUpdate($mock)->handle((object) $hidden))
                 ->then(function (array $updated) use ($mock, $channel, $full) {
                     [$new, $old] = $updated;
                     $this->assertSame($channel, $new, 'the cached channel object is updated in place');
@@ -108,12 +108,12 @@ final class ChannelObfuscationTest extends DiscordTestCase
                     $this->assertSame(4, $new->position);
                     $this->assertSame('90', $new->parent_id);
                     $this->assertSame(self::GUILD, $new->guild_id);
-                    $this->assertSame([self::GUILD], array_map('strval', $new->overwrites->keys()), 'only the placeholder overwrite is left');
+                    $this->assertSame([self::GUILD], array_map(strval(...), $new->overwrites->keys()), 'only the placeholder overwrite is left');
 
                     $this->assertFalse($old->isObfuscated());
                     $this->assertSame('Moderation notes', $old->topic, 'the listener still gets the channel as it was');
 
-                    return promiseFromGenerator((new ChannelUpdate($mock))->handle((object) $full));
+                    return promiseFromGenerator(new ChannelUpdate($mock)->handle((object) $full));
                 })
                 ->then(function (array $updated) use ($channel) {
                     [$new, $old] = $updated;

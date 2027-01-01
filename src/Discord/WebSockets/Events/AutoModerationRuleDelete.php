@@ -28,6 +28,7 @@ class AutoModerationRuleDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $rulePart = null;

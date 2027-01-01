@@ -89,7 +89,7 @@ final class AccessTokenTest extends DiscordTestCase
         // Within the leeway: treated as expired, so a request made now does not race it.
         $this->assertTrue($token->isExpired(60, 950));
         $this->assertTrue($token->isExpired(60, 1000));
-        $this->assertFalse((new AccessToken('abc'))->isExpired(), 'a token with no known expiry never expires');
+        $this->assertFalse(new AccessToken('abc')->isExpired(), 'a token with no known expiry never expires');
     }
 
     public function testATokenSurvivesStorage(): void

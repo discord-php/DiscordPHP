@@ -55,26 +55,18 @@ class Factory
      * @deprecated 10.37.4 Use `Factory::part()` or `Factory::repository()`
      */
     #[\NoDiscard('Returns the constructed instance; use or return it.')]
+    #[\Deprecated(message: 'Use `Factory::part()` or `Factory::repository()`', since: '10.37.4')]
     public function create(string $class, $data = [], bool $created = false)
     {
         if (! is_array($data)) {
             $data = (array) $data;
         }
 
-        switch (true) {
-            case is_subclass_of($class, Part::class):
-            case strpos($class, 'Discord\\Parts') !== false:
-                $object = $this->part($class, $data, $created);
-                break;
-
-            case is_subclass_of($class, AbstractRepository::class):
-            case strpos($class, 'Discord\\Repository') !== false:
-                $object = $this->repository($class, $data);
-                break;
-
-            default:
-                throw new \Exception('The class '.$class.' is not a Part or a Repository.');
-        }
+        $object = match (true) {
+            is_subclass_of($class, Part::class), str_contains($class, 'Discord\\Parts') => $this->part($class, $data, $created),
+            is_subclass_of($class, AbstractRepository::class), str_contains($class, 'Discord\\Repository') => $this->repository($class, $data),
+            default => throw new \Exception('The class '.$class.' is not a Part or a Repository.'),
+        };
 
         return $object;
     }

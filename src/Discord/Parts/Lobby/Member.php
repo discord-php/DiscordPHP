@@ -31,11 +31,12 @@ use Discord\Parts\Part;
 class Member extends Part
 {
     /** User can link a text channel to a lobby. */
-    public const FLAG_CAN_LINK_LOBBY = 1 << 0;
+    public const int FLAG_CAN_LINK_LOBBY = 1 << 0;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'metadata',

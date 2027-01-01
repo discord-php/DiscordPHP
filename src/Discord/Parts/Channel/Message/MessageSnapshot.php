@@ -32,6 +32,7 @@ class MessageSnapshot extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'message',
     ];

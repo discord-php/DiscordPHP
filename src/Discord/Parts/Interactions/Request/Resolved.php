@@ -55,6 +55,7 @@ class Resolved extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'users',
         'members',
@@ -70,6 +71,7 @@ class Resolved extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $hidden = ['guild_id'];
 
     /**
@@ -154,9 +156,7 @@ class Resolved extends Part
                 $rolePart = $guild->roles->get('id', $snowflake);
             }
 
-            if (! isset($rolePart)) {
-                $rolePart = $this->factory->part(Role::class, (array) $role + ['guild_id' => $this->guild_id], true);
-            }
+            $rolePart ??= $this->factory->part(Role::class, (array) $role + ['guild_id' => $this->guild_id], true);
 
             $collection->pushItem($rolePart);
         }
@@ -191,9 +191,7 @@ class Resolved extends Part
                 $channelPart = $guild->channels->get('id', $snowflake);
             }
 
-            if (! isset($channelPart)) {
-                $channelPart = $this->factory->part(ChannelBuilder::TYPES[$channel->type] ?? Channel::class, (array) $channel + ['guild_id' => $this->guild_id], true);
-            }
+            $channelPart ??= $this->factory->part(ChannelBuilder::TYPES[$channel->type] ?? Channel::class, (array) $channel + ['guild_id' => $this->guild_id], true);
 
             $collection->pushItem($channelPart);
         }

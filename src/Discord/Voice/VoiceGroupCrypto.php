@@ -39,7 +39,7 @@ class VoiceGroupCrypto implements VoiceGroupCryptoInterface
      *
      * @var string[] The supported transport encryption modes.
      */
-    public const SUPPORTED_MODES = [
+    public const array SUPPORTED_MODES = [
         'aead_aes256_gcm_rtpsize',
         'aead_xchacha20_poly1305_rtpsize',
     ];

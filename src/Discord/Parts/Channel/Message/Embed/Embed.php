@@ -50,7 +50,7 @@ use function Discord\poly_strlen;
  */
 class Embed extends Part
 {
-    public const TYPES = [
+    public const array TYPES = [
         0 => Embed::class, // Fallback for unknown types
         self::TYPE_RICH => EmbedRich::class,
         self::TYPE_IMAGE => EmbedImage::class,
@@ -64,37 +64,38 @@ class Embed extends Part
     ];
 
     /** Generic embed rendered from embed attributes. */
-    public const TYPE_RICH = 'rich';
+    public const string TYPE_RICH = 'rich';
     /** Image embed. */
-    public const TYPE_IMAGE = 'image';
+    public const string TYPE_IMAGE = 'image';
     /** Video embed. */
-    public const TYPE_VIDEO = 'video';
+    public const string TYPE_VIDEO = 'video';
     /** Direct audio link preview rendered with an inline player. */
-    public const TYPE_AUDIO = 'audio';
+    public const string TYPE_AUDIO = 'audio';
     /** Animated gif image embed rendered as a video embed. */
-    public const TYPE_GIFV = 'gifv';
+    public const string TYPE_GIFV = 'gifv';
     /** Article embed. */
-    public const TYPE_ARTICLE = 'article';
+    public const string TYPE_ARTICLE = 'article';
     /** Link embed. */
-    public const TYPE_LINK = 'link';
+    public const string TYPE_LINK = 'link';
     /** Poll result embed. */
-    public const TYPE_POLL_RESULT = 'poll_result';
+    public const string TYPE_POLL_RESULT = 'poll_result';
     /** Display-only website link preview, not an outbound message embed. */
-    public const TYPE_COMPONENTS = 'components';
+    public const string TYPE_COMPONENTS = 'components';
 
     /** This embed is a reply to an activity card and is no longer displayed. */
-    public const FLAG_IS_CONTENT_INVENTORY_ENTRY = 1 << 5;
+    public const int FLAG_IS_CONTENT_INVENTORY_ENTRY = 1 << 5;
 
     /** Discord flagged this media as explicit. */
-    public const FLAG_CONTAINS_EXPLICIT_CONTENT = 1 << 4;
+    public const int FLAG_CONTAINS_EXPLICIT_CONTENT = 1 << 4;
     /** Discord flagged this media as gore. */
-    public const FLAG_CONTAINS_GORE_CONTENT = 1 << 6;
+    public const int FLAG_CONTAINS_GORE_CONTENT = 1 << 6;
     /** Discord flagged this media as self-harm. */
-    public const FLAG_CONTAINS_SELF_HARM_CONTENT = 1 << 7;
+    public const int FLAG_CONTAINS_SELF_HARM_CONTENT = 1 << 7;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'title',
         'type',
@@ -227,7 +228,7 @@ class Embed extends Part
      */
     protected function setColorAttribute($color): void
     {
-        $this->attributes['color'] = $this->resolveColor($color);
+        $this->attributes['color'] = static::resolveColor($color);
     }
 
     /**
@@ -263,7 +264,7 @@ class Embed extends Part
      */
     protected function setTypeAttribute($type): void
     {
-        if (! in_array($type, $this->getEmbedTypes())) {
+        if (! in_array($type, self::getEmbedTypes())) {
             throw new \InvalidArgumentException('Given type "'.$type.'" is not a valid embed type.');
         }
 
@@ -317,6 +318,7 @@ class Embed extends Part
      *
      * @return self
      */
+    #[\Deprecated(message: 'Type `rich` will always be used in API.', since: '10.0.0')]
     public function setType(string $type): self
     {
         $this->type = $type;

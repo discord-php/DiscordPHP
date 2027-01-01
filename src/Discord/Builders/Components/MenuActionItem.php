@@ -44,12 +44,13 @@ class MenuActionItem extends Interactive
     use OverflowMenuTextLimits;
 
     /** An ordinary menu action. */
-    public const STYLE_DEFAULT = 1;
+    public const int STYLE_DEFAULT = 1;
     /** A potentially destructive menu action. */
-    public const STYLE_DANGER = 2;
+    public const int STYLE_DANGER = 2;
     /** Opens a URL rather than running an action callback. */
-    public const STYLE_LINK = 3;
+    public const int STYLE_LINK = 3;
 
+    #[\Override]
     protected $type = ComponentObject::TYPE_MENU_ACTION_ITEM;
 
     protected ?string $label = null;
@@ -70,7 +71,7 @@ class MenuActionItem extends Interactive
      */
     public static function new(string $label, int $style = self::STYLE_DEFAULT): self
     {
-        return (new self())->setLabel($label)->setStyle($style);
+        return new self()->setLabel($label)->setStyle($style);
     }
 
     /**
@@ -80,6 +81,7 @@ class MenuActionItem extends Interactive
      * @throws \InvalidArgumentException If a string does not represent an integer.
      * @return self
      */
+    #[\Override]
     protected function setId(int|string|null $id = null): self
     {
         if (is_string($id) && filter_var($id, FILTER_VALIDATE_INT) === false) {
@@ -92,6 +94,7 @@ class MenuActionItem extends Interactive
     }
 
     /** @return int|null The numeric component ID, independent of custom_id. */
+    #[\Override]
     protected function getId(): ?int
     {
         return $this->id;
@@ -104,6 +107,7 @@ class MenuActionItem extends Interactive
      * @throws \LengthException          If the identifier exceeds 100 characters.
      * @return self
      */
+    #[\Override]
     public function setCustomId(?string $custom_id): self
     {
         if ($custom_id === '') {
@@ -144,6 +148,7 @@ class MenuActionItem extends Interactive
      * @throws \InvalidArgumentException If the part is not a MenuActionItemPart.
      * @return self
      */
+    #[\Override]
     public static function fromPart(Part $part): self
     {
         if (! $part instanceof MenuActionItemPart) {
@@ -305,6 +310,7 @@ class MenuActionItem extends Interactive
      * @throws \DomainException                                                                                                                                                                                     If the label is missing or required or disallowed fields do not match the selected style.
      * @return array{type: int, label: string, style: int, id?: int, custom_id?: string, disabled?: bool, description?: string, url?: string, emoji?: array{id?: string|null, name?: string|null, animated?: bool}}
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         if ($this->label === null) {

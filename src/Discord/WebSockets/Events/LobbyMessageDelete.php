@@ -33,6 +33,7 @@ class LobbyMessageDelete extends Event
      *
      * @return Message The deleted message, with only its `id` and `lobby_id`.
      */
+    #[\Override]
     public function handle($data)
     {
         return $this->factory->part(Message::class, (array) $data, false);

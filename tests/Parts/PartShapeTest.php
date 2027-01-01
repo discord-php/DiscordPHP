@@ -262,9 +262,9 @@ final class PartShapeTest extends DiscordTestCase
         }
 
         if ($value instanceof CollectionInterface && ($first = $value->first()) !== null) {
-            return get_class($value).'<'.get_class($first).'>';
+            return $value::class.'<'.$first::class.'>';
         }
 
-        return get_class($value);
+        return $value::class;
     }
 }

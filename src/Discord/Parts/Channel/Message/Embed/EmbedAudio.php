@@ -16,5 +16,5 @@ namespace Discord\Parts\Channel\Message\Embed;
 
 class EmbedAudio extends Embed
 {
-    public const TYPE = self::TYPE_AUDIO;
+    public const string TYPE = self::TYPE_AUDIO;
 }

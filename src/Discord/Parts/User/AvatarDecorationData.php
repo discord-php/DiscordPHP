@@ -29,6 +29,7 @@ class AvatarDecorationData extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'asset',
         'sku_id',

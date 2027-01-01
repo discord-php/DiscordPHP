@@ -34,7 +34,7 @@ final class OAuthFlow
     private bool $settled = false;
     private float $deadline = 0.0;
 
-    public function __construct(private IpcClient $client, private LoopInterface $loop, private string $clientId)
+    public function __construct(private readonly IpcClient $client, private readonly LoopInterface $loop, private readonly string $clientId)
     {
     }
 
@@ -84,7 +84,7 @@ final class OAuthFlow
         }
         try {
             $operation = $exchange->exchange($code, $this->clientId, $redirectUri);
-        } catch (\Throwable $error) {
+        } catch (\Throwable) {
             $this->finish(null, new \RuntimeException('RPC OAuth exchange failed.'));
 
             return;
@@ -92,7 +92,7 @@ final class OAuthFlow
         $this->observe($operation, fn ($token) => $this->authenticate($token), fn () => $this->finish(null, new \RuntimeException('RPC OAuth exchange failed.')));
     }
 
-    private function authenticate($token): void
+    private function authenticate(#[\SensitiveParameter] $token): void
     {
         if ($this->expired()) {
             return;

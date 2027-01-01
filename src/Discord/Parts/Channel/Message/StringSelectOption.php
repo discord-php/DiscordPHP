@@ -35,6 +35,7 @@ class StringSelectOption extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'label',
         'value',

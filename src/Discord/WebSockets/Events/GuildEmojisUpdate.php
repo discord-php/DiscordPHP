@@ -29,6 +29,7 @@ class GuildEmojisUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var ExCollectionInterface<Emoji> $oldEmojis */

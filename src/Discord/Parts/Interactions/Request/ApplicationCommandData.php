@@ -35,6 +35,7 @@ use Discord\Helpers\ExCollectionInterface;
  */
 class ApplicationCommandData extends InteractionData
 {
+    #[\Override]
     protected $fillable = [
         'id',
         'name',

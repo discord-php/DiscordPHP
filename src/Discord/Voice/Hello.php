@@ -31,6 +31,7 @@ class Hello extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'v',
         'heartbeat_interval',

@@ -166,6 +166,7 @@ trait ChannelTrait
      *
      * @deprecated 10.0.0 Use `Channel::isTextBased()`
      */
+    #[\Deprecated(message: 'Use `Channel::isTextBased()`', since: '10.0.0')]
     public function allowText()
     {
         return $this->isTextBased();
@@ -178,6 +179,7 @@ trait ChannelTrait
      *
      * @deprecated 10.0.0 Use `Channel::isVoiceBased()`
      */
+    #[\Deprecated(message: 'Use `Channel::isVoiceBased()`', since: '10.0.0')]
     public function allowVoice()
     {
         return $this->isVoiceBased();
@@ -190,6 +192,7 @@ trait ChannelTrait
      *
      * @deprecated 10.0.0 Use `Channel::canInvite()`
      */
+    #[\Deprecated(message: 'Use `Channel::canInvite()`', since: '10.0.0')]
     public function allowInvite()
     {
         return $this->canInvite();
@@ -628,6 +631,7 @@ trait ChannelTrait
      *
      * @return PromiseInterface<Message>
      */
+    #[\Deprecated(message: 'Use `Channel::sendMessage` with `MessageBuilder::addEmbed()`', since: '10.0.0')]
     public function sendEmbed(Embed $embed): PromiseInterface
     {
         return $this->sendMessage(MessageBuilder::new()
@@ -648,6 +652,7 @@ trait ChannelTrait
      *
      * @return PromiseInterface<Message>
      */
+    #[\Deprecated(message: 'Use `Channel::sendMessage` to send files.', since: '7.0.0')]
     public function sendFile(string $filepath, ?string $filename = null, ?string $content = null, bool $tts = false): PromiseInterface
     {
         $builder = MessageBuilder::new()

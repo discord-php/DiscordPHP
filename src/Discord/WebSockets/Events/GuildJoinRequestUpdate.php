@@ -33,6 +33,7 @@ use Discord\Parts\Guild\JoinRequest\GuildJoinRequest;
 class GuildJoinRequestUpdate extends Event
 {
     /** @inheritDoc */
+    #[\Override]
     public function handle($data)
     {
         /** @var GuildJoinRequestUpdateData */

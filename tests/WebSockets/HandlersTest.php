@@ -33,7 +33,7 @@ final class HandlersTest extends DiscordTestCase
     /**
      * Event classes left out of the registry on purpose. Registering one means taking it off this list.
      */
-    private const UNREGISTERED = [
+    private const array UNREGISTERED = [
         // Discord has not documented GAME_SERVER_UPDATE or GAME_SERVER_DELETE, and both classes are marked TBD.
         'GameServerDelete',
         'GameServerUpdate',
@@ -41,8 +41,8 @@ final class HandlersTest extends DiscordTestCase
 
     public function testEveryEventClassIsRegistered()
     {
-        $registered = array_column((new Handlers())->getHandlers(), 'class');
-        $folder = dirname((new ReflectionClass(Event::class))->getFileName()).'/Events';
+        $registered = array_column(new Handlers()->getHandlers(), 'class');
+        $folder = dirname(new ReflectionClass(Event::class)->getFileName()).'/Events';
 
         foreach (glob($folder.'/*.php') as $file) {
             $name = basename($file, '.php');
@@ -84,12 +84,12 @@ final class HandlersTest extends DiscordTestCase
 
             $payload = ['guild_id' => '10', 'event_id' => '20', 'event_exception_id' => '30', 'is_canceled' => false];
 
-            promiseFromGenerator((new GuildScheduledEventExceptionCreate($mock))->handle((object) $payload))
+            promiseFromGenerator(new GuildScheduledEventExceptionCreate($mock)->handle((object) $payload))
                 ->then(function (ScheduledEventException $created) use ($mock, $event, $payload) {
                     $this->assertSame('30', $created->event_exception_id);
                     $this->assertSame(['30'], $this->exceptionIds($event), 'the new exception is kept on its event');
 
-                    return promiseFromGenerator((new GuildScheduledEventExceptionUpdate($mock))->handle((object) (['is_canceled' => true] + $payload)));
+                    return promiseFromGenerator(new GuildScheduledEventExceptionUpdate($mock)->handle((object) (['is_canceled' => true] + $payload)));
                 })
                 ->then(function (array $updated) use ($mock, $event, $payload) {
                     [$new, $old] = $updated;
@@ -97,7 +97,7 @@ final class HandlersTest extends DiscordTestCase
                     $this->assertFalse($old->is_canceled, 'the listener also gets the exception as it was');
                     $this->assertSame(['30'], $this->exceptionIds($event), 'an update replaces the exception rather than adding one');
 
-                    return promiseFromGenerator((new GuildScheduledEventExceptionDelete($mock))->handle((object) $payload));
+                    return promiseFromGenerator(new GuildScheduledEventExceptionDelete($mock)->handle((object) $payload));
                 })
                 ->then(function (ScheduledEventException $deleted) use ($event) {
                     $this->assertSame('30', $deleted->event_exception_id);

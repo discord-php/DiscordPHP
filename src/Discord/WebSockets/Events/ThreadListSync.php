@@ -31,6 +31,7 @@ class ThreadListSync extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var ExCollectionInterface<Thread> $threadParts */

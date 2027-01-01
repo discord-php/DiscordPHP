@@ -30,6 +30,7 @@ class GuildScheduledEventUserAdd extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var ScheduledEventUserData */

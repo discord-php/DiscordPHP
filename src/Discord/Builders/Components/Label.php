@@ -33,13 +33,15 @@ use function Discord\poly_strlen;
  */
 class Label extends Layout
 {
-    public const USAGE = ['Modal'];
+    #[\Override]
+    public const array USAGE = ['Modal'];
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_LABEL;
 
     /**
@@ -155,6 +157,7 @@ class Label extends Layout
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data = [

@@ -75,6 +75,7 @@ class MessageCommandClient extends Discord
      *
      * @return array Resolved options used by the client.
      */
+    #[\Override]
     protected function resolveOptions(#[\SensitiveParameter] array $options = []): array
     {
         $messageDefined = [
@@ -230,7 +231,7 @@ class MessageCommandClient extends Discord
         $this->options['name'] = str_replace('<UsernamePlaceholder>', $this->username, $this->options['name']);
 
         foreach ($this->options['prefixes'] as $key => $prefix) {
-            if (strpos($prefix, '@mention') !== false) {
+            if (str_contains($prefix, '@mention')) {
                 $this->options['prefixes'][] = str_replace('@mention', "<@{$this->user->id}>", $prefix);
                 $this->options['prefixes'][] = str_replace('@mention', "<@!{$this->user->id}>", $prefix);
                 unset($this->options['prefixes'][$key]);
@@ -496,7 +497,7 @@ class MessageCommandClient extends Discord
 
             $required = $ref->getNumberOfRequiredParameters();
             $isVariadic = $ref->isVariadic();
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             // If reflection fails for any reason (including TypeError for
             // invokable objects on older reflection paths), fall back to a
             // safe default that preserves previous behavior.

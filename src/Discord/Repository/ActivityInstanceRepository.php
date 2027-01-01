@@ -30,11 +30,13 @@ class ActivityInstanceRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $discrim = 'instance_id';
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'get' => Endpoint::APPLICATION_ACTIVITY_INSTANCE,
     ];
@@ -42,6 +44,7 @@ class ActivityInstanceRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = ActivityInstance::class;
 
     /**

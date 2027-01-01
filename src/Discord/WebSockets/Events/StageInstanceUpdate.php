@@ -29,6 +29,7 @@ class StageInstanceUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $stageInstancePart = $oldStageInstance = null;
@@ -48,10 +49,8 @@ class StageInstanceUpdate extends Event
             }
         }
 
-        if ($stageInstancePart === null) {
-            /** @var StageInstance */
-            $stageInstancePart = $this->factory->part(StageInstance::class, (array) $data, true);
-        }
+        /** @var StageInstance */
+        $stageInstancePart ??= $this->factory->part(StageInstance::class, (array) $data, true);
 
         if (isset($channel)) {
             $channel->stage_instances->set($data->id, $stageInstancePart);

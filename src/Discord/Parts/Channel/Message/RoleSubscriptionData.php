@@ -33,6 +33,7 @@ class RoleSubscriptionData extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'role_subscription_listing_id',
         'tier_name',

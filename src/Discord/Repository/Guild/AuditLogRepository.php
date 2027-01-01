@@ -40,11 +40,13 @@ class AuditLogRepository extends AbstractRepository
      *
      * @var string Discriminator.
      */
+    #[\Override]
     protected $discrim = ''; // None, there can only be one
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::AUDIT_LOG,
     ];
@@ -52,6 +54,7 @@ class AuditLogRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = AuditLog::class;
 
     /**
@@ -59,6 +62,7 @@ class AuditLogRepository extends AbstractRepository
      *
      * @return PromiseInterface<static>
      */
+    #[\Override]
     protected function cacheFreshen($response): PromiseInterface
     {
         return $this->cache->set('', $this->factory->part($this->class, array_merge($this->vars, (array) $response), true))->then(fn ($success) => $this);

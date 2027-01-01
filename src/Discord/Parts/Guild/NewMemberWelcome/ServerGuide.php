@@ -43,6 +43,7 @@ class ServerGuide extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'guild_id',
         'enabled',

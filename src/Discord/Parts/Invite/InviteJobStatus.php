@@ -34,17 +34,18 @@ use Discord\Parts\Part;
 class InviteJobStatus extends Part
 {
     /** The default value. */
-    public const UNSPECIFIED = 0;
+    public const int UNSPECIFIED = 0;
     /** The job is still being processed. */
-    public const PROCESSING = 1;
+    public const int PROCESSING = 1;
     /** The job has been completed successfully. */
-    public const COMPLETED = 2;
+    public const int COMPLETED = 2;
     /** The job has failed, see `error_message` field for more details. */
-    public const FAILED = 3;
+    public const int FAILED = 3;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'status',
         'total_users',

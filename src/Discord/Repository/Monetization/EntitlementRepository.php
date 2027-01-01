@@ -38,6 +38,7 @@ class EntitlementRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::APPLICATION_ENTITLEMENTS,
         'get' => Endpoint::APPLICATION_ENTITLEMENT,
@@ -48,6 +49,7 @@ class EntitlementRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Entitlement::class;
 
     /**

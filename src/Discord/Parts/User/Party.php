@@ -31,6 +31,7 @@ class Party extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'size',

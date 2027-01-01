@@ -33,12 +33,13 @@ use Discord\Parts\Permissions\ChannelPermission;
  */
 class Overwrite extends Part
 {
-    public const TYPE_ROLE = 0;
-    public const TYPE_MEMBER = 1;
+    public const int TYPE_ROLE = 0;
+    public const int TYPE_MEMBER = 1;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',
@@ -102,6 +103,7 @@ class Overwrite extends Part
      *
      * @see Channel::getUpdatableAttributes()
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return [
@@ -115,6 +117,7 @@ class Overwrite extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [
@@ -125,6 +128,7 @@ class Overwrite extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRawAttributes(): array
     {
         $attributes = $this->attributes;

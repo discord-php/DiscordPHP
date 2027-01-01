@@ -41,38 +41,38 @@ class Timestamp implements Stringable
     protected string $format;
 
     /** Short Time, e.g. `16:20`. */
-    public const STYLE_SHORT_TIME = 't';
+    public const string STYLE_SHORT_TIME = 't';
 
     /** Long Time, e.g. `16:20:30`. */
-    public const STYLE_LONG_TIME = 'T';
+    public const string STYLE_LONG_TIME = 'T';
 
     /** Short Date, e.g. `20/04/2021`. */
-    public const STYLE_SHORT_DATE = 'd';
+    public const string STYLE_SHORT_DATE = 'd';
 
     /** Long Date, e.g. `April 20, 2021`. */
-    public const STYLE_LONG_DATE = 'D';
+    public const string STYLE_LONG_DATE = 'D';
 
     /** Short Date/Time, e.g. `20 April 2021 16:20`. Default. */
-    public const STYLE_SHORT_DATE_TIME = 'f';
+    public const string STYLE_SHORT_DATE_TIME = 'f';
 
     /** Long Date/Time, e.g. `Tuesday, April 20, 2021 16:20`. */
-    public const STYLE_LONG_DATE_TIME = 'F';
+    public const string STYLE_LONG_DATE_TIME = 'F';
 
     /** Short Date, Short Time, e.g. `20/04/2021, 16:20`. */
-    public const STYLE_SHORT_DATE_SHORT_TIME = 's';
+    public const string STYLE_SHORT_DATE_SHORT_TIME = 's';
 
     /** Short Date, Medium Time, e.g. `20/04/2021, 16:20:30`. */
-    public const STYLE_SHORT_DATE_MEDIUM_TIME = 'S';
+    public const string STYLE_SHORT_DATE_MEDIUM_TIME = 'S';
 
     /** Relative Time, e.g. `4 years ago`. */
-    public const STYLE_RELATIVE_TIME = 'R';
+    public const string STYLE_RELATIVE_TIME = 'R';
 
     /**
      * All valid Discord timestamp styles.
      *
      * @var string[]
      */
-    public const STYLES = [
+    public const array STYLES = [
         self::STYLE_SHORT_TIME,
         self::STYLE_LONG_TIME,
         self::STYLE_SHORT_DATE,
@@ -160,6 +160,7 @@ class Timestamp implements Stringable
      *
      * @link https://discord.com/developers/docs/reference#message-formatting
      */
+    #[\Override]
     public function __toString(): string
     {
         return sprintf('<t:%d:%s>', $this->timestamp, $this->format);

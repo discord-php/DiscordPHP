@@ -37,6 +37,7 @@ class InviteRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_INVITES,
         'get' => Endpoint::INVITE,
@@ -46,5 +47,6 @@ class InviteRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Invite::class;
 }

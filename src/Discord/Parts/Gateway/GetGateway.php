@@ -32,6 +32,7 @@ class GetGateway extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'url',
     ];

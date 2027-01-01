@@ -41,6 +41,7 @@ class MessageInteraction extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',
@@ -55,6 +56,7 @@ class MessageInteraction extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $hidden = ['guild_id'];
 
     /**

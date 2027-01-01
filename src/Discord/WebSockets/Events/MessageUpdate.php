@@ -31,6 +31,7 @@ class MessageUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var Message */

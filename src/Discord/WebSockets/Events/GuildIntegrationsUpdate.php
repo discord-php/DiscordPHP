@@ -26,6 +26,7 @@ class GuildIntegrationsUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         return yield $this->discord->guilds->cacheGet($data->guild_id) ?? $data;

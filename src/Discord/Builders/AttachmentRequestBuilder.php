@@ -281,6 +281,7 @@ class AttachmentRequestBuilder extends Builder implements JsonSerializable
      *
      * @return array<string,mixed>
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data = ['id' => $this->id];

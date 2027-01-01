@@ -45,6 +45,7 @@ class TypingStart extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'channel_id',
         'guild_id',

@@ -19,7 +19,6 @@ use Discord\Helpers\ExCollectionInterface;
 use Discord\Http\Endpoint;
 use Discord\Parts\Guild\Sticker;
 use Discord\Parts\Application\Application;
-use Discord\Parts\Application\ApplicationRoleConnectionMetadata;
 use Discord\Parts\Part;
 use Discord\Repository\EmojiRepository;
 use Discord\Repository\GuildRepository;
@@ -71,6 +70,7 @@ class Client extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'verified',
         'username',
@@ -97,6 +97,7 @@ class Client extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $repositories = [
         'emojis' => EmojiRepository::class,
         'guilds' => GuildRepository::class,
@@ -111,6 +112,7 @@ class Client extends Part
     /**
      * Runs any extra construction tasks.
      */
+    #[\Override]
     public function afterConstruct(): void
     {
         $this->application = $this->factory->part(Application::class, [], true);
@@ -334,7 +336,7 @@ class Client extends Part
      */
     protected function getAvatarAttribute(): string
     {
-        return call_user_func_array([$this->user, 'getAvatarAttribute'], func_get_args());
+        return call_user_func_array($this->user->getAvatarAttribute(...), func_get_args());
     }
 
     /**
@@ -375,6 +377,7 @@ class Client extends Part
      *
      * @return PromiseInterface
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         return $this->http->patch(Endpoint::USER_CURRENT, $this->getUpdatableAttributes());
@@ -385,6 +388,7 @@ class Client extends Part
      *
      * @link https://docs.discord.com/developers/resources/user#modify-current-user-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         $attr = [
@@ -401,6 +405,7 @@ class Client extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [];

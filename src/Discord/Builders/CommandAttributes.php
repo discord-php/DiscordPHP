@@ -274,6 +274,7 @@ trait CommandAttributes
      *
      * @return self
      */
+    #[\Deprecated(message: 'See `CommandAttributes::setDefaultMemberPermissions()`.', since: '7.1.0')]
     public function setDefaultPermission(?bool $permission): self
     {
         $this->default_permission = $permission;

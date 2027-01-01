@@ -37,6 +37,7 @@ class StickerRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_STICKERS,
         'get' => Endpoint::GUILD_STICKER,
@@ -48,5 +49,6 @@ class StickerRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Sticker::class;
 }

@@ -42,11 +42,13 @@ class SoundRepository extends AbstractRepository
      *
      * @var string Discriminator.
      */
+    #[\Override]
     protected $discrim = 'sound_id';
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_SOUNDBOARD_SOUNDS,
         'get' => Endpoint::GUILD_SOUNDBOARD_SOUND,
@@ -58,6 +60,7 @@ class SoundRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Sound::class;
 
     /**
@@ -65,6 +68,7 @@ class SoundRepository extends AbstractRepository
      *
      * @return PromiseInterface<static>
      */
+    #[\Override]
     protected function cacheFreshen($response): PromiseInterface
     {
         foreach ($response as $value) {

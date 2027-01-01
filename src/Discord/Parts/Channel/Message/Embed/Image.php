@@ -38,11 +38,12 @@ use Discord\Parts\Part;
 class Image extends Part
 {
     /** This is an animated image. */
-    public const FLAG_IS_ANIMATED = Attachment::FLAG_IS_ANIMATED;
+    public const int FLAG_IS_ANIMATED = Attachment::FLAG_IS_ANIMATED;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'url',
         'proxy_url',

@@ -35,6 +35,7 @@ class SubscriptionRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::SKU_SUBSCRIPTIONS,
         'get' => Endpoint::SKU_SUBSCRIPTION,
@@ -43,6 +44,7 @@ class SubscriptionRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Subscription::class;
 
     /**

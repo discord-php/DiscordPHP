@@ -126,121 +126,139 @@ use function React\Promise\reject;
  */
 class Message extends Part
 {
-    public const TYPE_DEFAULT = 0;
-    public const TYPE_RECIPIENT_ADD = 1;
-    public const TYPE_RECIPIENT_REMOVE = 2;
-    public const TYPE_CALL = 3;
-    public const TYPE_CHANNEL_NAME_CHANGE = 4;
-    public const TYPE_CHANNEL_ICON_CHANGE = 5;
-    public const TYPE_CHANNEL_PINNED_MESSAGE = 6;
-    public const TYPE_USER_JOIN = 7;
-    public const TYPE_GUILD_BOOST = 8;
-    public const TYPE_GUILD_BOOST_TIER_1 = 9;
-    public const TYPE_GUILD_BOOST_TIER_2 = 10;
-    public const TYPE_GUILD_BOOST_TIER_3 = 11;
-    public const TYPE_CHANNEL_FOLLOW_ADD = 12;
-    public const TYPE_GUILD_DISCOVERY_DISQUALIFIED = 14;
-    public const TYPE_GUILD_DISCOVERY_REQUALIFIED = 15;
-    public const TYPE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING = 16;
-    public const TYPE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING = 17;
-    public const TYPE_THREAD_CREATED = 18;
-    public const TYPE_REPLY = 19;
-    public const TYPE_CHAT_INPUT_COMMAND = 20;
-    public const TYPE_THREAD_STARTER_MESSAGE = 21;
-    public const TYPE_GUILD_INVITE_REMINDER = 22;
-    public const TYPE_CONTEXT_MENU_COMMAND = 23;
-    public const TYPE_AUTO_MODERATION_ACTION = 24;
-    public const TYPE_ROLE_SUBSCRIPTION_PURCHASE = 25;
-    public const TYPE_INTERACTION_PREMIUM_UPSELL = 26;
-    public const TYPE_STAGE_START = 27;
-    public const TYPE_STAGE_END = 28;
-    public const TYPE_STAGE_SPEAKER = 29;
-    public const TYPE_STAGE_TOPIC = 31;
-    public const TYPE_GUILD_APPLICATION_PREMIUM_SUBSCRIPTION = 32;
-    public const TYPE_GUILD_INCIDENT_ALERT_MODE_ENABLED = 36;
-    public const TYPE_GUILD_INCIDENT_ALERT_MODE_DISABLED = 37;
-    public const TYPE_GUILD_INCIDENT_REPORT_RAID = 38;
-    public const TYPE_GUILD_INCIDENT_REPORT_FALSE_ALARM = 39;
-    public const TYPE_PURCHASE_NOTIFICATION = 44;
-    public const TYPE_POLL_RESULT = 46;
-    public const TYPE_EMOJI_ADDED = 63;
-    public const TYPE_PREMIUM_GROUP_INVITE = 64;
+    public const int TYPE_DEFAULT = 0;
+    public const int TYPE_RECIPIENT_ADD = 1;
+    public const int TYPE_RECIPIENT_REMOVE = 2;
+    public const int TYPE_CALL = 3;
+    public const int TYPE_CHANNEL_NAME_CHANGE = 4;
+    public const int TYPE_CHANNEL_ICON_CHANGE = 5;
+    public const int TYPE_CHANNEL_PINNED_MESSAGE = 6;
+    public const int TYPE_USER_JOIN = 7;
+    public const int TYPE_GUILD_BOOST = 8;
+    public const int TYPE_GUILD_BOOST_TIER_1 = 9;
+    public const int TYPE_GUILD_BOOST_TIER_2 = 10;
+    public const int TYPE_GUILD_BOOST_TIER_3 = 11;
+    public const int TYPE_CHANNEL_FOLLOW_ADD = 12;
+    public const int TYPE_GUILD_DISCOVERY_DISQUALIFIED = 14;
+    public const int TYPE_GUILD_DISCOVERY_REQUALIFIED = 15;
+    public const int TYPE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING = 16;
+    public const int TYPE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING = 17;
+    public const int TYPE_THREAD_CREATED = 18;
+    public const int TYPE_REPLY = 19;
+    public const int TYPE_CHAT_INPUT_COMMAND = 20;
+    public const int TYPE_THREAD_STARTER_MESSAGE = 21;
+    public const int TYPE_GUILD_INVITE_REMINDER = 22;
+    public const int TYPE_CONTEXT_MENU_COMMAND = 23;
+    public const int TYPE_AUTO_MODERATION_ACTION = 24;
+    public const int TYPE_ROLE_SUBSCRIPTION_PURCHASE = 25;
+    public const int TYPE_INTERACTION_PREMIUM_UPSELL = 26;
+    public const int TYPE_STAGE_START = 27;
+    public const int TYPE_STAGE_END = 28;
+    public const int TYPE_STAGE_SPEAKER = 29;
+    public const int TYPE_STAGE_TOPIC = 31;
+    public const int TYPE_GUILD_APPLICATION_PREMIUM_SUBSCRIPTION = 32;
+    public const int TYPE_GUILD_INCIDENT_ALERT_MODE_ENABLED = 36;
+    public const int TYPE_GUILD_INCIDENT_ALERT_MODE_DISABLED = 37;
+    public const int TYPE_GUILD_INCIDENT_REPORT_RAID = 38;
+    public const int TYPE_GUILD_INCIDENT_REPORT_FALSE_ALARM = 39;
+    public const int TYPE_PURCHASE_NOTIFICATION = 44;
+    public const int TYPE_POLL_RESULT = 46;
+    public const int TYPE_EMOJI_ADDED = 63;
+    public const int TYPE_PREMIUM_GROUP_INVITE = 64;
 
     /** @deprecated 7.1.0 Use `Message::TYPE_USER_JOIN` */
-    public const GUILD_MEMBER_JOIN = self::TYPE_USER_JOIN;
+    #[\Deprecated(message: 'Use `Message::TYPE_USER_JOIN`', since: '7.1.0')]
+    public const int GUILD_MEMBER_JOIN = self::TYPE_USER_JOIN;
     /** @deprecated 7.1.0 Use `Message::TYPE_GUILD_BOOST` */
-    public const USER_PREMIUM_GUILD_SUBSCRIPTION = self::TYPE_GUILD_BOOST;
+    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_BOOST`', since: '7.1.0')]
+    public const int USER_PREMIUM_GUILD_SUBSCRIPTION = self::TYPE_GUILD_BOOST;
     /** @deprecated 7.1.0 Use `Message::TYPE_GUILD_BOOST_TIER_1` */
-    public const USER_PREMIUM_GUILD_SUBSCRIPTION_TIER_1 = self::TYPE_GUILD_BOOST_TIER_1;
+    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_BOOST_TIER_1`', since: '7.1.0')]
+    public const int USER_PREMIUM_GUILD_SUBSCRIPTION_TIER_1 = self::TYPE_GUILD_BOOST_TIER_1;
     /** @deprecated 7.1.0 Use `Message::TYPE_GUILD_BOOST_TIER_2` */
-    public const USER_PREMIUM_GUILD_SUBSCRIPTION_TIER_2 = self::TYPE_GUILD_BOOST_TIER_2;
+    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_BOOST_TIER_2`', since: '7.1.0')]
+    public const int USER_PREMIUM_GUILD_SUBSCRIPTION_TIER_2 = self::TYPE_GUILD_BOOST_TIER_2;
     /** @deprecated 7.1.0 Use `Message::TYPE_GUILD_BOOST_TIER_3` */
-    public const USER_PREMIUM_GUILD_SUBSCRIPTION_TIER_3 = self::TYPE_GUILD_BOOST_TIER_3;
+    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_BOOST_TIER_3`', since: '7.1.0')]
+    public const int USER_PREMIUM_GUILD_SUBSCRIPTION_TIER_3 = self::TYPE_GUILD_BOOST_TIER_3;
     /** @deprecated 10.0.0 Use `Message::TYPE_DEFAULT` */
-    public const TYPE_NORMAL = self::TYPE_DEFAULT;
+    #[\Deprecated(message: 'Use `Message::TYPE_DEFAULT`', since: '10.0.0')]
+    public const int TYPE_NORMAL = self::TYPE_DEFAULT;
     /** @deprecated 10.0.0 Use `Message::TYPE_RECIPIENT_ADD` */
-    public const TYPE_USER_ADDED = self::TYPE_RECIPIENT_ADD;
+    #[\Deprecated(message: 'Use `Message::TYPE_RECIPIENT_ADD`', since: '10.0.0')]
+    public const int TYPE_USER_ADDED = self::TYPE_RECIPIENT_ADD;
     /** @deprecated 10.0.0 Use `Message::TYPE_RECIPIENT_REMOVE` */
-    public const TYPE_USER_REMOVED = self::TYPE_RECIPIENT_REMOVE;
+    #[\Deprecated(message: 'Use `Message::TYPE_RECIPIENT_REMOVE`', since: '10.0.0')]
+    public const int TYPE_USER_REMOVED = self::TYPE_RECIPIENT_REMOVE;
     /** @deprecated 10.0.0 Use `Message::TYPE_CHANNEL_PINNED_MESSAGE` */
-    public const CHANNEL_PINNED_MESSAGE = self::TYPE_CHANNEL_PINNED_MESSAGE;
+    #[\Deprecated(message: 'Use `Message::TYPE_CHANNEL_PINNED_MESSAGE`', since: '10.0.0')]
+    public const int CHANNEL_PINNED_MESSAGE = self::TYPE_CHANNEL_PINNED_MESSAGE;
     /** @deprecated 10.0.0 Use `Message::TYPE_CHANNEL_FOLLOW_ADD` */
-    public const CHANNEL_FOLLOW_ADD = self::TYPE_CHANNEL_FOLLOW_ADD;
+    #[\Deprecated(message: 'Use `Message::TYPE_CHANNEL_FOLLOW_ADD`', since: '10.0.0')]
+    public const int CHANNEL_FOLLOW_ADD = self::TYPE_CHANNEL_FOLLOW_ADD;
     /** @deprecated 10.0.0 Use `Message::TYPE_GUILD_DISCOVERY_DISQUALIFIED` */
-    public const GUILD_DISCOVERY_DISQUALIFIED = self::TYPE_GUILD_DISCOVERY_DISQUALIFIED;
+    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_DISCOVERY_DISQUALIFIED`', since: '10.0.0')]
+    public const int GUILD_DISCOVERY_DISQUALIFIED = self::TYPE_GUILD_DISCOVERY_DISQUALIFIED;
     /** @deprecated 10.0.0 Use `Message::TYPE_GUILD_DISCOVERY_REQUALIFIED` */
-    public const GUILD_DISCOVERY_REQUALIFIED = self::TYPE_GUILD_DISCOVERY_REQUALIFIED;
+    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_DISCOVERY_REQUALIFIED`', since: '10.0.0')]
+    public const int GUILD_DISCOVERY_REQUALIFIED = self::TYPE_GUILD_DISCOVERY_REQUALIFIED;
     /** @deprecated 10.0.0 Use `Message::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING` */
-    public const GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING = self::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING;
+    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING`', since: '10.0.0')]
+    public const int GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING = self::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_INITIAL_WARNING;
     /** @deprecated 10.0.0 Use `Message::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING` */
-    public const GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING = self::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING;
+    #[\Deprecated(message: 'Use `Message::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING`', since: '10.0.0')]
+    public const int GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING = self::TYPE_GUILD_DISCOVERY_GRACE_PERIOD_FINAL_WARNING;
     /** @deprecated 10.0.0 Use `Message::TYPE_CHAT_INPUT_COMMAND` */
-    public const TYPE_APPLICATION_COMMAND = self::TYPE_CHAT_INPUT_COMMAND;
+    #[\Deprecated(message: 'Use `Message::TYPE_CHAT_INPUT_COMMAND`', since: '10.0.0')]
+    public const int TYPE_APPLICATION_COMMAND = self::TYPE_CHAT_INPUT_COMMAND;
 
-    public const REACT_DELETE_ALL = 0;
-    public const REACT_DELETE_ME = 1;
-    public const REACT_DELETE_ID = 2;
-    public const REACT_DELETE_EMOJI = 3;
+    public const int REACT_DELETE_ALL = 0;
+    public const int REACT_DELETE_ME = 1;
+    public const int REACT_DELETE_ID = 2;
+    public const int REACT_DELETE_EMOJI = 3;
 
     /** A standard reference used by replies. */
-    public const REFERENCE_DEFAULT = 0;
+    public const int REFERENCE_DEFAULT = 0;
     /** Reference used to point to a message at a point in time. */
-    public const REFERENCE_FORWARD = 1;
+    public const int REFERENCE_FORWARD = 1;
 
     /** This message has been published to subscribed channels (via Channel Following). */
-    public const FLAG_CROSSPOSTED = (1 << 0);
+    public const int FLAG_CROSSPOSTED = (1 << 0);
     /** This message originated from a message in another channel (via Channel Following). */
-    public const FLAG_IS_CROSSPOST = (1 << 1);
+    public const int FLAG_IS_CROSSPOST = (1 << 1);
     /** @deprecated Use `Message::FLAG_SUPPRESS_EMBEDS` instead. */
-    public const FLAG_SUPPRESS_EMBED = (1 << 2);
+    #[\Deprecated(message: 'Use `Message::FLAG_SUPPRESS_EMBEDS` instead.')]
+    public const int FLAG_SUPPRESS_EMBED = (1 << 2);
     /** Do not include any embeds when serializing this message. */
-    public const FLAG_SUPPRESS_EMBEDS = (1 << 2);
+    public const int FLAG_SUPPRESS_EMBEDS = (1 << 2);
     /** The source message for this crosspost has been deleted (via Channel Following). */
-    public const FLAG_SOURCE_MESSAGE_DELETED = (1 << 3);
+    public const int FLAG_SOURCE_MESSAGE_DELETED = (1 << 3);
     /** This message came from the urgent message system. */
-    public const FLAG_URGENT = (1 << 4);
+    public const int FLAG_URGENT = (1 << 4);
     /** This message has an associated thread, with the same id as the message. */
-    public const FLAG_HAS_THREAD = (1 << 5);
+    public const int FLAG_HAS_THREAD = (1 << 5);
     /** This message is only visible to the user who invoked the Interaction. */
-    public const FLAG_EPHEMERAL = (1 << 6);
+    public const int FLAG_EPHEMERAL = (1 << 6);
     /** This message is an Interaction Response and the bot is "thinking". */
-    public const FLAG_LOADING = (1 << 7);
+    public const int FLAG_LOADING = (1 << 7);
     /** This message failed to mention some roles and add their members to the thread. */
-    public const FLAG_FAILED_TO_MENTION_SOME_ROLES_IN_THREAD = (1 << 8);
+    public const int FLAG_FAILED_TO_MENTION_SOME_ROLES_IN_THREAD = (1 << 8);
     /** This message will not trigger push and desktop notifications. */
-    public const FLAG_SUPPRESS_NOTIFICATIONS = (1 << 12);
+    public const int FLAG_SUPPRESS_NOTIFICATIONS = (1 << 12);
     /** This message is a voice message. */
-    public const FLAG_IS_VOICE_MESSAGE = (1 << 13);
+    public const int FLAG_IS_VOICE_MESSAGE = (1 << 13);
     /** This message has a snapshot (via Message Forwarding). */
-    public const FLAG_HAS_SNAPSHOT = (1 << 14);
+    public const int FLAG_HAS_SNAPSHOT = (1 << 14);
     /** @deprecated Use `Message::FLAG_IS_COMPONENTS_V2` instead. */
-    public const FLAG_IS_V2_COMPONENTS = (1 << 15);
+    #[\Deprecated(message: 'Use `Message::FLAG_IS_COMPONENTS_V2` instead.')]
+    public const int FLAG_IS_V2_COMPONENTS = (1 << 15);
     /** Allows you to create fully component-driven messages. Once a message has been sent with this flag, it can't be removed from that message. */
-    public const FLAG_IS_COMPONENTS_V2 = (1 << 15);
+    public const int FLAG_IS_COMPONENTS_V2 = (1 << 15);
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'channel_id',
@@ -293,6 +311,7 @@ class Message extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $repositories = [
         'reactions' => ReactionRepository::class,
     ];
@@ -1145,20 +1164,16 @@ class Message extends Part
      *
      * @return PromiseInterface
      */
+    #[\Deprecated(message: 'Use `Message::deleteAllReactions()`, `Message::deleteOwnReaction()`, `Message::deleteUserReaction()`, or `Message::deleteEmojiReactions()`.', since: '10.14.0')]
     public function deleteReaction(int $type, $emoticon = null, ?string $id = null): PromiseInterface
     {
-        switch ($type) {
-            case self::REACT_DELETE_ALL:
-                return $this->deleteAllReactions();
-            case self::REACT_DELETE_ME:
-                return $this->deleteOwnReaction($emoticon);
-            case self::REACT_DELETE_ID:
-                return $this->deleteUserReaction($emoticon, $id);
-            case self::REACT_DELETE_EMOJI:
-                return $this->deleteEmojiReactions($emoticon);
-            default:
-                return reject(new \UnexpectedValueException('Invalid reaction type'));
-        }
+        return match ($type) {
+            self::REACT_DELETE_ALL => $this->deleteAllReactions(),
+            self::REACT_DELETE_ME => $this->deleteOwnReaction($emoticon),
+            self::REACT_DELETE_ID => $this->deleteUserReaction($emoticon, $id),
+            self::REACT_DELETE_EMOJI => $this->deleteEmojiReactions($emoticon),
+            default => reject(new \UnexpectedValueException('Invalid reaction type')),
+        };
     }
 
     /**
@@ -1450,6 +1465,7 @@ class Message extends Part
      *
      * @link https://docs.discord.com/developers/resources/message#edit-message-jsonform-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return [
@@ -1467,13 +1483,14 @@ class Message extends Part
      *
      * @return MessageRepository|WebhookMessageRepository The repository.
      */
+    #[\Override]
     public function getRepository(): MessageRepository|WebhookMessageRepository
     {
         $channel = $this->channel ?? $this->factory->part(Channel::class, ['id' => $this->attributes['channel_id']], true);
 
         if (isset($this->attributes['webhook_id'])) {
             $webhook = $channel->webhooks->get('id', $this->attributes['webhook_id']);
-            
+
             return $webhook->messages;
         }
 
@@ -1483,6 +1500,7 @@ class Message extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['channel_id'])) {
@@ -1516,6 +1534,7 @@ class Message extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

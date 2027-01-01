@@ -33,8 +33,10 @@ use Discord\Parts\Part;
  */
 class OverflowMenu extends ComponentObject
 {
-    public const USAGE = ['Message'];
+    #[\Override]
+    public const array USAGE = ['Message'];
 
+    #[\Override]
     protected $type = ComponentObject::TYPE_OVERFLOW_MENU;
 
     /** @var list<OverflowMenuGroup> */
@@ -57,6 +59,7 @@ class OverflowMenu extends ComponentObject
      * @throws \InvalidArgumentException If a string does not represent an integer.
      * @return self
      */
+    #[\Override]
     protected function setId(int|string|null $id = null): self
     {
         if (is_string($id) && filter_var($id, FILTER_VALIDATE_INT) === false) {
@@ -75,6 +78,7 @@ class OverflowMenu extends ComponentObject
      * @throws \InvalidArgumentException If the part is not a OverflowMenuPart.
      * @return self
      */
+    #[\Override]
     public static function fromPart(Part $part): self
     {
         if (! $part instanceof OverflowMenuPart) {
@@ -124,6 +128,7 @@ class OverflowMenu extends ComponentObject
      * @throws \DomainException                                            If the menu contains no groups.
      * @return array{type: int, groups: list<OverflowMenuGroup>, id?: int}
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         if ($this->groups === []) {

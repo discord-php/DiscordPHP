@@ -36,6 +36,7 @@ class CollapsibleItem extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'label',
         'description',

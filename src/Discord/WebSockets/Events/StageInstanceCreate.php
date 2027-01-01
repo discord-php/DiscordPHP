@@ -29,6 +29,7 @@ class StageInstanceCreate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var StageInstance */

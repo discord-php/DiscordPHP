@@ -32,6 +32,7 @@ class PollAnswerCount extends Part
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'count',

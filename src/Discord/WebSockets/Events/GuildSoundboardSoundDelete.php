@@ -28,6 +28,7 @@ class GuildSoundboardSoundDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $part = null;

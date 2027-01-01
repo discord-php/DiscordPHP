@@ -33,13 +33,15 @@ class ActionRow extends Layout
     use ComponentsTrait;
 
     /** Usage of ActionRow in Modal is deprecated. Use `ComponentObject::Label` as the top-level container. */
-    public const USAGE = ['Message', 'Modal'];
+    #[\Override]
+    public const array USAGE = ['Message', 'Modal'];
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_ACTION_ROW;
 
     /**
@@ -139,6 +141,7 @@ class ActionRow extends Layout
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

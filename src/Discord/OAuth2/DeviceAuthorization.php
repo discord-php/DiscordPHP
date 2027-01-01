@@ -29,10 +29,10 @@ namespace Discord\OAuth2;
  *
  * @since 10.79.0
  */
-final class DeviceAuthorization
+final readonly class DeviceAuthorization
 {
     /** How often to poll when Discord does not say, in seconds (RFC 8628). */
-    public const DEFAULT_INTERVAL = 5;
+    public const int DEFAULT_INTERVAL = 5;
 
     /**
      * @param string      $device_code               The code your backend exchanges for a token. Keep it secret.
@@ -43,12 +43,12 @@ final class DeviceAuthorization
      * @param int         $interval                  The least number of seconds to wait between token requests.
      */
     public function __construct(
-        public readonly string $device_code,
-        public readonly string $user_code,
-        public readonly string $verification_uri,
-        public readonly ?string $verification_uri_complete,
-        public readonly int $expires_at,
-        public readonly int $interval = self::DEFAULT_INTERVAL,
+        public string $device_code,
+        public string $user_code,
+        public string $verification_uri,
+        public ?string $verification_uri_complete,
+        public int $expires_at,
+        public int $interval = self::DEFAULT_INTERVAL,
     ) {
     }
 

@@ -49,10 +49,11 @@ use function React\Promise\resolve;
 class SessionManager
 {
     /** How many keyed sessions to keep in memory. */
-    public const DEFAULT_LIMIT = 1000;
+    public const int DEFAULT_LIMIT = 1000;
 
     /** @deprecated Use {@see Endpoint::OAUTH2_DEVICE_AUTHORIZE} directly. */
-    protected const OAUTH2_DEVICE_AUTHORIZE = Endpoint::OAUTH2_DEVICE_AUTHORIZE;
+    #[\Deprecated(message: 'Use Endpoint::OAUTH2_DEVICE_AUTHORIZE directly.')]
+    protected const string OAUTH2_DEVICE_AUTHORIZE = Endpoint::OAUTH2_DEVICE_AUTHORIZE;
 
     /**
      * Keyed sessions, least recently used first.
@@ -344,7 +345,7 @@ class SessionManager
      */
     public function revoke(Session $session): PromiseInterface
     {
-        return $this->withCredentials(function (string $client_id, string $client_secret) use ($session) {
+        return $this->withCredentials(function (string $client_id, #[\SensitiveParameter] string $client_secret) use ($session) {
             $http = $this->basicHttp($client_id, $client_secret);
 
             return $http->post(
@@ -427,7 +428,7 @@ class SessionManager
             return reject(new \DomainException('This token has no refresh token. Obtain a new token through its original issuance method.'));
         }
 
-        return $this->withCredentials(function (string $client_id, string $client_secret) use ($session, $refresh_token, $token) {
+        return $this->withCredentials(function (string $client_id, #[\SensitiveParameter] string $client_secret) use ($session, $refresh_token, $token) {
             $http = $this->basicHttp($client_id, $client_secret);
 
             return $http->post(

@@ -73,7 +73,7 @@ final class DnsConfigTest extends TestCase
     private static function resolveSocketDns(array $options): mixed
     {
         $method = new ReflectionMethod(Discord::class, 'resolveOptions');
-        $discord = (new ReflectionClass(Discord::class))->newInstanceWithoutConstructor();
+        $discord = new ReflectionClass(Discord::class)->newInstanceWithoutConstructor();
 
         return $method->invoke($discord, [
             'token' => 'dns-test-token',

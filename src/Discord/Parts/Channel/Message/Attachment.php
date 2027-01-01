@@ -50,26 +50,27 @@ use Discord\Parts\User\User;
 class Attachment extends Part
 {
     /** This attachment is a Clip from a stream. */
-    public const FLAG_IS_CLIP = 1 << 0;
+    public const int FLAG_IS_CLIP = 1 << 0;
     /** This attachment is the thumbnail of a thread in a media channel, displayed in the grid but not on the message. */
-    public const FLAG_IS_THUMBNAIL = 1 << 1;
+    public const int FLAG_IS_THUMBNAIL = 1 << 1;
     /** This attachment has been edited using the remix feature on mobile (deprecated). */
-    public const FLAG_IS_REMIX = 1 << 2;
+    public const int FLAG_IS_REMIX = 1 << 2;
     /** This attachment was marked as a spoiler and is blurred until clicked. */
-    public const FLAG_IS_SPOILER = 1 << 3;
+    public const int FLAG_IS_SPOILER = 1 << 3;
     /** This attachment is an animated image. */
-    public const FLAG_IS_ANIMATED = 1 << 5;
+    public const int FLAG_IS_ANIMATED = 1 << 5;
 
     /** Discord flagged this media as explicit. */
-    public const FLAG_CONTAINS_EXPLICIT_CONTENT = 1 << 4;
+    public const int FLAG_CONTAINS_EXPLICIT_CONTENT = 1 << 4;
     /** Discord flagged this media as gore. */
-    public const FLAG_CONTAINS_GORE_CONTENT = 1 << 6;
+    public const int FLAG_CONTAINS_GORE_CONTENT = 1 << 6;
     /** Discord flagged this media as self-harm. */
-    public const FLAG_CONTAINS_SELF_HARM_CONTENT = 1 << 7;
+    public const int FLAG_CONTAINS_SELF_HARM_CONTENT = 1 << 7;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'filename',

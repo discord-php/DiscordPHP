@@ -21,7 +21,7 @@ namespace Discord\RPC;
  */
 final class CloseException extends \RuntimeException
 {
-    public function __construct(int $closeCode, private string $reason)
+    public function __construct(int $closeCode, private readonly string $reason)
     {
         parent::__construct('RPC connection closed (code '.$closeCode.').', $closeCode);
     }

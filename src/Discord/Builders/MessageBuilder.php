@@ -633,7 +633,7 @@ class MessageBuilder extends Builder implements JsonSerializable
      */
     public function countTotalComponents(?array $components = null): int
     {
-        $components = $components ?? $this->components ?? [];
+        $components ??= $this->components ?? [];
 
         $total = count($components);
         foreach ($components as $component) {
@@ -1040,6 +1040,7 @@ class MessageBuilder extends Builder implements JsonSerializable
     /**
      * @deprecated 10.0.0 Use MessageBuilder::setFlags()
      */
+    #[\Deprecated(message: 'Use MessageBuilder::setFlags()', since: '10.0.0')]
     public function _setFlags(int $flags): self
     {
         return $this->setFlags($flags);
@@ -1122,6 +1123,7 @@ class MessageBuilder extends Builder implements JsonSerializable
      * @param  bool $enable
      * @return self
      */
+    #[\Deprecated(message: 'use `MessageBuilder::setIsComponentsV2Flag()` instead.', since: '10.19.0')]
     public function setV2Flag(bool $enable = true): self
     {
         return $this->setIsComponentsV2Flag($enable);
@@ -1348,6 +1350,7 @@ class MessageBuilder extends Builder implements JsonSerializable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $empty = true;

@@ -58,51 +58,53 @@ use Stringable;
 class Activity extends Part implements Stringable
 {
     /** Playing {name} */
-    public const TYPE_PLAYING = 0;
+    public const int TYPE_PLAYING = 0;
     /** @deprecated 10.36.31 Use `Activity::TYPE_PLAYING` */
-    public const TYPE_GAME = self::TYPE_PLAYING;
+    #[\Deprecated(message: 'Use `Activity::TYPE_PLAYING`', since: '10.36.31')]
+    public const int TYPE_GAME = self::TYPE_PLAYING;
     /** Streaming {details} */
-    public const TYPE_STREAMING = 1;
+    public const int TYPE_STREAMING = 1;
     /** Listening to {name} */
-    public const TYPE_LISTENING = 2;
+    public const int TYPE_LISTENING = 2;
     /** Watching {name} */
-    public const TYPE_WATCHING = 3;
+    public const int TYPE_WATCHING = 3;
     /** {emoji} {name} */
-    public const TYPE_CUSTOM = 4;
+    public const int TYPE_CUSTOM = 4;
     /** Competing in {name} */
-    public const TYPE_COMPETING = 5;
+    public const int TYPE_COMPETING = 5;
 
-    public const FLAG_INSTANCE = (1 << 0);
-    public const FLAG_JOIN = (1 << 1);
-    public const FLAG_SPECTATE = (1 << 2);
-    public const FLAG_JOIN_REQUEST = (1 << 3);
-    public const FLAG_SYNC = (1 << 4);
-    public const FLAG_PLAY = (1 << 5);
-    public const FLAG_PARTY_PRIVACY_FRIENDS = (1 << 6);
-    public const FLAG_PARTY_PRIVACY_VOICE_CHANNEL = (1 << 7);
-    public const FLAG_EMBEDDED = (1 << 8);
+    public const int FLAG_INSTANCE = (1 << 0);
+    public const int FLAG_JOIN = (1 << 1);
+    public const int FLAG_SPECTATE = (1 << 2);
+    public const int FLAG_JOIN_REQUEST = (1 << 3);
+    public const int FLAG_SYNC = (1 << 4);
+    public const int FLAG_PLAY = (1 << 5);
+    public const int FLAG_PARTY_PRIVACY_FRIENDS = (1 << 6);
+    public const int FLAG_PARTY_PRIVACY_VOICE_CHANNEL = (1 << 7);
+    public const int FLAG_EMBEDDED = (1 << 8);
 
     /** Online. */
-    public const STATUS_ONLINE = 'online';
+    public const string STATUS_ONLINE = 'online';
     /** Do Not Disturb. */
-    public const STATUS_DND = 'dnd';
+    public const string STATUS_DND = 'dnd';
     /** AFK. */
-    public const STATUS_IDLE = 'idle';
+    public const string STATUS_IDLE = 'idle';
     /** Invisible and shown as offline. */
-    public const STATUS_INVISIBLE = 'invisible';
+    public const string STATUS_INVISIBLE = 'invisible';
     /** Offline. */
-    public const STATUS_OFFLINE = 'offline';
+    public const string STATUS_OFFLINE = 'offline';
 
     /** "Listening to Spotify" */
-    public const STATUS_DISPLAY_TYPE_NAME = 0;
+    public const int STATUS_DISPLAY_TYPE_NAME = 0;
     /** "Listening to Rick Astley" */
-    public const STATUS_DISPLAY_TYPE_STATE = 1;
+    public const int STATUS_DISPLAY_TYPE_STATE = 1;
     /** "Listening to Never Gonna Give You Up" */
-    public const STATUS_DISPLAY_TYPE_DETAILS = 2;
+    public const int STATUS_DISPLAY_TYPE_DETAILS = 2;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'name',
         'url',
@@ -201,6 +203,7 @@ class Activity extends Part implements Stringable
      *
      * @return string
      */
+    #[\Override]
     public function __toString(): string
     {
         return match ($this->type) {

@@ -45,13 +45,13 @@ trait GuildTrait
             if (! in_array($format, $allowed)) {
                 $format = 'webp';
             }
-        } elseif (strpos($this->attributes['icon'], 'a_') === 0) {
+        } elseif (str_starts_with($this->attributes['icon'], 'a_')) {
             $format = 'gif';
         } else {
             $format = 'webp';
         }
 
-        $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['icon'], 'a_') === 0) ? '&animated=true' : '';
+        $animated = (in_array($format, ['webp', 'avif'], true) && str_starts_with($this->attributes['icon'], 'a_')) ? '&animated=true' : '';
 
         return "https://cdn.discordapp.com/icons/{$this->id}/{$this->attributes['icon']}.{$format}?size={$size}{$animated}";
     }

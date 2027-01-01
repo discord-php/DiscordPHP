@@ -34,17 +34,19 @@ class ColorPicker extends Interactive
     /**
      * @inheritDoc
      */
-    public const USAGE = ['Modal'];
+    #[\Override]
+    public const array USAGE = ['Modal'];
 
     /** Smallest allowed color value. */
-    public const MIN_COLOR = 0x000000;
+    public const int MIN_COLOR = 0x000000;
 
     /** Largest allowed color value. */
-    public const MAX_COLOR = 0xFFFFFF;
+    public const int MAX_COLOR = 0xFFFFFF;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_COLOR_PICKER;
 
     /**
@@ -160,6 +162,7 @@ class ColorPicker extends Interactive
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

@@ -37,6 +37,7 @@ class PrimaryGuild extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id', // @internal
         'identity_guild_id',

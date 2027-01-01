@@ -34,6 +34,7 @@ class GameDirectMessageUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         if (isset($data->author)) {

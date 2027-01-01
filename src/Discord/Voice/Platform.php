@@ -30,12 +30,13 @@ use Discord\Parts\User\User;
  */
 class Platform extends Part
 {
-    public const PLATFORM_DESKTOP = 0;
-    public const PLATFORM_MOBILE = 1;
+    public const int PLATFORM_DESKTOP = 0;
+    public const int PLATFORM_MOBILE = 1;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'user_id',
         'platform',

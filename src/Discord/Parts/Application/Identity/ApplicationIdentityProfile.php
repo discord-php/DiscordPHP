@@ -32,6 +32,7 @@ class ApplicationIdentityProfile extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'username',
         'metadata',
@@ -59,6 +60,7 @@ class ApplicationIdentityProfile extends Part
      *
      * @return array
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $attributes = parent::jsonSerialize();

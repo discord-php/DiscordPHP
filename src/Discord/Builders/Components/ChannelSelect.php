@@ -38,6 +38,7 @@ class ChannelSelect extends SelectMenu
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_CHANNEL_SELECT;
 
     /**
@@ -45,6 +46,7 @@ class ChannelSelect extends SelectMenu
      *
      * @var int[]
      */
+    #[\Override]
     protected $channel_types = [];
 
     /**
@@ -56,6 +58,7 @@ class ChannelSelect extends SelectMenu
      *
      * @return self
      */
+    #[\Override]
     public function setChannelTypes(?array $channel_types = null): self
     {
         $this->channel_types = $channel_types;
@@ -68,6 +71,7 @@ class ChannelSelect extends SelectMenu
      *
      * @return array
      */
+    #[\Override]
     public function getChannelTypes(): array
     {
         return $this->channel_types;

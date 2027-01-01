@@ -60,7 +60,7 @@ final class EffectivePermissionsTest extends DiscordTestCase
             ], true);
             $before = is_string($target) ? null : $target->getRawAttributes();
 
-            $promise = $implicit ? $resource->$method($target) : $resource->$method($target, false);
+            $promise = $implicit ? $resource->{$method}($target) : $resource->{$method}($target, false);
             $promise->then(function ($permissions) use ($mock, $resource, $target, $before, $driver, $bitwise, $path) {
                 $this->assertCount(1, $driver->requests);
                 $request = $driver->requests[0];
@@ -108,7 +108,7 @@ final class EffectivePermissionsTest extends DiscordTestCase
             $driver = getMockHttpDriver(fn () => null);
             $mock->getHttpClient()->setDriver($driver);
             $channel = $mock->getFactory()->part(Channel::class, ['id' => '10', 'type' => $type], true);
-            $channel->$method('20')->then(
+            $channel->{$method}('20')->then(
                 fn () => $this->fail('Guild permissions cannot be fetched in DMs.'),
                 function ($error) use ($driver) {
                     $this->assertInstanceOf(\BadMethodCallException::class, $error);
@@ -135,7 +135,7 @@ final class EffectivePermissionsTest extends DiscordTestCase
             $mock = getMockDiscord();
             $mock->getHttpClient()->setDriver(getMockHttpDriver(fn () => ['permissions' => '0']));
             $resource = $mock->getFactory()->part($resourceClass, ['id' => '10', 'type' => Channel::TYPE_GUILD_TEXT], true);
-            $resource->$method('20')->then(function (RolePermission $permissions) {
+            $resource->{$method}('20')->then(function (RolePermission $permissions) {
                 $this->assertSame('0', (string) $permissions);
                 $this->assertFalse($permissions->administrator);
                 $this->assertFalse($permissions->view_channel);
@@ -151,7 +151,7 @@ final class EffectivePermissionsTest extends DiscordTestCase
             $driver = getMockHttpDriver(fn () => new Response(403, ['Content-Type' => 'application/json'], '{"code":50001,"message":"Missing Access"}'));
             $mock->getHttpClient()->setDriver($driver);
             $resource = $mock->getFactory()->part($resourceClass, ['id' => '10', 'type' => Channel::TYPE_GUILD_TEXT], true);
-            $resource->$method('20')->then(
+            $resource->{$method}('20')->then(
                 fn () => $this->fail('An API error must reject.'),
                 function ($error) use ($driver) {
                     $this->assertInstanceOf(NoPermissionsException::class, $error);

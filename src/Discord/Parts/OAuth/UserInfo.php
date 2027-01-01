@@ -39,6 +39,7 @@ class UserInfo extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'sub',
         'email',

@@ -30,7 +30,7 @@ class Multipart implements Stringable
     /**
      * The boundary separating multipart sections.
      */
-    private const BOUNDARY = '----DiscordPHPSendFileBoundary';
+    private const string BOUNDARY = '----DiscordPHPSendFileBoundary';
 
     /**
      * Fields part of the request.
@@ -115,6 +115,7 @@ class Multipart implements Stringable
      *
      * @return string
      */
+    #[\Override]
     public function __toString(): string
     {
         $body = '';

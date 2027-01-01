@@ -182,6 +182,7 @@ class CollapsibleItem implements JsonSerializable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         if ($this->components === []) {

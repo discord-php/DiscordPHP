@@ -35,6 +35,7 @@ class Choice extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'name',
         'name_localizations',

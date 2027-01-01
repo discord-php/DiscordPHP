@@ -52,6 +52,7 @@ class Component extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'custom_id',
@@ -94,6 +95,7 @@ class Component extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [];

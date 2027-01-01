@@ -31,17 +31,18 @@ namespace Discord\Parts\Channel\Message;
 class FileUpload extends Interactive
 {
     /** Supported file types. */
-    public const SUPPORTED_FILE_TYPES = ['image', 'video', 'audio'];
+    public const array SUPPORTED_FILE_TYPES = ['image', 'video', 'audio'];
     /** Natively supported image file extensions. Subject to change. */
-    public const SUPPORTED_IMAGE_EXTENSIONS = ['.png', '.gif', '.jpg', '.jpeg', '.jfif', '.webp', '.avif'];
+    public const array SUPPORTED_IMAGE_EXTENSIONS = ['.png', '.gif', '.jpg', '.jpeg', '.jfif', '.webp', '.avif'];
     /** Natively supported video file extensions. Subject to change. */
-    public const SUPPORTED_VIDEO_EXTENSIONS = ['.mp4', '.mov', '.qt', '.webm'];
+    public const array SUPPORTED_VIDEO_EXTENSIONS = ['.mp4', '.mov', '.qt', '.webm'];
     /** Natively supported audio file extensions. Subject to change. */
-    public const SUPPORTED_AUDIO_EXTENSIONS = ['.mp3', '.m4a', '.wav', '.ogg', '.opus', '.flac'];
+    public const array SUPPORTED_AUDIO_EXTENSIONS = ['.mp3', '.m4a', '.wav', '.ogg', '.opus', '.flac'];
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

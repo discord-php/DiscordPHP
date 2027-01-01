@@ -28,6 +28,7 @@ class GuildScheduledEventDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $scheduledEventPart = null;

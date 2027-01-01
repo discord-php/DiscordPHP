@@ -29,6 +29,7 @@ class GuildScheduledEventExceptionDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var ScheduledEventException */

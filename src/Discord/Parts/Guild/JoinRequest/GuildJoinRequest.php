@@ -52,6 +52,7 @@ class GuildJoinRequest extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'created_at',
@@ -184,6 +185,7 @@ class GuildJoinRequest extends Part
      *
      * @return GuildJoinRequestRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): GuildJoinRequestRepository|null
     {
         if (! isset($this->attributes['guild_id'])) {
@@ -199,6 +201,7 @@ class GuildJoinRequest extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

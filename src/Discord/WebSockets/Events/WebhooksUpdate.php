@@ -28,6 +28,7 @@ class WebhooksUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         if ($guild = yield $this->discord->guilds->cacheGet($data->guild_id)) {

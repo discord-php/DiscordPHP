@@ -30,6 +30,7 @@ class Any extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'any',
     ];

@@ -29,19 +29,21 @@ namespace Discord\Builders\Components;
  */
 class Separator extends Layout implements Contracts\ComponentV2
 {
-    public const USAGE = ['Message'];
+    #[\Override]
+    public const array USAGE = ['Message'];
 
     /**
      * Spacing size constants.
      */
-    public const SPACING_SMALL = 1;
-    public const SPACING_LARGE = 2;
+    public const int SPACING_SMALL = 1;
+    public const int SPACING_LARGE = 2;
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_SEPARATOR;
 
     /**
@@ -125,6 +127,7 @@ class Separator extends Layout implements Contracts\ComponentV2
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

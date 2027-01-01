@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Discord\Scripts;
 
 /** Enforces the narrow property rules for generated Part fields. */
-final class OpenApiAutoCodeFieldPolicy
+final readonly class OpenApiAutoCodeFieldPolicy
 {
     private OpenApiAutoCodeProperty $property;
 

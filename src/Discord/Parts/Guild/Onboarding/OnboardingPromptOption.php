@@ -45,6 +45,7 @@ class OnboardingPromptOption extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'channel_ids',

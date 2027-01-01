@@ -47,6 +47,7 @@ class LobbyRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         //'create' => Endpoint::LOBBIES,
         'get' => Endpoint::LOBBY,
@@ -57,6 +58,7 @@ class LobbyRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Lobby::class;
 
     /**

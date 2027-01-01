@@ -35,6 +35,7 @@ class ApplicationDeauthorized extends Event
      *
      * @return User The user who deauthorized the application.
      */
+    #[\Override]
     public function handle($data)
     {
         $this->cacheUser($data->user);

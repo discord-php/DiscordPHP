@@ -333,7 +333,7 @@ final class CollectionsTest extends DiscordTestCase
 
     public function testShiftReturnsNullWhenEmpty()
     {
-        $this->assertNull((new Collection([], null))->shift());
+        $this->assertNull(new Collection([], null)->shift());
     }
 
     public function testSearch()

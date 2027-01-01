@@ -39,6 +39,7 @@ class ScheduledEventException extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'event_id',
         'event_exception_id',

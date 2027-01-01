@@ -41,7 +41,7 @@ final class GuardHttpDriver implements DriverInterface
         ++self::$calls;
         self::$urls[] = $request->getUrl();
 
-        return (new Deferred())->promise();
+        return new Deferred()->promise();
     }
 }
 
@@ -57,7 +57,7 @@ final class GuardWebSocketConnector
     {
         ++self::$calls;
 
-        return (new Deferred())->promise();
+        return new Deferred()->promise();
     }
 }
 

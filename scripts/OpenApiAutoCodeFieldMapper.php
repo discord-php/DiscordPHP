@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Discord\Scripts;
 
 /** Maps safe additions from one OpenAPI schema to the fields a Part can expose. */
-final class OpenApiAutoCodeFieldMapper
+final readonly class OpenApiAutoCodeFieldMapper
 {
     private OpenApiAutoCodeFieldPolicy $policy;
 

@@ -29,13 +29,14 @@ use Discord\Parts\Part;
  */
 class Permission extends Part
 {
-    public const TYPE_ROLE = 1;
-    public const TYPE_USER = 2;
-    public const TYPE_CHANNEL = 3;
+    public const int TYPE_ROLE = 1;
+    public const int TYPE_USER = 2;
+    public const int TYPE_CHANNEL = 3;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',

@@ -26,7 +26,7 @@ use function React\Promise\resolve;
  */
 final class VoiceSessionTest extends DiscordTestCase
 {
-    private const GUILD = '10';
+    private const string GUILD = '10';
 
     public function testTheTokenIsNotShownButIsKept()
     {

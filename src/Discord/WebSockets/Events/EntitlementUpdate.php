@@ -27,6 +27,7 @@ class EntitlementUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $oldEntitlement = null;

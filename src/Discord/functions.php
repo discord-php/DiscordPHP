@@ -152,7 +152,7 @@ function contains(string $string, array $matches): bool
  */
 function studly(string $string): string
 {
-    return implode('', array_map('ucfirst', array_map('strtolower', preg_split('/[^a-z0-9]+/i', $string))));
+    return implode('', array_map(ucfirst(...), array_map(strtolower(...), preg_split('/[^a-z0-9]+/i', $string))));
 }
 
 /**

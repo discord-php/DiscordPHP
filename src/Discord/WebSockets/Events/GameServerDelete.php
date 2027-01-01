@@ -29,6 +29,7 @@ class GameServerDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var GameServer */

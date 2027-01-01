@@ -25,9 +25,11 @@ use Discord\Parts\Part;
  */
 class ProfileMedia extends Part
 {
+    #[\Override]
     protected $fillable = ['url'];
 
     /** @inheritDoc */
+    #[\Override]
     public function jsonSerialize(): array
     {
         return $this->getRawAttributes();

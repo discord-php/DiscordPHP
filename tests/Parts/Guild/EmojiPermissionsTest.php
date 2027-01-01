@@ -29,10 +29,10 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 final class EmojiPermissionsTest extends DiscordTestCase
 {
-    private const GUILD = '10';
-    private const BOT = '500';
-    private const OTHER_USER = '42';
-    private const EMOJI = '800';
+    private const string GUILD = '10';
+    private const string BOT = '500';
+    private const string OTHER_USER = '42';
+    private const string EMOJI = '800';
     private const MANAGE_GUILD_EXPRESSIONS = 1 << 30;
     private const CREATE_GUILD_EXPRESSIONS = 1 << 43;
 

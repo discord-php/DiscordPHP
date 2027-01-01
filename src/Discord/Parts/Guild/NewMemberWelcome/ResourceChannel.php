@@ -41,6 +41,7 @@ class ResourceChannel extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'channel_id',
         'title',

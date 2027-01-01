@@ -79,6 +79,7 @@ class GuildPreview extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'name',
@@ -96,6 +97,7 @@ class GuildPreview extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $visible = [
         'feature_animated_banner',
         'feature_animated_icon',
@@ -134,6 +136,7 @@ class GuildPreview extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $repositories = [
         'emojis' => EmojiRepository::class,
         'stickers' => StickerRepository::class,

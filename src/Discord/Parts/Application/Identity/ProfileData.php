@@ -28,6 +28,7 @@ use Discord\Parts\Part;
  */
 class ProfileData extends Part
 {
+    #[\Override]
     protected $fillable = ['primary', 'dynamic'];
 
     /** @return PrimaryProfileData|null */
@@ -62,6 +63,7 @@ class ProfileData extends Part
     }
 
     /** Serialize only supplied fields, without introducing null optional stats. */
+    #[\Override]
     public function jsonSerialize(): array
     {
         return $this->getRawAttributes();

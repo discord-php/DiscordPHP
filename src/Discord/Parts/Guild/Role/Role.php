@@ -53,13 +53,15 @@ use function React\Promise\reject;
 class Role extends Part implements Stringable
 {
     /** Role can be selected by members in an onboarding prompt. */
-    public const FLAG_IN_PROMPT = 1 << 0;
+    public const int FLAG_IN_PROMPT = 1 << 0;
     /** @deprecated 10.36.32 use `Role::FLAG_IN_PROMPT` */
-    public const IN_PROMPT = self::FLAG_IN_PROMPT;
+    #[\Deprecated(message: 'use `Role::FLAG_IN_PROMPT`', since: '10.36.32')]
+    public const int IN_PROMPT = self::FLAG_IN_PROMPT;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'name',
@@ -153,6 +155,7 @@ class Role extends Part implements Stringable
      *
      * @deprecated 10.18.2 Use `Role::setColors()`. Color will still be returned by the API, but using the colors field is recommended when doing requests.
      */
+    #[\Deprecated(message: 'Use `Role::setColors()`. Color will still be returned by the API, but using the colors field is recommended when doing requests.', since: '10.18.2')]
     public function setColor(int $red = 0, int $green = 0, int $blue = 0): void
     {
         $this->color = ($red * 16 ** 4 + $green * 16 ** 2 + $blue);
@@ -236,6 +239,7 @@ class Role extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/guild#create-guild-role-json-params
      */
+    #[\Override]
     public function getCreatableAttributes(): array
     {
         return $this->makeOptionalAttributes([
@@ -254,6 +258,7 @@ class Role extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/guild#modify-guild-role-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return $this->makeOptionalAttributes([
@@ -276,6 +281,7 @@ class Role extends Part implements Stringable
      *
      * @return RoleRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): RoleRepository|null
     {
         if (! isset($this->attributes['guild_id'])) {
@@ -291,6 +297,7 @@ class Role extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['guild_id'])) {
@@ -318,6 +325,7 @@ class Role extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [
@@ -330,6 +338,7 @@ class Role extends Part implements Stringable
      *
      * @return string A formatted mention.
      */
+    #[\Override]
     public function __toString(): string
     {
         return "<@&{$this->id}>";

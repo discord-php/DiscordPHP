@@ -31,6 +31,7 @@ class WelcomeMessage extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'author_ids',
         'message',

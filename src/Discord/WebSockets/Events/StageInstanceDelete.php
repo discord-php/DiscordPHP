@@ -29,6 +29,7 @@ class StageInstanceDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $stageInstancePart = null;

@@ -34,6 +34,7 @@ class ClientStatus extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'desktop',
         'mobile',

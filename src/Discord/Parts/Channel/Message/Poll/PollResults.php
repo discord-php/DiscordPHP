@@ -34,6 +34,7 @@ class PollResults extends Part
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected $fillable = [
         'is_finalized',
         'answer_counts',

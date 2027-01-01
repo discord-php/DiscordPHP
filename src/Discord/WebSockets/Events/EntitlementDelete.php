@@ -27,6 +27,7 @@ class EntitlementDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         if ($entitlementPart = yield $this->discord->application->entitlements->cachePull($data->id)) {

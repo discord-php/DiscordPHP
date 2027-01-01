@@ -95,6 +95,7 @@ class UnfurledMediaItem implements JsonSerializable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         return ['url' => $this->url];

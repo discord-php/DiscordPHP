@@ -49,11 +49,13 @@ class SessionLobbyRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [];
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Lobby::class;
 
     /**
@@ -90,7 +92,7 @@ class SessionLobbyRepository extends AbstractRepository
      *
      * @return PromiseInterface<Lobby>
      */
-    public function createOrJoin(string $secret, array $data = []): PromiseInterface
+    public function createOrJoin(#[\SensitiveParameter] string $secret, array $data = []): PromiseInterface
     {
         return $this->http()->put(Endpoint::LOBBIES, ['secret' => $secret] + $data)
             ->then($this->remember(...));

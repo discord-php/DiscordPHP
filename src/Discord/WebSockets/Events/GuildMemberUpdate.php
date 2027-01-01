@@ -28,6 +28,7 @@ class GuildMemberUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $memberPart = $oldMember = null;
@@ -44,10 +45,8 @@ class GuildMemberUpdate extends Event
             }
         }
 
-        if ($memberPart === null) {
-            /** @var Member */
-            $memberPart = $this->factory->part(Member::class, (array) $data, true);
-        }
+        /** @var Member */
+        $memberPart ??= $this->factory->part(Member::class, (array) $data, true);
 
         $guild?->members->set($data->user->id, $memberPart);
 

@@ -49,6 +49,7 @@ class GuildCreate extends Event
      *
      * @param GuildCreateData $data
      */
+    #[\Override]
     public function handle($data)
     {
         if (! empty($data->unavailable)) {

@@ -32,6 +32,7 @@ class MessageReactionAdd extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $guild = null;

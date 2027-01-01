@@ -19,7 +19,6 @@ use Discord\Parts\Part;
 use Discord\Parts\User\User;
 use Discord\Repository\ActivityInstanceRepository;
 use React\Promise\PromiseInterface;
-use Discord\Parts\Application\Application;
 
 /**
  * Represents an Activity Instance.
@@ -38,6 +37,7 @@ use Discord\Parts\Application\Application;
  */
 class ActivityInstance extends Part
 {
+    #[\Override]
     protected $fillable = [
         'application_id',
         'instance_id',
@@ -88,6 +88,7 @@ class ActivityInstance extends Part
      *
      * @return ActivityInstanceRepository The repository.
      */
+    #[\Override]
     public function getRepository(): ActivityInstanceRepository
     {
         return $this->discord->application->activity_instances;
@@ -96,6 +97,7 @@ class ActivityInstance extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         return $this->discord->application->activity_instances->save($this, $reason);

@@ -36,6 +36,7 @@ class UserRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'get' => Endpoint::USER,
     ];
@@ -43,6 +44,7 @@ class UserRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = User::class;
 
     /**

@@ -30,6 +30,7 @@ class Secrets extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'join',
         'spectate',

@@ -34,11 +34,13 @@ class CheckboxGroup extends Group
     /**
      * @inheritDoc
      */
-    public const USAGE = ['Modal'];
+    #[\Override]
+    public const array USAGE = ['Modal'];
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_CHECKBOX_GROUP;
 
     /**
@@ -70,7 +72,7 @@ class CheckboxGroup extends Group
     {
         $this->setCustomId($custom_id ?? self::generateUuid());
     }
-    
+
     /**
      * Creates a new checkbox group component.
      *
@@ -146,6 +148,7 @@ class CheckboxGroup extends Group
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [
@@ -157,7 +160,7 @@ class CheckboxGroup extends Group
         if (count($this->options) < 1 || count($this->options) > 10) {
             throw new \DomainException('CheckboxGroup must have between 1 and 10 options.');
         }
-        
+
         if (isset($this->min_values)) {
             $content['min_values'] = $this->min_values;
         }

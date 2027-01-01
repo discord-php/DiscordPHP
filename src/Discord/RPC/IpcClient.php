@@ -41,11 +41,11 @@ use function React\Promise\reject;
  */
 final class IpcClient extends EventEmitter
 {
-    private LoopInterface $loop;
+    private readonly LoopInterface $loop;
     private array $options;
-    private IpcSession $session;
-    private OutboundQueue $outbound;
-    private PendingRequests $pending;
+    private readonly IpcSession $session;
+    private readonly OutboundQueue $outbound;
+    private readonly PendingRequests $pending;
     private string $state = 'disconnected';
     private string $clientId = '';
     private int $generation = 0;
@@ -56,7 +56,7 @@ final class IpcClient extends EventEmitter
     /** Windows requires an injected asynchronous connector, such as WindowsPipeConnector. See guide/rpc.rst for options. */
     public function __construct(?LoopInterface $loop = null, ?ConnectorInterface $connector = null, array $options = [])
     {
-        $this->options = (new IpcOptions($options))->values();
+        $this->options = new IpcOptions($options)->values();
         $this->loop = $loop ?? Loop::get();
         $this->session = new IpcSession($this->loop, $connector, $this->options);
         $this->outbound = new OutboundQueue($this->loop, $this->options);
@@ -121,7 +121,7 @@ final class IpcClient extends EventEmitter
             $this->state = 'handshaking';
             $this->outbound->bind($connection);
             $this->outbound->control(0, json_encode(['v' => 1, 'client_id' => $this->clientId], JSON_THROW_ON_ERROR));
-        } catch (\Throwable $error) {
+        } catch (\Throwable) {
             if ($generation === $this->generation) {
                 $this->disconnect(new \RuntimeException('IPC connection setup failed.'));
             }

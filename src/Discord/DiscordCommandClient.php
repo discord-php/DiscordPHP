@@ -477,6 +477,7 @@ class DiscordCommandClient extends Discord
      *
      * @return mixed
      */
+    #[\Override]
     public function __get(string $name)
     {
         static $allowed = ['commands', 'aliases'];

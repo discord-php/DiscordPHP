@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Discord\Scripts;
 
 /** Maps explicitly selected response schemas to source files. */
-final class OpenApiAutoCodeMapper
+final readonly class OpenApiAutoCodeMapper
 {
     private OpenApiAutoCodeTargetLoader $targetLoader;
 

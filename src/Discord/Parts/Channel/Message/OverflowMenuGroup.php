@@ -27,6 +27,7 @@ use Discord\Parts\Part;
  */
 class OverflowMenuGroup extends Part
 {
+    #[\Override]
     protected $fillable = ['label', 'components'];
 
     /**

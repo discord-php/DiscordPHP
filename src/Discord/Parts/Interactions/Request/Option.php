@@ -37,6 +37,7 @@ class Option extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'name',
         'type',
@@ -58,6 +59,7 @@ class Option extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [];

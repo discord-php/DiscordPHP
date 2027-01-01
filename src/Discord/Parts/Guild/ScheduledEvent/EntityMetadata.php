@@ -30,6 +30,7 @@ class EntityMetadata extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'location',
     ];

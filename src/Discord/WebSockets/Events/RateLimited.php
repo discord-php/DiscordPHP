@@ -30,6 +30,7 @@ class RateLimited extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         return $this->factory->part(RateLimitedPart::class, (array) $data, true);

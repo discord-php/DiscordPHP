@@ -35,6 +35,7 @@ class ModalSubmit extends Interaction
      *
      * @return ModalSubmitData
      */
+    #[\Override]
     protected function getDataAttribute(): ModalSubmitData
     {
         $adata = $this->attributes['data'];

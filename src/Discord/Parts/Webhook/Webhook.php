@@ -59,15 +59,16 @@ use function React\Promise\reject;
 class Webhook extends Part
 {
     /** Incoming Webhooks can post messages to channels with a generated token. */
-    public const TYPE_INCOMING = 1;
+    public const int TYPE_INCOMING = 1;
     /** Channel Follower Webhooks are internal webhooks used with Channel Following to post new messages into channels. */
-    public const TYPE_CHANNEL_FOLLOWER = 2;
+    public const int TYPE_CHANNEL_FOLLOWER = 2;
     /** Application webhooks are webhooks used with Interactions. */
-    public const TYPE_APPLICATION = 3;
+    public const int TYPE_APPLICATION = 3;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',
@@ -86,6 +87,7 @@ class Webhook extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $repositories = [
         'messages' => WebhookMessageRepository::class,
     ];
@@ -444,6 +446,7 @@ class Webhook extends Part
      *
      * @link https://docs.discord.com/developers/resources/webhook#create-webhook-json-params
      */
+    #[\Override]
     public function getCreatableAttributes(): array
     {
         return [
@@ -458,6 +461,7 @@ class Webhook extends Part
      *
      * @link https://docs.discord.com/developers/resources/webhook#modify-webhook-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return $this->makeOptionalAttributes([
@@ -476,6 +480,7 @@ class Webhook extends Part
      *
      * @return WebhookRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): WebhookRepository|null
     {
         if (! isset($this->attributes['channel_id'])) {
@@ -491,6 +496,7 @@ class Webhook extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (! isset($this->attributes['channel_id'])) {
@@ -512,6 +518,7 @@ class Webhook extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         $attr = [

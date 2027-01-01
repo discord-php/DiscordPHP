@@ -48,7 +48,7 @@ use Discord\Helpers\ExCollectionInterface;
  */
 class EmbedPollResult extends Embed
 {
-    public const TYPE = self::TYPE_POLL_RESULT;
+    public const string TYPE = self::TYPE_POLL_RESULT;
 
     /**
      * Gets the poll fields attribute.

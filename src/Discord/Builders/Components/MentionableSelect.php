@@ -37,6 +37,7 @@ class MentionableSelect extends SelectMenu
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_MENTIONABLE_SELECT;
 
     /**

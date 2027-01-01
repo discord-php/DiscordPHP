@@ -30,6 +30,7 @@ class GuildScheduledEventUserRemove extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var ScheduledEventUserData */

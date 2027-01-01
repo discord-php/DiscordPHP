@@ -50,6 +50,7 @@ class MessageInteractionMetadata extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',
@@ -70,6 +71,7 @@ class MessageInteractionMetadata extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $hidden = [
         'guild_id',
         'channel_id',

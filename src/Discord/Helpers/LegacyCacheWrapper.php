@@ -33,6 +33,7 @@ final class LegacyCacheWrapper extends CacheWrapper
      *
      * @var ?Part[] Cache Key => Cache Part.
      */
+    #[\Override]
     protected $items;
 
     /**
@@ -52,6 +53,7 @@ final class LegacyCacheWrapper extends CacheWrapper
     }
 
     /** No-op; the legacy wrapper holds no external listeners to detach. */
+    #[\Override]
     public function __destruct()
     {
     }
@@ -64,6 +66,7 @@ final class LegacyCacheWrapper extends CacheWrapper
      *
      * @return PromiseInterface<mixed>
      */
+    #[\Override]
     public function get($key, $default = null)
     {
         return resolve($this->items[$key] ?? $default);
@@ -77,6 +80,7 @@ final class LegacyCacheWrapper extends CacheWrapper
      *
      * @return PromiseInterface<bool>
      */
+    #[\Override]
     public function set($key, $value, $ttl = null)
     {
         $this->items[$key] = $value;
@@ -91,6 +95,7 @@ final class LegacyCacheWrapper extends CacheWrapper
      *
      * @return PromiseInterface<bool>
      */
+    #[\Override]
     public function delete($key)
     {
         if (! array_key_exists($key, $this->items)) {
@@ -110,6 +115,7 @@ final class LegacyCacheWrapper extends CacheWrapper
      *
      * @return PromiseInterface<array>
      */
+    #[\Override]
     public function getMultiple(array $keys, $default = null)
     {
         $items = [];
@@ -127,6 +133,7 @@ final class LegacyCacheWrapper extends CacheWrapper
      *
      * @return PromiseInterface<bool>
      */
+    #[\Override]
     public function setMultiple(array $values, $ttl = null)
     {
         foreach ($values as $key => $value) {
@@ -143,6 +150,7 @@ final class LegacyCacheWrapper extends CacheWrapper
      *
      * @return PromiseInterface<bool>
      */
+    #[\Override]
     public function deleteMultiple(array $keys)
     {
         foreach ($keys as $key) {
@@ -157,6 +165,7 @@ final class LegacyCacheWrapper extends CacheWrapper
      *
      * @return PromiseInterface<bool>
      */
+    #[\Override]
     public function clear()
     {
         $this->items = [];
@@ -171,6 +180,7 @@ final class LegacyCacheWrapper extends CacheWrapper
      *
      * @return PromiseInterface<bool>
      */
+    #[\Override]
     public function has($key)
     {
         return resolve(array_key_exists($key, $this->items));
@@ -183,6 +193,7 @@ final class LegacyCacheWrapper extends CacheWrapper
      *
      * @todo PHP 8.5 clone($part, ['attributes' => $part->getRawAttributes()])
      */
+    #[\Override]
     public function serializer($part)
     {
         return (object) (get_object_vars($part) + ['attributes' => $part->getRawAttributes()]);
@@ -193,6 +204,7 @@ final class LegacyCacheWrapper extends CacheWrapper
      *
      * @return ?Part
      */
+    #[\Override]
     public function unserializer($value)
     {
         if (empty($value->attributes)) {

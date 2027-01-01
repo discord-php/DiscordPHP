@@ -28,6 +28,7 @@ class GuildSoundboardSoundUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $newPart = $oldPart = null;

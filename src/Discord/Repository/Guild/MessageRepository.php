@@ -53,11 +53,13 @@ class MessageRepository extends AbstractRepository
      *
      * @var string Discriminator.
      */
+    #[\Override]
     protected $discrim = 'analytics_id';
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_MESSAGES_SEARCH,
     ];
@@ -65,6 +67,7 @@ class MessageRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = GuildSearch::class;
 
     /**
@@ -97,6 +100,7 @@ class MessageRepository extends AbstractRepository
      *
      * @throws \Exception
      */
+    #[\Override]
     public function freshen(array $queryparams = []): PromiseInterface
     {
         if (empty($queryparams)) {
@@ -124,6 +128,7 @@ class MessageRepository extends AbstractRepository
      *
      * @return PromiseInterface<static>
      */
+    #[\Override]
     protected function cacheFreshen($response): PromiseInterface
     {
         return $this->cache->set($response->{$this->discrim}, $response)->then(fn ($success) => $this);

@@ -39,6 +39,7 @@ class CommandPermissionsRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_APPLICATION_COMMANDS_PERMISSIONS,
         'get' => Endpoint::GUILD_APPLICATION_COMMAND_PERMISSIONS,
@@ -47,6 +48,7 @@ class CommandPermissionsRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = CommandPermissions::class;
 
     /**

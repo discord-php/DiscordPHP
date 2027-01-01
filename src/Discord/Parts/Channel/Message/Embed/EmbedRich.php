@@ -16,5 +16,5 @@ namespace Discord\Parts\Channel\Message\Embed;
 
 class EmbedRich extends Embed
 {
-    public const TYPE = self::TYPE_RICH;
+    public const string TYPE = self::TYPE_RICH;
 }

@@ -36,6 +36,7 @@ class Nameplate extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id', // @internal
         'sku_id',

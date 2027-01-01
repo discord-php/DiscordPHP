@@ -207,6 +207,7 @@ class ModalBuilder extends Builder implements JsonSerializable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         foreach ($this->components as $component) {

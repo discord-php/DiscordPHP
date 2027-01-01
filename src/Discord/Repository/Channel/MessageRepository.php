@@ -39,6 +39,7 @@ class MessageRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'get' => Endpoint::CHANNEL_MESSAGE,
         'update' => Endpoint::CHANNEL_MESSAGE,
@@ -48,6 +49,7 @@ class MessageRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Message::class;
 
     /**

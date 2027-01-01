@@ -38,6 +38,7 @@ class PrivateChannelRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'get' => Endpoint::CHANNEL,
     ];
@@ -45,6 +46,7 @@ class PrivateChannelRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Channel::class;
 
     /**

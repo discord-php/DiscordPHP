@@ -31,6 +31,7 @@ class CheckboxGroup extends Interactive
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

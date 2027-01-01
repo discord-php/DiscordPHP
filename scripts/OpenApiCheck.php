@@ -37,27 +37,27 @@ use Discord\Http\Endpoint;
 final class OpenApiCheck
 {
     /** The repository Discord publishes the description in. */
-    public const REPOSITORY = 'discord/discord-api-spec';
+    public const string REPOSITORY = 'discord/discord-api-spec';
 
     /** The preview edition, within that repository. */
-    public const FILE = 'specs/openapi_preview.json';
+    public const string FILE = 'specs/openapi_preview.json';
 
     /** The stable edition, which leaves out what is still being rolled out. */
-    public const STABLE_FILE = 'specs/openapi.json';
+    public const string STABLE_FILE = 'specs/openapi.json';
 
     /** The mark on a line of the report for something only the preview edition describes. */
-    public const PREVIEW_ONLY = '[preview only]';
+    public const string PREVIEW_ONLY = '[preview only]';
 
     /** The reason recorded for a gap the baseline has not explained yet. */
-    public const UNEXPLAINED = 'Not implemented yet.';
+    public const string UNEXPLAINED = 'Not implemented yet.';
 
     /** The request each key of a repository's `$endpoints` table sends, as AbstractRepositoryTrait uses it. */
-    private const REPOSITORY_KEYS = ['all' => 'GET', 'get' => 'GET', 'create' => 'POST', 'update' => 'PATCH', 'delete' => 'DELETE'];
+    private const array REPOSITORY_KEYS = ['all' => 'GET', 'get' => 'GET', 'create' => 'POST', 'update' => 'PATCH', 'delete' => 'DELETE'];
 
-    private const METHODS = ['get', 'post', 'put', 'patch', 'delete'];
+    private const array METHODS = ['get', 'post', 'put', 'patch', 'delete'];
 
     /** A request built for the HTTP driver, whose second argument is its method. */
-    private const DRIVER_REQUEST = "/new\\s+Request\\s*\\([^;,]*,\\s*'(get|post|put|patch|delete)'/i";
+    private const string DRIVER_REQUEST = "/new\\s+Request\\s*\\([^;,]*,\\s*'(get|post|put|patch|delete)'/i";
 
     /**
      * Runs the check, printing a report, and returns the exit status: 0 when there is nothing new since
@@ -219,7 +219,7 @@ final class OpenApiCheck
     {
         $constants = [];
 
-        foreach ((new \ReflectionClass(Endpoint::class))->getConstants() as $name => $value) {
+        foreach (new \ReflectionClass(Endpoint::class)->getConstants() as $name => $value) {
             if (is_string($value) && 'REGEX' !== $name) {
                 $constants[$name] = $value;
             }
@@ -261,7 +261,7 @@ final class OpenApiCheck
 
         ksort($uses);
 
-        return array_map(static fn (array $methods): array => array_keys($methods), $uses);
+        return array_map(array_keys(...), $uses);
     }
 
     /**
@@ -915,7 +915,7 @@ final class OpenApiCheck
             // The variable may be wrapped on the way, as in ->get(Endpoint::bind((string) $endpoint, …)).
             // Or a request run through the driver: new Request($deferred, 'get', $endpoint, …).
             if (preg_match_all('/(?:->(get|post|put|patch|delete)\s*\(|new\s+Request\s*\([^;,]*,\s*\'(get|post|put|patch|delete)\'\s*,)[^;]{0,160}?'.preg_quote($assigned[1], '/').'\b/i', $after, $sent)) {
-                return array_values(array_unique(array_map('strtoupper', array_filter([...$sent[1], ...$sent[2]]))));
+                return array_values(array_unique(array_map(strtoupper(...), array_filter([...$sent[1], ...$sent[2]]))));
             }
         }
 

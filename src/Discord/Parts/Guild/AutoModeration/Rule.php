@@ -61,6 +61,7 @@ class Rule extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'guild_id',
@@ -76,27 +77,27 @@ class Rule extends Part
     ];
 
     /** Check if content contains words from a user defined list of keywords. */
-    public const TRIGGER_TYPE_KEYWORD = 1;
+    public const int TRIGGER_TYPE_KEYWORD = 1;
     /** Check if content represents generic spam. */
-    public const TRIGGER_TYPE_SPAM = 3;
+    public const int TRIGGER_TYPE_SPAM = 3;
     /** Check if content contains words from internal pre-defined wordsets. */
-    public const TRIGGER_TYPE_KEYWORD_PRESET = 4;
+    public const int TRIGGER_TYPE_KEYWORD_PRESET = 4;
     /** Check if content contains more unique mentions than allowed. */
-    public const TRIGGER_TYPE_MENTION_SPAM = 5;
+    public const int TRIGGER_TYPE_MENTION_SPAM = 5;
     /** Check if member profile contains words from a user defined list of keywords. */
-    public const TRIGGER_TYPE_PROFILE = 6;
+    public const int TRIGGER_TYPE_PROFILE = 6;
 
     /** Words that may be considered forms of swearing or cursing. */
-    public const KEYWORD_PRESET_TYPE_PROFANITY = 1;
+    public const int KEYWORD_PRESET_TYPE_PROFANITY = 1;
     /** Words that refer to sexually explicit behavior or activity. */
-    public const KEYWORD_PRESET_TYPE_SEXUAL_CONTENT = 2;
+    public const int KEYWORD_PRESET_TYPE_SEXUAL_CONTENT = 2;
     /** Personal insults or words that may be considered hate speech. */
-    public const KEYWORD_PRESET_TYPE_SLURS = 3;
+    public const int KEYWORD_PRESET_TYPE_SLURS = 3;
 
     /** When a member sends or edits a message in the guild. */
-    public const EVENT_TYPE_MESSAGE_SEND = 1;
+    public const int EVENT_TYPE_MESSAGE_SEND = 1;
     /** When a member edits their profile. */
-    public const EVENT_TYPE_MEMBER_UPDATE = 2;
+    public const int EVENT_TYPE_MEMBER_UPDATE = 2;
 
     /**
      * Returns the guild attribute.
@@ -193,6 +194,7 @@ class Rule extends Part
      *
      * @link https://docs.discord.com/developers/resources/auto-moderation#create-auto-moderation-rule-json-params
      */
+    #[\Override]
     public function getCreatableAttributes(): array
     {
         $attr = [
@@ -220,6 +222,7 @@ class Rule extends Part
      *
      * @link https://docs.discord.com/developers/resources/auto-moderation#modify-auto-moderation-rule-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         $attr = [
@@ -247,6 +250,7 @@ class Rule extends Part
      *
      * @return AutoModerationRuleRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): AutoModerationRuleRepository|null
     {
         if (! isset($this->attributes['guild_id'])) {
@@ -262,6 +266,7 @@ class Rule extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['guild_id'])) {
@@ -283,6 +288,7 @@ class Rule extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

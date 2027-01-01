@@ -48,7 +48,7 @@ final class DeletedChildTest extends DiscordTestCase
             [$guild, $deletedChannel, $otherChannel] = $this->guildWithTwoChannels($mock);
             $mock->guilds->pushItem($guild);
 
-            promiseFromGenerator((new ChannelDelete($mock))->handle((object) ['id' => '101', 'guild_id' => '10', 'type' => Channel::TYPE_GUILD_TEXT]))
+            promiseFromGenerator(new ChannelDelete($mock)->handle((object) ['id' => '101', 'guild_id' => '10', 'type' => Channel::TYPE_GUILD_TEXT]))
                 ->then(function () use ($guild, $deletedChannel, $otherChannel) {
                     $this->assertFalse($deletedChannel->created);
                     $this->assertTrue($guild->created);

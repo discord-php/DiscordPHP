@@ -23,10 +23,10 @@ namespace Discord\Voice;
  *
  * @since 3.2.0
  */
-class VoicePacket
+class VoicePacket implements \Stringable
 {
-    public const RTP_HEADER_BYTE_LENGTH = 12;
-    public const AUTH_TAG_LENGTH = 16;
+    public const int RTP_HEADER_BYTE_LENGTH = 12;
+    public const int AUTH_TAG_LENGTH = 16;
 
     /**
      * Bit index 0 and 1 represent the RTP Protocol version used. Discord uses the latest RTP protocol version, 2.
@@ -34,7 +34,7 @@ class VoicePacket
      * Bit index 3 represents if we use extensions.
      * Bit index 4 to 7 represent the CC or CSRC count. CSRC is Combined SSRC.
      */
-    public const RTP_VERSION_PAD_EXTEND = 0x80;
+    public const int RTP_VERSION_PAD_EXTEND = 0x80;
     /**
      * This is Discord's RTP Profile Payload type,
      * which is the same as Opus audio RTP stream's default payload type of 120 (0x78 & 0x7F).
@@ -42,13 +42,13 @@ class VoicePacket
      * @link https://www.opus-codec.org/docs/opus-tools/opusrtp.html
      * @link https://datatracker.ietf.org/doc/html/rfc3551
      */
-    public const RTP_PAYLOAD_TYPE = 0x78;
+    public const int RTP_PAYLOAD_TYPE = 0x78;
 
-    public const RTP_VERSION_PAD_EXTEND_INDEX = 0;
-    public const RTP_PAYLOAD_INDEX = 1;
-    public const SEQ_INDEX = 2;
-    public const TIMESTAMP_INDEX = 4;
-    public const SSRC_INDEX = 8;
+    public const int RTP_VERSION_PAD_EXTEND_INDEX = 0;
+    public const int RTP_PAYLOAD_INDEX = 1;
+    public const int SEQ_INDEX = 2;
+    public const int TIMESTAMP_INDEX = 4;
+    public const int SSRC_INDEX = 8;
 
     /**
      * The voice packet buffer.
@@ -173,6 +173,7 @@ class VoicePacket
      *
      * @deprecated 10.41.0 Use `VoiceGroupCrypto::encryptRTPPacket()`
      */
+    #[\Deprecated(message: 'Use `VoiceGroupCrypto::encryptRTPPacket()`', since: '10.41.0')]
     protected function initBufferEncryption(string $data, #[\SensitiveParameter] string $key): void
     {
         $header = (string) $this->buildHeader();
@@ -294,6 +295,7 @@ class VoicePacket
      *
      * @return string
      */
+    #[\Override]
     public function __toString(): string
     {
         return (string) $this->buffer;

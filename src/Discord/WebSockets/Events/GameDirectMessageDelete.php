@@ -33,6 +33,7 @@ class GameDirectMessageDelete extends Event
      *
      * @return GameDirectMessage The deleted message, as it was.
      */
+    #[\Override]
     public function handle($data)
     {
         return $this->factory->part(GameDirectMessage::class, (array) $data, false);

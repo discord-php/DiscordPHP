@@ -16,5 +16,5 @@ namespace Discord\Parts\Channel\Message\Embed;
 
 class EmbedGifv extends Embed
 {
-    public const TYPE = self::TYPE_GIFV;
+    public const string TYPE = self::TYPE_GIFV;
 }

@@ -137,7 +137,7 @@ class Command
         $this->client = $client;
         $this->command = $command;
         $this->callable = $callable;
-        
+
         $options = $this->resolveOptions($options);
 
         $this->options = $options;

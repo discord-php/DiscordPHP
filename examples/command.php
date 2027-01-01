@@ -138,7 +138,7 @@ class DiceRollHandler
         $message = sprintf('%s rolled %s with a %s-sided die', $interaction->user, random_int(1, $sides), $sides);
 
         // respond to the command with an interaction message
-        $interaction->respondWithMessage((new MessageBuilder)->setContent($message));
+        $interaction->respondWithMessage(new MessageBuilder()->setContent($message));
     }
 
     /**

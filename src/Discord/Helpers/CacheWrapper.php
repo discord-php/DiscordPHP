@@ -465,7 +465,7 @@ class CacheWrapper
             if ($this->interface instanceof \React\Cache\CacheInterface) {
                 $tmp = unserialize($value);
                 if ($tmp === false) {
-                    $this->discord->getLogger()->error('Malformed cache serialization', ['class' => $this->class, 'interface' => get_class($this->interface), 'serialized' => $value]);
+                    $this->discord->getLogger()->error('Malformed cache serialization', ['class' => $this->class, 'interface' => $this->interface::class, 'serialized' => $value]);
 
                     return null;
                 }
@@ -474,10 +474,10 @@ class CacheWrapper
         }
 
         if (empty($value->attributes)) {
-            $this->discord->getLogger()->warning('Cached Part::$attributes is empty', ['class' => $this->class, 'interface' => get_class($this->interface), 'data' => $value]);
+            $this->discord->getLogger()->warning('Cached Part::$attributes is empty', ['class' => $this->class, 'interface' => $this->interface::class, 'data' => $value]);
         }
         if (empty($value->created)) {
-            $this->discord->getLogger()->warning('Cached Part::$created is empty', ['class' => $this->class, 'interface' => get_class($this->interface), 'data' => $value]);
+            $this->discord->getLogger()->warning('Cached Part::$created is empty', ['class' => $this->class, 'interface' => $this->interface::class, 'data' => $value]);
         }
         $part = $this->discord->getFactory()->part($this->class, $value->attributes, $value->created);
         foreach ($value as $name => $var) {

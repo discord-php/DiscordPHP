@@ -35,6 +35,7 @@ class ApplicationCommand extends Interaction
      *
      * @return ApplicationCommandData
      */
+    #[\Override]
     protected function getDataAttribute(): ApplicationCommandData
     {
         $adata = $this->attributes['data'];

@@ -16,5 +16,5 @@ namespace Discord\Parts\Channel\Message\Embed;
 
 class EmbedLink extends Embed
 {
-    public const TYPE = self::TYPE_LINK;
+    public const string TYPE = self::TYPE_LINK;
 }

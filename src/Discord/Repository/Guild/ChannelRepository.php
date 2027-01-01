@@ -14,7 +14,6 @@ declare(strict_types=1);
 
 namespace Discord\Repository\Guild;
 
-use Discord\Builders\Builder;
 use Discord\Builders\ChannelBuilder;
 use Discord\Http\Endpoint;
 use Discord\Parts\Channel\Channel;
@@ -40,6 +39,7 @@ class ChannelRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_CHANNELS,
         'get' => Endpoint::CHANNEL,
@@ -51,6 +51,7 @@ class ChannelRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Channel::class;
 
     /**
@@ -67,6 +68,7 @@ class ChannelRepository extends AbstractRepository
      *
      * @return PromiseInterface<Channel>
      */
+    #[\Deprecated(message: 'use `ChannelBuilder::create($repository)`', since: '10.41.3')]
     public function createChannel($guild, $channel, ?string $reason = null): PromiseInterface
     {
         return $this->build($guild, $channel, $reason);
@@ -86,6 +88,7 @@ class ChannelRepository extends AbstractRepository
      *
      * @return PromiseInterface<Channel>
      */
+    #[\Deprecated(message: 'Use `ChannelBuilder::create($repository)`', since: '10.41.0')]
     public function build($guild, $channel, ?string $reason = null): PromiseInterface
     {
         if (! is_string($guild)) {

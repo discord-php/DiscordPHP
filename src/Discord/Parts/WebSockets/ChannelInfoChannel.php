@@ -28,6 +28,7 @@ use Discord\Parts\Part;
 class ChannelInfoChannel extends Part
 {
     /** @inheritDoc */
+    #[\Override]
     protected $fillable = [
         'id',
         'status',

@@ -30,13 +30,15 @@ namespace Discord\Builders\Components;
  */
 class FileUpload extends Interactive
 {
-    public const USAGE = ['Modal'];
+    #[\Override]
+    public const array USAGE = ['Modal'];
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_FILE_UPLOAD;
 
     /**
@@ -176,6 +178,7 @@ class FileUpload extends Interactive
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

@@ -48,7 +48,7 @@ class GameDirectMessage extends Message
     /**
      * The fields Discord adds to a message for these events.
      */
-    protected const GAME_FILLABLE = [
+    protected const array GAME_FILLABLE = [
         'channel',
         'recipient_id',
         'lobby_id',
@@ -93,6 +93,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function startThread(array|string $options, string|null|int $reason = null, ?string $_reason = null): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -103,6 +104,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function reply($message): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -113,6 +115,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function crosspost(): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -123,6 +126,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`, and sets no timer.
      */
+    #[\Override]
     public function delayedReply($message, int $delay, &$timer = null): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -133,6 +137,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`, and sets no timer.
      */
+    #[\Override]
     public function delayedDelete(int $delay, &$timer = null): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -143,6 +148,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function react($emoticon): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -153,6 +159,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function deleteReaction(int $type, $emoticon = null, ?string $id = null): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -163,6 +170,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function deleteAllReactions(): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -173,6 +181,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function deleteOwnReaction($emoticon): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -183,6 +192,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function deleteUserReaction($emoticon, string $user_id): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -193,6 +203,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function deleteEmojiReactions($emoticon): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -203,6 +214,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function edit(MessageBuilder $message): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -213,6 +225,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function delete(?string $reason = null): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -223,6 +236,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function createReactionCollector(callable $filter, array $options = []): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -233,6 +247,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function addEmbed(Embed $embed): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -243,6 +258,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -253,6 +269,7 @@ class GameDirectMessage extends Message
      *
      * @return PromiseInterface Rejects with a `\BadMethodCallException`.
      */
+    #[\Override]
     public function fetch(): PromiseInterface
     {
         return $this->notInChannel(__FUNCTION__);
@@ -263,6 +280,7 @@ class GameDirectMessage extends Message
      *
      * @return bool Always false.
      */
+    #[\Override]
     public function isDeletable(): bool
     {
         return false;
@@ -314,6 +332,7 @@ class GameDirectMessage extends Message
      *
      * @return Channel The DM channel Discord attached, else the cached private channel, else a DM with only the author.
      */
+    #[\Override]
     protected function getChannelAttribute(): Channel
     {
         if (isset($this->attributes['channel'])) {

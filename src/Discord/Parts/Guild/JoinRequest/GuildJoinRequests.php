@@ -30,6 +30,7 @@ use Discord\Parts\Part;
 class GuildJoinRequests extends Part
 {
     /** @inheritDoc */
+    #[\Override]
     protected $fillable = [
         'total',
         'guild_join_requests',

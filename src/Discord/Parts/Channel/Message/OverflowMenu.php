@@ -27,6 +27,7 @@ use Discord\Helpers\ExCollectionInterface;
  */
 class OverflowMenu extends Component
 {
+    #[\Override]
     protected $fillable = ['type', 'id', 'groups'];
 
     /**

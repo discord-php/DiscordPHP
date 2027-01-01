@@ -42,6 +42,7 @@ class ScheduledEventRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_SCHEDULED_EVENTS,
         'get' => Endpoint::GUILD_SCHEDULED_EVENT,
@@ -53,6 +54,7 @@ class ScheduledEventRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = ScheduledEvent::class;
 
     /**
@@ -62,6 +64,7 @@ class ScheduledEventRepository extends AbstractRepository
      *
      * @return PromiseInterface<ScheduledEvent>
      */
+    #[\Override]
     public function fetch(string $id, bool $fresh = false, bool $with_user_count = false): PromiseInterface
     {
         if (! $with_user_count) {

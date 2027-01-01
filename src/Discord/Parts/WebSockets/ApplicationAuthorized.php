@@ -38,6 +38,7 @@ class ApplicationAuthorized extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'integration_type',
         'user',

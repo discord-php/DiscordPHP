@@ -31,6 +31,7 @@ class Provider extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'name',
         'url',

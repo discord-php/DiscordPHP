@@ -38,6 +38,7 @@ class RoleTags extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'bot_id',
         'integration_id',

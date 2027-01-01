@@ -47,6 +47,7 @@ class Ready extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'streams',
         'ssrc',

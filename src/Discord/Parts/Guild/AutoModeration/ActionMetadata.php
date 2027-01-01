@@ -33,6 +33,7 @@ class ActionMetadata extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'channel_id',
         'duration_seconds',
@@ -42,6 +43,7 @@ class ActionMetadata extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getPublicAttributes(): array
     {
         // Return raw as the attributes might only contain one of the fillable

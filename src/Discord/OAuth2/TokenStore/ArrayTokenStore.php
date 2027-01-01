@@ -32,11 +32,13 @@ final class ArrayTokenStore implements TokenStoreInterface
     /** @var array<string, AccessToken> */
     private array $tokens = [];
 
+    #[\Override]
     public function get(string $key): PromiseInterface
     {
         return resolve($this->tokens[$key] ?? null);
     }
 
+    #[\Override]
     public function set(string $key, AccessToken $token): PromiseInterface
     {
         $this->tokens[$key] = $token;
@@ -44,6 +46,7 @@ final class ArrayTokenStore implements TokenStoreInterface
         return resolve(true);
     }
 
+    #[\Override]
     public function delete(string $key): PromiseInterface
     {
         unset($this->tokens[$key]);

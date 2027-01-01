@@ -30,6 +30,7 @@ class MediaGalleryItem extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'media',
         'description',

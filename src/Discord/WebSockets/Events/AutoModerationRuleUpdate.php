@@ -28,6 +28,7 @@ class AutoModerationRuleUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $rulePart = $oldRule = null;
@@ -44,10 +45,8 @@ class AutoModerationRuleUpdate extends Event
             }
         }
 
-        if ($rulePart === null) {
-            /** @var Rule */
-            $rulePart = $this->factory->part(Rule::class, (array) $data, true);
-        }
+        /** @var Rule */
+        $rulePart ??= $this->factory->part(Rule::class, (array) $data, true);
 
         $guild?->auto_moderation_rules->set($data->id, $rulePart);
 

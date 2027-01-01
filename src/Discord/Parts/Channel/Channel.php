@@ -102,38 +102,38 @@ class Channel extends Part implements Stringable
     use ChannelTrait;
 
     /** A text channel within a server. */
-    public const TYPE_GUILD_TEXT = 0;
+    public const int TYPE_GUILD_TEXT = 0;
     /** A direct message between users. */
-    public const TYPE_DM = 1;
+    public const int TYPE_DM = 1;
     /** A voice channel within a server. */
-    public const TYPE_GUILD_VOICE = 2;
+    public const int TYPE_GUILD_VOICE = 2;
     /** A direct message between multiple users. */
-    public const TYPE_GROUP_DM = 3;
+    public const int TYPE_GROUP_DM = 3;
 
     /** An organizational category that contains up to 50 channels. */
-    public const TYPE_GUILD_CATEGORY = 4;
+    public const int TYPE_GUILD_CATEGORY = 4;
     /** A channel that users can follow and crosspost into their own server (formerly news channels). */
-    public const TYPE_GUILD_ANNOUNCEMENT = 5;
+    public const int TYPE_GUILD_ANNOUNCEMENT = 5;
     /** A temporary sub-channel within a `GUILD_ANNOUNCEMENT` channel. */
-    public const TYPE_ANNOUNCEMENT_THREAD = 10;
+    public const int TYPE_ANNOUNCEMENT_THREAD = 10;
     /** A temporary sub-channel within a `GUILD_TEXT` or `GUILD_FORUM` channel. */
-    public const TYPE_PUBLIC_THREAD = 11;
+    public const int TYPE_PUBLIC_THREAD = 11;
     /** A temporary sub-channel within a `GUILD_TEXT` channel that is only viewable by those invited and those with the `MANAGE_THREADS` permission. */
-    public const TYPE_PRIVATE_THREAD = 12;
+    public const int TYPE_PRIVATE_THREAD = 12;
     /** A voice channel for hosting events with an audience. */
-    public const TYPE_GUILD_STAGE_VOICE = 13;
+    public const int TYPE_GUILD_STAGE_VOICE = 13;
     /** The channel in a hub containing the listed servers. */
-    public const TYPE_GUILD_DIRECTORY = 14;
+    public const int TYPE_GUILD_DIRECTORY = 14;
     /** Channel that can only contain threads. */
-    public const TYPE_GUILD_FORUM = 15;
+    public const int TYPE_GUILD_FORUM = 15;
     /**
      * Channel that can only contain threads, similar to `GUILD_FORUM` channels.
      *
      * Only in Discord's OpenAPI preview: it may change or be removed at any time.
      */
-    public const TYPE_GUILD_MEDIA = 16;
+    public const int TYPE_GUILD_MEDIA = 16;
 
-    public const TYPES = [
+    public const array TYPES = [
         self::TYPE_GUILD_TEXT => GuildText::class,
         self::TYPE_DM => DM::class,
         self::TYPE_GUILD_VOICE => GuildVoice::class,
@@ -150,61 +150,75 @@ class Channel extends Part implements Stringable
     ];
 
     /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_TEXT` */
-    public const TYPE_TEXT = self::TYPE_GUILD_TEXT;
+    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_TEXT`', since: '10.0.0')]
+    public const int TYPE_TEXT = self::TYPE_GUILD_TEXT;
     /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_VOICE` */
-    public const TYPE_VOICE = self::TYPE_GUILD_VOICE;
+    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_VOICE`', since: '10.0.0')]
+    public const int TYPE_VOICE = self::TYPE_GUILD_VOICE;
     /** @deprecated 10.0.0 Use `Channel::TYPE_GROUP_DM` */
-    public const TYPE_GROUP = self::TYPE_GROUP_DM;
+    #[\Deprecated(message: 'Use `Channel::TYPE_GROUP_DM`', since: '10.0.0')]
+    public const int TYPE_GROUP = self::TYPE_GROUP_DM;
     /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_CATEGORY` */
-    public const TYPE_CATEGORY = self::TYPE_GUILD_CATEGORY;
+    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_CATEGORY`', since: '10.0.0')]
+    public const int TYPE_CATEGORY = self::TYPE_GUILD_CATEGORY;
     /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_ANNOUNCEMENT` */
-    public const TYPE_NEWS = self::TYPE_GUILD_ANNOUNCEMENT;
+    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_ANNOUNCEMENT`', since: '10.0.0')]
+    public const int TYPE_NEWS = self::TYPE_GUILD_ANNOUNCEMENT;
     /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_ANNOUNCEMENT` */
-    public const TYPE_ANNOUNCEMENT = self::TYPE_GUILD_ANNOUNCEMENT;
+    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_ANNOUNCEMENT`', since: '10.0.0')]
+    public const int TYPE_ANNOUNCEMENT = self::TYPE_GUILD_ANNOUNCEMENT;
     /** @deprecated 10.0.0 Use `Channel::TYPE_ANNOUNCEMENT_THREAD` */
-    public const TYPE_NEWS_THREAD = self::TYPE_ANNOUNCEMENT_THREAD;
+    #[\Deprecated(message: 'Use `Channel::TYPE_ANNOUNCEMENT_THREAD`', since: '10.0.0')]
+    public const int TYPE_NEWS_THREAD = self::TYPE_ANNOUNCEMENT_THREAD;
     /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_STAGE_VOICE` */
-    public const TYPE_STAGE_CHANNEL = self::TYPE_GUILD_STAGE_VOICE;
+    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_STAGE_VOICE`', since: '10.0.0')]
+    public const int TYPE_STAGE_CHANNEL = self::TYPE_GUILD_STAGE_VOICE;
     /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_DIRECTORY` */
-    public const TYPE_DIRECTORY = self::TYPE_GUILD_DIRECTORY;
+    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_DIRECTORY`', since: '10.0.0')]
+    public const int TYPE_DIRECTORY = self::TYPE_GUILD_DIRECTORY;
     /** @deprecated 10.0.0 Use `Channel::TYPE_GUILD_FORUM` */
-    public const TYPE_FORUM = self::TYPE_GUILD_FORUM;
+    #[\Deprecated(message: 'Use `Channel::TYPE_GUILD_FORUM`', since: '10.0.0')]
+    public const int TYPE_FORUM = self::TYPE_GUILD_FORUM;
 
     /** Discord chooses the quality for optimal performance. */
-    public const VIDEO_QUALITY_AUTO = 1;
+    public const int VIDEO_QUALITY_AUTO = 1;
     /** 720p. */
-    public const VIDEO_QUALITY_FULL = 2;
+    public const int VIDEO_QUALITY_FULL = 2;
 
     /** @deprecated 10.0.0 Use `Thread::FLAG_PINNED` */
-    public const FLAG_PINNED = (1 << 1);
+    #[\Deprecated(message: 'Use `Thread::FLAG_PINNED`', since: '10.0.0')]
+    public const int FLAG_PINNED = (1 << 1);
     /** Whether a tag is required to be specified when creating a thread in a `GUILD_FORUM` or a `GUILD_MEDIA` channel. Tags are specified in the `applied_tags` field. */
-    public const FLAG_REQUIRE_TAG = (1 << 4);
+    public const int FLAG_REQUIRE_TAG = (1 << 4);
     /** @deprecated 10.51.1 Use `Channel::FLAG_HIDE_MEDIA_DOWNLOAD_OPTIONS` */
-    public const HIDE_MEDIA_DOWNLOAD_OPTIONS = self::FLAG_HIDE_MEDIA_DOWNLOAD_OPTIONS;
+    #[\Deprecated(message: 'Use `Channel::FLAG_HIDE_MEDIA_DOWNLOAD_OPTIONS`', since: '10.51.1')]
+    public const int HIDE_MEDIA_DOWNLOAD_OPTIONS = self::FLAG_HIDE_MEDIA_DOWNLOAD_OPTIONS;
     /** When set hides the embedded media download options. Available only for media channels. */
-    public const FLAG_HIDE_MEDIA_DOWNLOAD_OPTIONS = (1 << 15);
+    public const int FLAG_HIDE_MEDIA_DOWNLOAD_OPTIONS = (1 << 15);
     /** This channel's metadata has been obfuscated because the current user cannot view it. */
-    public const FLAG_CHANNEL_OBFUSCATED = (1 << 17);
+    public const int FLAG_CHANNEL_OBFUSCATED = (1 << 17);
     /** This channel is a Spoiler Channel i.e. users must opt in to view its contents. Can be set on all textual guild channels and voice channels (not `GUILD_STAGE`). Can only be set if channel's `nsfw` is false. */
-    public const FLAG_IS_SPOILER_CHANNEL = (1 << 21);
+    public const int FLAG_IS_SPOILER_CHANNEL = (1 << 21);
 
     /** Sort forum posts by activity. */
-    public const SORT_ORDER_LATEST_ACTIVITY = 0;
+    public const int SORT_ORDER_LATEST_ACTIVITY = 0;
     /**	Sort forum posts by creation time (from most recent to oldest). */
-    public const SORT_ORDER_CREATION_DATE = 1;
+    public const int SORT_ORDER_CREATION_DATE = 1;
 
     /** No default has been set for forum channel. */
-    public const FORUM_LAYOUT_NOT_SET = 0;
+    public const int FORUM_LAYOUT_NOT_SET = 0;
     /** Display posts as a list. */
-    public const FORUM_LAYOUT_LIST_VIEW = 1;
+    public const int FORUM_LAYOUT_LIST_VIEW = 1;
     /** Display posts as a collection of tiles. */
-    public const FORUM_LAYOUT_GALLERY_VIEW = 2;
+    public const int FORUM_LAYOUT_GALLERY_VIEW = 2;
     /** @deprecated 10.36.32 Use `Channel::FORUM_LAYOUT_GALLERY_VIEW` */
-    public const FORUM_LAYOUT_GRID_VIEW = self::FORUM_LAYOUT_GALLERY_VIEW;
+    #[\Deprecated(message: 'Use `Channel::FORUM_LAYOUT_GALLERY_VIEW`', since: '10.36.32')]
+    public const int FORUM_LAYOUT_GRID_VIEW = self::FORUM_LAYOUT_GALLERY_VIEW;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',
@@ -245,6 +259,7 @@ class Channel extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $repositories = [
         'overwrites' => OverwriteRepository::class,
         'messages' => MessageRepository::class,
@@ -262,7 +277,7 @@ class Channel extends Part implements Stringable
      *
      * @since 10.73.0
      */
-    public const OBFUSCATED_KEPT_FIELDS = ['id', 'type', 'guild_id', 'position', 'parent_id'];
+    public const array OBFUSCATED_KEPT_FIELDS = ['id', 'type', 'guild_id', 'position', 'parent_id'];
 
     /**
      * Whether Discord sent this channel with its metadata obfuscated, because the bot cannot view it.
@@ -285,6 +300,7 @@ class Channel extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected function afterConstruct(): void
     {
         if (! array_key_exists('bitrate', $this->attributes) && $this->isVoiceBased()) {
@@ -1209,6 +1225,7 @@ class Channel extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/guild#create-guild-channel-json-params
      */
+    #[\Override]
     public function getCreatableAttributes(): array
     {
         // Required
@@ -1316,6 +1333,7 @@ class Channel extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/channel#modify-channel-json-params-guild-channel
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         if ($this->type === self::TYPE_GROUP_DM) {
@@ -1413,6 +1431,7 @@ class Channel extends Part implements Stringable
      *
      * @return ChannelRepository|PrivateChannelRepository The repository.
      */
+    #[\Override]
     public function getRepository(): ChannelRepository|PrivateChannelRepository
     {
         if (isset($this->attributes['guild_id'])) {
@@ -1427,6 +1446,7 @@ class Channel extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         $repository = $this->getRepository();
@@ -1457,6 +1477,7 @@ class Channel extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [
@@ -1470,6 +1491,7 @@ class Channel extends Part implements Stringable
      *
      * @return string A formatted mention for text channel or name of the channel.
      */
+    #[\Override]
     public function __toString(): string
     {
         return "<#{$this->id}>";

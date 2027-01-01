@@ -14,7 +14,6 @@ declare(strict_types=1);
 
 namespace Discord\Repository;
 
-use Carbon\Carbon;
 use Discord\Helpers\ExCollectionInterface;
 use Discord\Http\Endpoint;
 use Discord\Parts\Guild\Guild;
@@ -46,11 +45,13 @@ class VoiceStateRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $discrim = 'user_id';
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'get' => Endpoint::GUILD_USER_VOICE_STATE,
         'update' => Endpoint::GUILD_USER_VOICE_STATE,
@@ -59,6 +60,7 @@ class VoiceStateRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = VoiceStateUpdate::class;
 
     /**
@@ -70,6 +72,7 @@ class VoiceStateRepository extends AbstractRepository
      *
      * @deprecated 10.23.0 Use `Discord::listVoiceRegions` instead.
      */
+    #[\Deprecated(message: 'Use `Discord::listVoiceRegions` instead.', since: '10.23.0')]
     public function getVoiceRegions(): PromiseInterface
     {
         return $this->discord->listVoiceRegions();
@@ -200,6 +203,7 @@ class VoiceStateRepository extends AbstractRepository
      *
      * @return PromiseInterface<VoiceStateUpdate>
      */
+    #[\Override]
     public function fetch(string $id, bool $fresh = false): PromiseInterface
     {
         if (! $fresh) {
@@ -249,6 +253,7 @@ class VoiceStateRepository extends AbstractRepository
      *
      * @throws \Exception
      */
+    #[\Override]
     public function fresh(Part $part, array $queryparams = []): PromiseInterface
     {
         if (! $part->created) {
@@ -280,6 +285,7 @@ class VoiceStateRepository extends AbstractRepository
      *
      * @throws \Exception
      */
+    #[\Override]
     public function save(Part $part, ?string $reason = null): PromiseInterface
     {
         if (! $part->created) {

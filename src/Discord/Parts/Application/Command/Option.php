@@ -48,35 +48,36 @@ use function Discord\poly_strlen;
  */
 class Option extends Part
 {
-    public const SUB_COMMAND = 1;
-    public const SUB_COMMAND_GROUP = 2;
-    public const STRING = 3;
+    public const int SUB_COMMAND = 1;
+    public const int SUB_COMMAND_GROUP = 2;
+    public const int STRING = 3;
     /** Any integer between -2^53+1 and 2^53-1. */
-    public const INTEGER = 4;
-    public const BOOLEAN = 5;
-    public const USER = 6;
+    public const int INTEGER = 4;
+    public const int BOOLEAN = 5;
+    public const int USER = 6;
     /** Includes all channel types + categories. */
-    public const CHANNEL = 7;
-    public const ROLE = 8;
+    public const int CHANNEL = 7;
+    public const int ROLE = 8;
     /** Includes users and roles. */
-    public const MENTIONABLE = 9;
+    public const int MENTIONABLE = 9;
     /** Any double between -2^53 and 2^53. */
-    public const NUMBER = 10;
+    public const int NUMBER = 10;
     /** Attachment object. */
-    public const ATTACHMENT = 11;
+    public const int ATTACHMENT = 11;
 
     /** Supported file types. */
-    public const SUPPORTED_FILE_TYPES = FileUpload::SUPPORTED_FILE_TYPES;
+    public const array SUPPORTED_FILE_TYPES = FileUpload::SUPPORTED_FILE_TYPES;
     /** Natively supported image file extensions. Subject to change. */
-    public const SUPPORTED_IMAGE_EXTENSIONS = FileUpload::SUPPORTED_IMAGE_EXTENSIONS;
+    public const array SUPPORTED_IMAGE_EXTENSIONS = FileUpload::SUPPORTED_IMAGE_EXTENSIONS;
     /** Natively supported video file extensions. Subject to change. */
-    public const SUPPORTED_VIDEO_EXTENSIONS = FileUpload::SUPPORTED_VIDEO_EXTENSIONS;
+    public const array SUPPORTED_VIDEO_EXTENSIONS = FileUpload::SUPPORTED_VIDEO_EXTENSIONS;
     /** Natively supported audio file extensions. Subject to change. */
-    public const SUPPORTED_AUDIO_EXTENSIONS = FileUpload::SUPPORTED_AUDIO_EXTENSIONS;
+    public const array SUPPORTED_AUDIO_EXTENSIONS = FileUpload::SUPPORTED_AUDIO_EXTENSIONS;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'name',
@@ -540,6 +541,7 @@ class Option extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data = parent::jsonSerialize();

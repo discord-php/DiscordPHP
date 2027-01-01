@@ -35,11 +35,12 @@ use Discord\Parts\Part;
 class Identify extends Part
 {
     /** Opts the client into receiving obfuscated channel metadata. */
-    public const FLAG_CHANNEL_OBFUSCATION = 1 << 15;
+    public const int FLAG_CHANNEL_OBFUSCATION = 1 << 15;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'token',
         'properties',
@@ -54,6 +55,7 @@ class Identify extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data = [

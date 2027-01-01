@@ -47,6 +47,7 @@ class InteractionData extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'name',

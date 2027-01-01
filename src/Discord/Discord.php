@@ -130,16 +130,16 @@ class Discord
      *
      * @var int Gateway version.
      */
-    public const GATEWAY_VERSION = 10;
+    public const int GATEWAY_VERSION = 10;
 
     /**
      * The client version.
      *
      * @var string Version.
      */
-    public const VERSION = 'v10.79.3';
+    public const string VERSION = 'v10.79.3';
 
-    public const REFERRER = 'https://github.com/discord-php/DiscordPHP';
+    public const string REFERRER = 'https://github.com/discord-php/DiscordPHP';
 
     /**
      * The logger.
@@ -519,7 +519,7 @@ class Discord
 
         $this->cacheConfig = $options['cache'];
         if ($cacheConfig = $this->getCacheConfig()) {
-            $this->logger->warning('Attached experimental CacheInterface: '.get_class($cacheConfig->interface));
+            $this->logger->warning('Attached experimental CacheInterface: '.$cacheConfig->interface::class);
         }
 
         $this->collectionClass = $options['collection'];
@@ -958,7 +958,7 @@ class Discord
             } elseif ($this->zlibDecompressor !== false) {
                 $this->payloadBuffer .= $payload;
 
-                if ($message->getPayloadLength() < 4 || substr($payload, -4) !== "\x00\x00\xff\xff") {
+                if ($message->getPayloadLength() < 4 || !str_ends_with($payload, "\x00\x00\xff\xff")) {
                     return;
                 }
 
@@ -1078,10 +1078,10 @@ class Discord
      *
      * @param \Exception $e The error.
      */
-    public function handleWsError(\Exception $e): void
+    public function handleWsError(\Throwable $e): void
     {
         // Pawl pls
-        if (strpos($e->getMessage(), 'Tried to write to closed stream') !== false) {
+        if (str_contains($e->getMessage(), 'Tried to write to closed stream')) {
             return;
         }
 
@@ -1756,7 +1756,7 @@ class Discord
         }
 
         $interval = $interval / 1000;
-        $this->heartbeatTimer = $this->loop->addPeriodicTimer($interval, [$this, 'heartbeat']);
+        $this->heartbeatTimer = $this->loop->addPeriodicTimer($interval, $this->heartbeat(...));
         $this->heartbeat();
 
         $this->logger->info('heartbeat timer initialized', ['interval' => $interval * 1000]);
@@ -1791,7 +1791,7 @@ class Discord
 
             /** @var PromiseInterface */
             $promise = ($this->wsFactory)($this->gateway);
-            $promise->then([$this, 'handleWsConnection'], [$this, 'handleWsConnectionFailed']);
+            $promise->then($this->handleWsConnection(...), $this->handleWsConnectionFailed(...));
         });
     }
 
@@ -2073,7 +2073,7 @@ class Discord
             'max_concurrency' => 1,
         ];
 
-        $session = $session ?? $this->factory->part(SessionStartLimit::class, $defaultSession);
+        $session ??= $this->factory->part(SessionStartLimit::class, $defaultSession);
         $params = [
             'v' => self::GATEWAY_VERSION,
             'encoding' => $this->encoding,
@@ -2534,6 +2534,7 @@ class Discord
      *
      * @deprecated Use Discord::getHttpClient()
      */
+    #[\Deprecated(message: 'Use Discord::getHttpClient()')]
     public function getHttp(): Http
     {
         return $this->http;

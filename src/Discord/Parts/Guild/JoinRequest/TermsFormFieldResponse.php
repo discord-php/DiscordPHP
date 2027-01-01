@@ -32,6 +32,7 @@ namespace Discord\Parts\Guild\JoinRequest;
 class TermsFormFieldResponse extends FormFieldResponse
 {
     /** @inheritDoc */
+    #[\Override]
     protected $fillable = [
         'field_type',
         'label',

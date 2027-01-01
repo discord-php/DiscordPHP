@@ -34,6 +34,7 @@ class MessagePinData extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'items',
         'has_more',

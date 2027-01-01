@@ -28,6 +28,7 @@ class ChannelDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $channelPart = null;

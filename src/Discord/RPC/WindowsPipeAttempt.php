@@ -28,12 +28,12 @@ final class WindowsPipeAttempt
     private ?TimerInterface $deadline = null;
     private array $peers = [];
     private ?ConnectionInterface $connection = null;
-    private Deferred $deferred;
+    private readonly Deferred $deferred;
     private bool $settled = false;
     private bool $closing = false;
     private ?WindowsPipeProcess $helper = null;
 
-    public function __construct(private LoopInterface $loop, private string $node, private int $index, private float $timeout)
+    public function __construct(private readonly LoopInterface $loop, private readonly string $node, private readonly int $index, private readonly float $timeout)
     {
         $this->deferred = new Deferred(fn () => $this->close(new \RuntimeException('Windows pipe connection cancelled.')));
     }
@@ -56,14 +56,14 @@ final class WindowsPipeAttempt
                 $this->close(new \RuntimeException('Windows pipe helper exited.'));
             });
             $this->helper->start();
-        } catch (\Throwable $error) {
+        } catch (\Throwable) {
             $this->close(new \RuntimeException('Windows pipe helper could not start.'));
         }
 
         return $this->deferred->promise();
     }
 
-    private function accept(ConnectionInterface $peer, string $secret): void
+    private function accept(ConnectionInterface $peer, #[\SensitiveParameter] string $secret): void
     {
         if ($this->closing || count($this->peers) >= 8) {
             $peer->close();

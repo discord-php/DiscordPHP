@@ -38,11 +38,13 @@ class GuildTemplateRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $discrim = 'code';
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_TEMPLATES,
         'get' => Endpoint::GUILDS_TEMPLATE,
@@ -54,6 +56,7 @@ class GuildTemplateRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = GuildTemplate::class;
 
     /**

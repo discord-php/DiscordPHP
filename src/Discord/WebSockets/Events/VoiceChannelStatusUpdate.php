@@ -27,6 +27,7 @@ class VoiceChannelStatusUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         return $this->factory->part(ChannelInfoChannel::class, (array) $data, true);

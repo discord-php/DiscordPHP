@@ -147,6 +147,7 @@ class OldBuffer extends BaseBuffer implements ArrayAccess
      * @return mixed
      */
     #[\ReturnTypeWillChange]
+    #[\Override]
     public function offsetGet($key)
     {
         return $this->buffer[$key];
@@ -159,6 +160,7 @@ class OldBuffer extends BaseBuffer implements ArrayAccess
      *
      * @return bool Whether the offset exists.
      */
+    #[\Override]
     public function offsetExists($key): bool
     {
         return isset($this->buffer[$key]);
@@ -170,6 +172,7 @@ class OldBuffer extends BaseBuffer implements ArrayAccess
      * @param mixed $key   The attribute key.
      * @param mixed $value The attribute value.
      */
+    #[\Override]
     public function offsetSet($key, $value): void
     {
         $this->buffer[$key] = $value;
@@ -180,6 +183,7 @@ class OldBuffer extends BaseBuffer implements ArrayAccess
      *
      * @param string $key The attribute key.
      */
+    #[\Override]
     public function offsetUnset($key): void
     {
         if (isset($this->buffer[$key])) {

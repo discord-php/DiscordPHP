@@ -143,7 +143,7 @@ function getMockHttpDriver(callable $respond, array $pendingPaths = ['/gateway/b
         /** @var array<int, array{method: string, url: string, content: mixed, raw: string, headers: array<string, string>}> */
         public array $requests = [];
 
-        public function __construct(private $respond, private array $pendingPaths)
+        public function __construct(private $respond, private readonly array $pendingPaths)
         {
         }
 
@@ -151,7 +151,7 @@ function getMockHttpDriver(callable $respond, array $pendingPaths = ['/gateway/b
         {
             foreach ($this->pendingPaths as $path) {
                 if (str_ends_with($request->getUrl(), $path)) {
-                    return (new Deferred())->promise();
+                    return new Deferred()->promise();
                 }
             }
 

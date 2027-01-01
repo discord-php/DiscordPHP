@@ -35,6 +35,7 @@ class ApplicationIdentity extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'user_id',
         'provider_type',

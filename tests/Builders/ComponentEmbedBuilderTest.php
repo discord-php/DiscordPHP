@@ -203,7 +203,7 @@ final class ComponentEmbedBuilderTest extends DiscordTestCase
         try {
             $preview->setComponent(self::root([self::root([self::text()])]));
             $this->fail('Nested Container accepted.');
-        } catch (\InvalidArgumentException $e) {
+        } catch (\InvalidArgumentException) {
             $this->assertSame($before, $preview->toJson());
         }
     }
@@ -211,7 +211,7 @@ final class ComponentEmbedBuilderTest extends DiscordTestCase
     public function testMissingRootCannotSerialize(): void
     {
         $this->expectException(\LogicException::class);
-        (new ComponentEmbedBuilder())->toScript();
+        new ComponentEmbedBuilder()->toScript();
     }
 
     public function testReceivedPartsMustBeReauthoredForWebsiteOutput(): void

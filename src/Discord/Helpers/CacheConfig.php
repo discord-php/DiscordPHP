@@ -72,7 +72,7 @@ class CacheConfig
     {
         $this->interface = $interface;
         $this->sweep = $sweep;
-        $interfaceName = get_class($interface);
+        $interfaceName = $interface::class;
         if (($this->compress = $compress) && stripos($interfaceName, 'Symfony') !== false) {
             trigger_error('Symfony cache is not compatible with option `$compress = true`, Use the DeflateMarshaller to compress data!');
         }
@@ -96,7 +96,7 @@ class CacheConfig
     public function __get(string $name)
     {
         if (in_array($name, ['interface', 'separator'])) {
-            return $this->$name;
+            return $this->{$name};
         }
     }
 }

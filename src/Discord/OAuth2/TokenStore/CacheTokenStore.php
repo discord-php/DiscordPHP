@@ -31,7 +31,7 @@ use function React\Promise\resolve;
  *
  * @since 10.59.0
  */
-final class CacheTokenStore implements TokenStoreInterface
+final readonly class CacheTokenStore implements TokenStoreInterface
 {
     /**
      * @param ReactCacheInterface|PsrCacheInterface $cache  Where to keep the tokens.
@@ -43,6 +43,7 @@ final class CacheTokenStore implements TokenStoreInterface
     ) {
     }
 
+    #[\Override]
     public function get(string $key): PromiseInterface
     {
         return $this->call(fn () => $this->cache->get($this->key($key)))
@@ -57,11 +58,13 @@ final class CacheTokenStore implements TokenStoreInterface
             });
     }
 
+    #[\Override]
     public function set(string $key, AccessToken $token): PromiseInterface
     {
         return $this->call(fn () => $this->cache->set($this->key($key), json_encode($token)));
     }
 
+    #[\Override]
     public function delete(string $key): PromiseInterface
     {
         return $this->call(fn () => $this->cache->delete($this->key($key)));

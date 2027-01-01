@@ -16,7 +16,6 @@ namespace Discord\Parts\Guild\WelcomeScreen;
 
 use Discord\Helpers\ExCollectionInterface;
 use Discord\Parts\Part;
-use Discord\Parts\Guild\Guild;
 
 /**
  * A Welcome Screen of a Guild.
@@ -35,6 +34,7 @@ class WelcomeScreen extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'description',
         'welcome_channels',

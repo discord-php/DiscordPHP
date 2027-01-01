@@ -40,13 +40,14 @@ use Discord\Parts\Guild\Guild;
 class NewMemberAction extends Part
 {
     /** View the channel. */
-    public const ACTION_TYPE_VIEW = 0;
+    public const int ACTION_TYPE_VIEW = 0;
     /** Send a message in the channel. */
-    public const ACTION_TYPE_TALK = 1;
+    public const int ACTION_TYPE_TALK = 1;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'channel_id',
         'action_type',

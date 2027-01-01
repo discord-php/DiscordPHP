@@ -30,6 +30,7 @@ class DisplayNameStyles extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'font_id',
         'effect_id',

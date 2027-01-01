@@ -54,7 +54,7 @@ class OldOggStream
      * @param OpusTags $tags   The tags that have already been read from `$buffer`.
      */
     private function __construct(
-        private Buffer $buffer,
+        private readonly Buffer $buffer,
         public OpusHead $header,
         public OpusTags $tags
     ) {

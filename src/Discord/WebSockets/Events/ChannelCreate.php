@@ -29,6 +29,7 @@ class ChannelCreate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var Channel */

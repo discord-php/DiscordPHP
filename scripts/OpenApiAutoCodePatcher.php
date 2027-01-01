@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Discord\Scripts;
 
 /** Applies the source-level additions produced by the schema mapper. */
-final class OpenApiAutoCodePatcher
+final readonly class OpenApiAutoCodePatcher
 {
     private OpenApiAutoCodeDocblockPatcher $docblockPatcher;
 

@@ -36,11 +36,12 @@ use Discord\Parts\Part;
 class ActivityLocation extends Part
 {
     /** Location is a Guild Channel */
-    public const KIND_GUILD_CHANNEL = 'gc';
+    public const string KIND_GUILD_CHANNEL = 'gc';
 
     /** Location is a Private Channel (DM or GDM) */
-    public const KIND_PRIVATE_CHANNEL = 'pc';
+    public const string KIND_PRIVATE_CHANNEL = 'pc';
 
+    #[\Override]
     protected $fillable = [
         'id',
         'kind',

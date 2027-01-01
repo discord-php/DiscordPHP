@@ -49,6 +49,7 @@ class GameServer extends Part
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'game_id',

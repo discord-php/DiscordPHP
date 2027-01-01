@@ -45,6 +45,7 @@ class Member extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'user_id',

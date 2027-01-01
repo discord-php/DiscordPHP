@@ -21,7 +21,7 @@ namespace Discord\RPC;
  */
 final class CommandException extends \RuntimeException
 {
-    public function __construct(private string $command, int $rpcCode)
+    public function __construct(private readonly string $command, int $rpcCode)
     {
         parent::__construct('RPC command '.$command.' failed (code '.$rpcCode.').', $rpcCode);
     }

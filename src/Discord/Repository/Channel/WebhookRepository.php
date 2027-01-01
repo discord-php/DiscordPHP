@@ -36,6 +36,7 @@ class WebhookRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::CHANNEL_WEBHOOKS,
         'create' => Endpoint::CHANNEL_WEBHOOKS,
@@ -47,5 +48,6 @@ class WebhookRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Webhook::class;
 }

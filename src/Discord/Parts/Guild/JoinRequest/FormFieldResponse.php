@@ -36,15 +36,15 @@ use Discord\Parts\Part;
 class FormFieldResponse extends Part
 {
     /** Field requiring the applicant to acknowledge a list of terms. */
-    public const TYPE_TERMS = 'TERMS';
+    public const string TYPE_TERMS = 'TERMS';
     /** Short text input field. */
-    public const TYPE_TEXT_INPUT = 'TEXT_INPUT';
+    public const string TYPE_TEXT_INPUT = 'TEXT_INPUT';
     /** Long-form text input field. */
-    public const TYPE_PARAGRAPH = 'PARAGRAPH';
+    public const string TYPE_PARAGRAPH = 'PARAGRAPH';
     /** Field where the applicant selects one of many options. */
-    public const TYPE_MULTIPLE_CHOICE = 'MULTIPLE_CHOICE';
+    public const string TYPE_MULTIPLE_CHOICE = 'MULTIPLE_CHOICE';
 
-    public const TYPES = [
+    public const array TYPES = [
         0 => FormFieldResponse::class, // Fallback for unknown types
         FormFieldResponse::TYPE_TERMS => TermsFormFieldResponse::class,
         FormFieldResponse::TYPE_TEXT_INPUT => TextInputFormFieldResponse::class,
@@ -53,6 +53,7 @@ class FormFieldResponse extends Part
     ];
 
     /** @inheritDoc */
+    #[\Override]
     protected $fillable = [
         'field_type',
         'label',

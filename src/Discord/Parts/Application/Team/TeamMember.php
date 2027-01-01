@@ -34,6 +34,7 @@ class TeamMember extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'membership_state',
         'team_id',

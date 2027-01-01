@@ -62,11 +62,12 @@ class Thread extends Part implements Stringable
     use ChannelTrait;
 
     /** This thread is pinned to the top of its parent GUILD_FORUM or GUILD_MEDIA channel. */
-    public const FLAG_PINNED = (1 << 1);
+    public const int FLAG_PINNED = (1 << 1);
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'type',
@@ -92,6 +93,7 @@ class Thread extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $hidden = [
         'member',
     ];
@@ -99,6 +101,7 @@ class Thread extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $repositories = [
         'members' => MemberRepository::class,
         'messages' => MessageRepository::class,
@@ -107,6 +110,7 @@ class Thread extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected function afterConstruct(): void
     {
         if (isset($this->attributes['member'])) {
@@ -511,6 +515,7 @@ class Thread extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/channel#start-thread-without-message-json-params
      */
+    #[\Override]
     public function getCreatableAttributes(): array
     {
         $attr = [
@@ -537,6 +542,7 @@ class Thread extends Part implements Stringable
      *
      * @link https://docs.discord.com/developers/resources/channel#modify-channel-json-params-thread
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         $attr = [
@@ -568,6 +574,7 @@ class Thread extends Part implements Stringable
      *
      * @return ThreadRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): ThreadRepository|null
     {
         if (! $channel = $this->discord->getChannel($this->parent_id)) {
@@ -580,6 +587,7 @@ class Thread extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if ($botperms = $this->getBotPermissions()) {
@@ -612,6 +620,7 @@ class Thread extends Part implements Stringable
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [
@@ -627,6 +636,7 @@ class Thread extends Part implements Stringable
      *
      * @return string A formatted mention.
      */
+    #[\Override]
     public function __toString(): string
     {
         return "<#{$this->id}>";

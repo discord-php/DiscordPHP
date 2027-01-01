@@ -16,7 +16,6 @@ namespace Discord\Parts\SKU;
 
 use Carbon\Carbon;
 use Discord\Parts\Part;
-use Discord\Parts\Application\SKU;
 use Discord\Parts\User\User;
 
 /**
@@ -51,15 +50,16 @@ use Discord\Parts\User\User;
 class Subscription extends Part
 {
     /** Subscription is active and scheduled to renew. */
-    public const STATUS_ACTIVE = 0;
+    public const int STATUS_ACTIVE = 0;
     /** Subscription is active but will not renew. */
-    public const STATUS_INACTIVE = 1;
+    public const int STATUS_INACTIVE = 1;
     /** Subscription is inactive and not being charged. */
-    public const STATUS_ENDING = 2;
+    public const int STATUS_ENDING = 2;
 
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'user_id',

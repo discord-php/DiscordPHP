@@ -43,13 +43,14 @@ use function React\Promise\reject;
 class StageInstance extends Part
 {
     /** The Stage instance is visible publicly. (deprecated) */
-    public const PRIVACY_LEVEL_PUBLIC = 1;
+    public const int PRIVACY_LEVEL_PUBLIC = 1;
     /** The Stage instance is visible to only guild members. */
-    public const PRIVACY_LEVEL_GROUP_ONLY = 2;
+    public const int PRIVACY_LEVEL_GROUP_ONLY = 2;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'guild_id',
@@ -98,6 +99,7 @@ class StageInstance extends Part
      *
      * @link https://docs.discord.com/developers/resources/stage-instance#create-stage-instance-json-params
      */
+    #[\Override]
     public function getCreatableAttributes(): array
     {
         $attr = [
@@ -119,6 +121,7 @@ class StageInstance extends Part
      *
      * @link https://docs.discord.com/developers/resources/stage-instance#modify-stage-instance-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return $this->makeOptionalAttributes([
@@ -136,6 +139,7 @@ class StageInstance extends Part
      *
      * @return StageInstanceRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): StageInstanceRepository|null
     {
         if (! isset($this->attributes['channel_id'])) {
@@ -150,6 +154,7 @@ class StageInstance extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['channel_id'])) {
@@ -170,6 +175,7 @@ class StageInstance extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

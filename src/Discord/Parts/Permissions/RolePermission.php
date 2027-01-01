@@ -58,6 +58,7 @@ class RolePermission extends Permission
     /**
      * @inheritDoc
      */
+    #[\Override]
     public static function getPermissions(): array
     {
         return array_merge(parent::ALL_PERMISSIONS, parent::TEXT_PERMISSIONS, parent::VOICE_PERMISSIONS, parent::STAGE_PERMISSIONS, parent::ROLE_PERMISSIONS);

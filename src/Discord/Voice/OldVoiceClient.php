@@ -466,7 +466,7 @@ class OldVoiceClient extends EventEmitter
         }
         $this->channel_id = $channel->id;
         $this->guild_id = $channel->guild_id;
-        
+
         $this->data = $data;
         $this->deaf = $data['deaf'];
         $this->mute = $data['mute'];
@@ -528,7 +528,7 @@ class OldVoiceClient extends EventEmitter
         /** @var PromiseInterface */
         $promise = $wsfac("wss://{$this->endpoint}?v={$this->version}");
 
-        $promise->then([$this, 'handleWebSocketConnection'], [$this, 'handleWebSocketError']);
+        $promise->then($this->handleWebSocketConnection(...), $this->handleWebSocketError(...));
     }
 
     /**
@@ -674,7 +674,7 @@ class OldVoiceClient extends EventEmitter
 
         $this->discord->getLogger()->debug('received voice ready packet', ['data' => $ready]);
 
-        $udpfac = new DatagramFactory(null, (new DNSFactory())->createCached($this->dnsConfig));
+        $udpfac = new DatagramFactory(null, new DNSFactory()->createCached($this->dnsConfig));
         $udpfac->createClient("{$this->udpIp}:".$this->udpPort)->then(function (Socket $client): void {
             $this->client = $client;
 
@@ -1042,7 +1042,7 @@ class OldVoiceClient extends EventEmitter
             $this->discord->getLogger()->debug('received voice op', ['op' => $data->op]);
             if (isset(self::VOICE_OP_HANDLERS[$data->op])) {
                 $handler = self::VOICE_OP_HANDLERS[$data->op];
-                $this->$handler($data);
+                $this->{$handler}($data);
             } else {
                 $this->discord->getLogger()->debug('unknown voice op', ['op' => $data->op]);
                 $this->handleUndocumented($data);
@@ -1110,7 +1110,7 @@ class OldVoiceClient extends EventEmitter
      *
      * @param \Exception $e The error.
      */
-    public function handleWebSocketError(\Exception $e): void
+    public function handleWebSocketError(\Throwable $e): void
     {
         $this->discord->getLogger()->error('error with voice websocket', ['e' => $e->getMessage()]);
         $this->emit('error', [$e]);
@@ -1437,7 +1437,7 @@ class OldVoiceClient extends EventEmitter
 
         $packet = new VoicePacket($data, $this->ssrc, $this->seq, $this->timestamp);
         //$this->discord->getLogger()->debug('valid packet?' , ['valid' => $packet::validatePacket($packet)]);
-        
+
         $encrypted = $this->crypto->encryptRTPPacket($packet, $this->seq);
         //$this->discord->getLogger()->debug('valid encrypted packet?' , ['valid' => $this->crypto::validateEncryptedRTPPacket($encrypted)]);
 
@@ -1523,6 +1523,7 @@ class OldVoiceClient extends EventEmitter
      *
      * @deprecated 10.40.0 This data is now taken from the Channel.
      */
+    #[\Deprecated(message: 'This data is now taken from the Channel.', since: '10.40.0')]
     public function setBitrate(int $bitrate): void
     {
     }
@@ -1818,6 +1819,7 @@ class OldVoiceClient extends EventEmitter
      *
      * @deprecated use self::getReceiveStream()
      */
+    #[\Deprecated(message: 'use self::getReceiveStream()')]
     public function getRecieveStream($id): ?ReceiveStream
     {
         return $this->getReceiveStream($id);
@@ -1978,7 +1980,7 @@ class OldVoiceClient extends EventEmitter
      */
     protected function checkForFFmpeg(): bool
     {
-        if ($output = $this->checkForExecutable('ffmpeg')) {
+        if ($output = static::checkForExecutable('ffmpeg')) {
             $this->ffmpeg = $output;
 
             return true;

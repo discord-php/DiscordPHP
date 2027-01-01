@@ -30,7 +30,7 @@ final class PendingRequests
     private array $entries = [];
     private int $generation = 0;
 
-    public function __construct(private LoopInterface $loop, private OutboundQueue $outbound, private array $options)
+    public function __construct(private readonly LoopInterface $loop, private readonly OutboundQueue $outbound, private array $options)
     {
     }
 
@@ -81,7 +81,7 @@ final class PendingRequests
     {
         try {
             $payload = json_encode(['cmd' => $command, 'args' => (object) $args, 'evt' => $event, 'nonce' => $nonce], JSON_THROW_ON_ERROR);
-        } catch (\Throwable $error) {
+        } catch (\Throwable) {
             throw new \InvalidArgumentException('RPC arguments cannot be encoded.');
         }
         if (strlen($payload) > $this->options['max_frame_bytes']) {

@@ -52,7 +52,7 @@ final class GatewayContinuityTest extends DiscordTestCase
 
     private function set(Discord $client, string $name, $value): void
     {
-        (new ReflectionProperty(Discord::class, $name))->setValue($client, $value);
+        new ReflectionProperty(Discord::class, $name)->setValue($client, $value);
     }
 
     public function testConnectionStateDoesNotRequireSessionReadiness(): void
@@ -91,7 +91,7 @@ final class GatewayContinuityTest extends DiscordTestCase
                 $this->assertSame('test close', $reason);
                 $this->assertFalse($client->isConnected());
                 foreach (['heartbeatTimer', 'heartbeatAckTimer', 'payloadTimer'] as $name) {
-                    $this->assertNull((new ReflectionProperty(Discord::class, $name))->getValue($client));
+                    $this->assertNull(new ReflectionProperty(Discord::class, $name)->getValue($client));
                 }
                 throw $failure;
             });

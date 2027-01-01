@@ -36,13 +36,15 @@ use function Discord\poly_strlen;
  */
 abstract class SelectMenu extends Interactive
 {
-    public const USAGE = ['Message', 'Modal'];
+    #[\Override]
+    public const array USAGE = ['Message', 'Modal'];
 
     /**
      * Component type.
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_STRING_SELECT; // Default type
 
     /**
@@ -50,6 +52,7 @@ abstract class SelectMenu extends Interactive
      *
      * @var string
      */
+    #[\Override]
     protected $custom_id;
 
     /**
@@ -435,6 +438,7 @@ abstract class SelectMenu extends Interactive
      *
      * @return string
      */
+    #[\Override]
     public function getCustomId(): string
     {
         return $this->custom_id;
@@ -503,6 +507,7 @@ abstract class SelectMenu extends Interactive
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $content = [

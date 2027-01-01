@@ -35,6 +35,7 @@ class MessageComponent extends Interaction
      *
      * @return MessageComponentData
      */
+    #[\Override]
     protected function getDataAttribute(): MessageComponentData
     {
         $adata = $this->attributes['data'];

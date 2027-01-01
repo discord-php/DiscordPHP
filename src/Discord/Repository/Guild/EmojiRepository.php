@@ -37,6 +37,7 @@ class EmojiRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_EMOJIS,
         'get' => Endpoint::GUILD_EMOJI,
@@ -48,5 +49,6 @@ class EmojiRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Emoji::class;
 }

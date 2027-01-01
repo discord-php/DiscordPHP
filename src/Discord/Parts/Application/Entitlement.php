@@ -47,25 +47,26 @@ use function React\Promise\reject;
 class Entitlement extends Part
 {
     /** Entitlement was purchased by user. */
-    public const PURCHASE = 1;
+    public const int PURCHASE = 1;
     /** Entitlement for Discord Nitro subscription. */
-    public const PREMIUM_SUBSCRIPTION = 2;
+    public const int PREMIUM_SUBSCRIPTION = 2;
     /** Entitlement was gifted by developer. */
-    public const DEVELOPER_GIFT = 3;
+    public const int DEVELOPER_GIFT = 3;
     /** Entitlement was purchased by a dev in application test mode. */
-    public const TEST_MODE_PURCHASE = 4;
+    public const int TEST_MODE_PURCHASE = 4;
     /** Entitlement was granted when the SKU was free. */
-    public const FREE_PURCHASE = 5;
+    public const int FREE_PURCHASE = 5;
     /** Entitlement was gifted by another user. */
-    public const USER_GIFT = 6;
+    public const int USER_GIFT = 6;
     /** Entitlement was claimed by user for free as a Nitro Subscriber. */
-    public const PREMIUM_PURCHASE = 7;
+    public const int PREMIUM_PURCHASE = 7;
     /** Entitlement was purchased as an app subscription. */
-    public const APPLICATION_SUBSCRIPTION = 8;
+    public const int APPLICATION_SUBSCRIPTION = 8;
 
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'sku_id',
@@ -136,6 +137,7 @@ class Entitlement extends Part
      *
      * @return EntitlementRepository The repository.
      */
+    #[\Override]
     public function getRepository(): EntitlementRepository
     {
         return $this->discord->application->entitlements;
@@ -144,6 +146,7 @@ class Entitlement extends Part
     /**
      * @inheritdoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['id']) || $this->created) {

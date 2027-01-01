@@ -35,6 +35,7 @@ class SKURepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::APPLICATION_SKUS,
     ];
@@ -42,6 +43,7 @@ class SKURepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = SKU::class;
 
     /**

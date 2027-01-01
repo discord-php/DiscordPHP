@@ -51,7 +51,7 @@ if ([] === $tags) {
     fwrite(STDERR, 'No stable release tags to compare Discord::VERSION with. Fetch the tags before running this check.'.PHP_EOL);
     exit(2);
 }
-usort($tags, 'version_compare');
+usort($tags, version_compare(...));
 $latest = end($tags);
 
 if (version_compare($version, $latest, '<')) {

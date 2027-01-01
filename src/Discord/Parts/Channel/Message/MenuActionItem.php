@@ -33,6 +33,7 @@ use Discord\Parts\Guild\Emoji;
  */
 class MenuActionItem extends Interactive
 {
+    #[\Override]
     protected $fillable = ['type', 'id', 'custom_id', 'disabled', 'label', 'style', 'description', 'url', 'emoji'];
 
     /**

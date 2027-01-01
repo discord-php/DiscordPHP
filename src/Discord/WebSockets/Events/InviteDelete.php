@@ -30,6 +30,7 @@ class InviteDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $invitePart = null;

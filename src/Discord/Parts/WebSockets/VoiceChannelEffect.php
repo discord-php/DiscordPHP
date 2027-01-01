@@ -47,14 +47,15 @@ use Discord\Parts\User\User;
 class VoiceChannelEffect extends Part
 {
     /** A fun animation, sent by a Nitro subscriber. */
-    public const ANIMATION_TYPE_PREMIUM = 0;
+    public const int ANIMATION_TYPE_PREMIUM = 0;
 
     /** The standard animation. */
-    public const ANIMATION_TYPE_BASIC = 1;
+    public const int ANIMATION_TYPE_BASIC = 1;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'channel_id',
         'guild_id',

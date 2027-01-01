@@ -36,7 +36,7 @@ final class OutboundQueue extends EventEmitter
     private bool $scheduled = false;
     private ?\Closure $drain = null;
 
-    public function __construct(private LoopInterface $loop, private array $options)
+    public function __construct(private readonly LoopInterface $loop, private array $options)
     {
     }
 
@@ -121,7 +121,7 @@ final class OutboundQueue extends EventEmitter
         $generation = $this->generation;
         try {
             $this->writeBatch($generation);
-        } catch (\Throwable $error) {
+        } catch (\Throwable) {
             if ($generation === $this->generation) {
                 $this->emit('error', [new \RuntimeException('IPC write failed.')]);
             }

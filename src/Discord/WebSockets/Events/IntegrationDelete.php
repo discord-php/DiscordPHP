@@ -27,6 +27,7 @@ class IntegrationDelete extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $oldIntegration = null;

@@ -98,9 +98,9 @@ trait DynamicPropertyMutatorTrait
 
         $words = explode(' ', str_replace(['-', '_'], ' ', $string));
 
-        $studlyWords = array_map('ucfirst', $words);
+        $studlyWords = array_map(ucfirst(...), $words);
 
-        return $studlyCache[$string] = implode($studlyWords);
+        return $studlyCache[$string] = implode('', $studlyWords);
     }
 
     /**

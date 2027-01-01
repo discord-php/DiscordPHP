@@ -43,11 +43,13 @@ class BanRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $discrim = 'user_id';
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_BANS,
         'get' => Endpoint::GUILD_BAN,
@@ -57,6 +59,7 @@ class BanRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Ban::class;
 
     /**
@@ -106,7 +109,7 @@ class BanRepository extends AbstractRepository
         return $this->http->post(Endpoint::bind(Endpoint::GUILD_BAN_BULK, $this->vars['guild_id']), $content, $headers)
         ->then(function ($response) use ($reason) {
             $response = (array) $response;
-            
+
             $banned_users = [];
             foreach ($response['banned_users'] ?? [] as $user_id) {
                 /** @var Ban */

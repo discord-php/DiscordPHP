@@ -23,7 +23,7 @@ final class FrameDecoder
 {
     private string $buffer = '';
 
-    public function __construct(private int $maxFrameBytes = 1048576, private int $maxBufferBytes = 2097168)
+    public function __construct(private readonly int $maxFrameBytes = 1048576, private readonly int $maxBufferBytes = 2097168)
     {
         if ($maxFrameBytes < 1 || $maxBufferBytes < $maxFrameBytes + 8) {
             throw new \InvalidArgumentException('Invalid IPC decoder limits.');

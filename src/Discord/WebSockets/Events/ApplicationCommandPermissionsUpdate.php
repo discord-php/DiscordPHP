@@ -28,6 +28,7 @@ class ApplicationCommandPermissionsUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $commandPermissionsPart = $oldCommandPermissions = null;
@@ -49,10 +50,8 @@ class ApplicationCommandPermissionsUpdate extends Event
             }
         }
 
-        if ($commandPermissionsPart === null) {
-            /** @var CommandPermissions */
-            $commandPermissionsPart = $this->factory->part(CommandPermissions::class, (array) $data, true);
-        }
+        /** @var CommandPermissions */
+        $commandPermissionsPart ??= $this->factory->part(CommandPermissions::class, (array) $data, true);
 
         if (isset($guild) && $commandPermissionsPart) {
             // Permission set / updated

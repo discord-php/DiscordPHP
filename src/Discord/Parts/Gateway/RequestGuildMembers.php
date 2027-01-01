@@ -43,6 +43,7 @@ class RequestGuildMembers extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'guild_id',
         'query',
@@ -92,6 +93,7 @@ class RequestGuildMembers extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         $data = [

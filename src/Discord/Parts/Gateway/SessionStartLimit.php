@@ -33,6 +33,7 @@ class SessionStartLimit extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'total',
         'remaining',
@@ -43,6 +44,7 @@ class SessionStartLimit extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function jsonSerialize(): array
     {
         return [

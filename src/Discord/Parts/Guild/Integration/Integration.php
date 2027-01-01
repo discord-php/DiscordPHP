@@ -60,6 +60,7 @@ class Integration extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'name',
@@ -177,12 +178,13 @@ class Integration extends Part
      *
      * @return IntegrationRepository|null The repository, or null if required part data is missing.
      */
+    #[\Override]
     public function getRepository(): IntegrationRepository|null
     {
         if (! isset($this->attributes['guild_id'])) {
             return null;
         }
-        
+
         /** @var Guild $guild */
         $guild = $this->guild ?? $this->factory->part(Guild::class, ['id' => $this->attributes['guild_id']], true);
 
@@ -192,6 +194,7 @@ class Integration extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if (isset($this->attributes['guild_id'])) {
@@ -219,7 +222,7 @@ class Integration extends Part
         if (! isset($this->attributes['guild_id'])) {
             return reject(new \Exception('Integration does not belong to a guild.'));
         }
-            
+
         /** @var Guild $guild */
         $guild = $this->guild ?? $this->factory->part(Guild::class, ['id' => $this->attributes['guild_id']], true);
 
@@ -239,6 +242,7 @@ class Integration extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function getRepositoryAttributes(): array
     {
         return [

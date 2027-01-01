@@ -31,10 +31,8 @@ class OggPage
 {
     /**
      * Binary format string used to parse header.
-     *
-     * @var string
      */
-    private const FORMAT = 'Cversion/Cheader_type/Pgranule_position/Vbitstream_sn/Vpage_seq/Vcsum/Cpage_segments';
+    private const string FORMAT = 'Cversion/Cheader_type/Pgranule_position/Vbitstream_sn/Vpage_seq/Vcsum/Cpage_segments';
 
     /**
      * Create a new Ogg page.
@@ -51,13 +49,13 @@ class OggPage
      * @link https://www.rfc-editor.org/rfc/rfc3533#section-6 The Ogg page format
      */
     private function __construct(
-        private int $version,
-        private int $headerType,
-        private int $granulePosition,
-        private int $bitstreamSn,
-        private int $pageSeq,
-        private int $checksum,
-        private array $pageSegments,
+        private readonly int $version,
+        private readonly int $headerType,
+        private readonly int $granulePosition,
+        private readonly int $bitstreamSn,
+        private readonly int $pageSeq,
+        private readonly int $checksum,
+        private readonly array $pageSegments,
         public string $segmentData,
     ) {
     }

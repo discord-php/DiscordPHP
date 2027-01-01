@@ -36,6 +36,7 @@ class ThreadMetadata extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'archived',
         'auto_archive_duration',

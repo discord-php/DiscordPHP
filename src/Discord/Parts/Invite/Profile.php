@@ -17,7 +17,6 @@ namespace Discord\Parts\Invite;
 use Discord\Helpers\ExCollectionInterface;
 use Discord\Parts\Part;
 use Discord\Parts\Guild\GuildTraitObject;
-use Discord\Parts\Guild\Guild;
 
 /**
  * This object can only be retrieved through the `profile` field of the [GET Invite](/docs/resources/invite#get-invite) endpoint.
@@ -54,6 +53,7 @@ class Profile extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'badge',

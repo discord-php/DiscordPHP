@@ -28,6 +28,7 @@ class GuildMemberRemove extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $memberPart = null;

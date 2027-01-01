@@ -33,6 +33,7 @@ class ApplicationRoleConnection extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'platform_name',
         'platform_username',

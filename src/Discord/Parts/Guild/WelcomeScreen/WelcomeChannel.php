@@ -16,7 +16,6 @@ namespace Discord\Parts\Guild\WelcomeScreen;
 
 use Discord\Parts\Channel\Channel;
 use Discord\Parts\Part;
-use Discord\Parts\Guild\Guild;
 
 /**
  * A Welcome Channel of a Guild.
@@ -36,6 +35,7 @@ class WelcomeChannel extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'channel_id',
         'description',

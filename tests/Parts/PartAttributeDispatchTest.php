@@ -91,6 +91,7 @@ final class PartAttributeDispatchTest extends DiscordTestCase
 
 class PlainDispatchPart extends Part
 {
+    #[\Override]
     protected $fillable = ['name', 'topic'];
 
     public function allow(string $key): void

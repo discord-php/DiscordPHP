@@ -37,11 +37,13 @@ class MemberRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $discrim = 'user_id';
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::THREAD_MEMBERS,
         'get' => Endpoint::THREAD_MEMBER,
@@ -50,6 +52,7 @@ class MemberRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Member::class;
 
     /**

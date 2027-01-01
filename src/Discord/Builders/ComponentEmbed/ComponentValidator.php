@@ -21,7 +21,7 @@ namespace Discord\Builders\ComponentEmbed;
  */
 final class ComponentValidator
 {
-    private const FIELDS = [
+    private const array FIELDS = [
         1 => ['components'],
         2 => ['style', 'url', 'label', 'emoji', 'disabled'],
         9 => ['components', 'accessory'],

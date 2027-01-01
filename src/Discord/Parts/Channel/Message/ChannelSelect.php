@@ -47,6 +47,7 @@ class ChannelSelect extends SelectMenu
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

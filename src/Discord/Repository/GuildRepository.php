@@ -39,6 +39,7 @@ class GuildRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::USER_CURRENT_GUILDS,
         'get' => Endpoint::GUILD,
@@ -50,6 +51,7 @@ class GuildRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Guild::class;
 
     /**

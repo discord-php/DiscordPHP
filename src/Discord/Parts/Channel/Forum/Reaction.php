@@ -32,6 +32,7 @@ class Reaction extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'emoji_id',
         'emoji_name',

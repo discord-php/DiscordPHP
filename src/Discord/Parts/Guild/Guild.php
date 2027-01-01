@@ -188,78 +188,82 @@ class Guild extends Part
 {
     use GuildTrait;
 
-    public const REGION_DEFAULT = 'us_west';
+    public const string REGION_DEFAULT = 'us_west';
 
     /** Members will receive notifications for all messages by default. */
-    public const NOTIFICATION_ALL_MESSAGES = 0;
+    public const int NOTIFICATION_ALL_MESSAGES = 0;
     /** Members will receive notifications only for messages that @mention them by default. */
-    public const NOTIFICATION_ONLY_MENTIONS = 1;
+    public const int NOTIFICATION_ONLY_MENTIONS = 1;
 
     /** Media content will not be scanned. */
-    public const EXPLICIT_CONTENT_FILTER_DISABLED = 0;
+    public const int EXPLICIT_CONTENT_FILTER_DISABLED = 0;
     /** Media content sent by members without roles will be scanned. */
-    public const EXPLICIT_CONTENT_FILTER_MEMBERS_WITHOUT_ROLES = 1;
+    public const int EXPLICIT_CONTENT_FILTER_MEMBERS_WITHOUT_ROLES = 1;
     /** Media content sent by all members will be scanned. */
-    public const EXPLICIT_CONTENT_FILTER_ALL_MEMBERS = 2;
+    public const int EXPLICIT_CONTENT_FILTER_ALL_MEMBERS = 2;
 
     /** Guild has no MFA/2FA requirement for moderation actions. */
-    public const MFA_NONE = 0;
+    public const int MFA_NONE = 0;
     /** Guild has a 2FA requirement for moderation actions. */
-    public const MFA_ELEVATED = 1;
+    public const int MFA_ELEVATED = 1;
 
     /** Unrestricted. */
-    public const LEVEL_NONE = 0;
+    public const int LEVEL_NONE = 0;
     /** @deprecated 10.36.32 use `GUILD::LEVEL_NONE` */
-    public const LEVEL_OFF = 0;
+    #[\Deprecated(message: 'use `GUILD::LEVEL_NONE`', since: '10.36.32')]
+    public const int LEVEL_OFF = 0;
     /** Must have verified email on account. */
-    public const LEVEL_LOW = 1;
+    public const int LEVEL_LOW = 1;
     /** Must be registered on Discord for longer than 5 minutes. */
-    public const LEVEL_MEDIUM = 2;
+    public const int LEVEL_MEDIUM = 2;
     /** Must be a member of the server for longer than 10 minutes. */
-    public const LEVEL_HIGH = 3;
+    public const int LEVEL_HIGH = 3;
     /** @deprecated 10.36.32 use `GUILD::LEVEL_HIGH` */
-    public const LEVEL_TABLEFLIP = self::LEVEL_HIGH;
+    #[\Deprecated(message: 'use `GUILD::LEVEL_HIGH`', since: '10.36.32')]
+    public const int LEVEL_TABLEFLIP = self::LEVEL_HIGH;
     /** Must have a verified phone number. */
-    public const LEVEL_VERY_HIGH = 4;
+    public const int LEVEL_VERY_HIGH = 4;
     /** @deprecated 10.36.32 use `GUILD::LEVEL_VERY_HIGH` */
-    public const LEVEL_DOUBLE_TABLEFLIP = self::LEVEL_VERY_HIGH;
+    #[\Deprecated(message: 'use `GUILD::LEVEL_VERY_HIGH`', since: '10.36.32')]
+    public const int LEVEL_DOUBLE_TABLEFLIP = self::LEVEL_VERY_HIGH;
 
-    public const NSFW_DEFAULT = 0;
-    public const NSFW_EXPLICIT = 1;
-    public const NSFW_SAFE = 2;
-    public const NSFW_AGE_RESTRICTED = 3;
+    public const int NSFW_DEFAULT = 0;
+    public const int NSFW_EXPLICIT = 1;
+    public const int NSFW_SAFE = 2;
+    public const int NSFW_AGE_RESTRICTED = 3;
 
     /** Guild has not unlocked any Server Boost perks. */
-    public const PREMIUM_NONE = 0;
+    public const int PREMIUM_NONE = 0;
     /** Guild has unlocked Server Boost level 1 perks. */
-    public const PREMIUM_TIER_1 = 1;
+    public const int PREMIUM_TIER_1 = 1;
     /** Guild has unlocked Server Boost level 2 perks. */
-    public const PREMIUM_TIER_2 = 2;
+    public const int PREMIUM_TIER_2 = 2;
     /** Guild has unlocked Server Boost level 3 perks. */
-    public const PREMIUM_TIER_3 = 3;
+    public const int PREMIUM_TIER_3 = 3;
 
     /** Suppress member join notifications. */
-    public const SUPPRESS_JOIN_NOTIFICATIONS = (1 << 0);
+    public const int SUPPRESS_JOIN_NOTIFICATIONS = (1 << 0);
     /** Suppress server boost notifications. */
-    public const SUPPRESS_PREMIUM_SUBSCRIPTION = (1 << 1);
+    public const int SUPPRESS_PREMIUM_SUBSCRIPTION = (1 << 1);
     /** Suppress server setup tips. */
-    public const SUPPRESS_GUILD_REMINDER_NOTIFICATIONS = (1 << 2);
+    public const int SUPPRESS_GUILD_REMINDER_NOTIFICATIONS = (1 << 2);
     /** Hide member join sticker reply buttons. */
-    public const SUPPRESS_JOIN_NOTIFICATION_REPLIES = (1 << 3);
+    public const int SUPPRESS_JOIN_NOTIFICATION_REPLIES = (1 << 3);
     /** Suppress role subscription purchase and renewal notifications. */
-    public const SUPPRESS_ROLE_SUBSCRIPTION_PURCHASE_NOTIFICATIONS = (1 << 4);
+    public const int SUPPRESS_ROLE_SUBSCRIPTION_PURCHASE_NOTIFICATIONS = (1 << 4);
     /** Hide role subscription sticker reply buttons. */
-    public const SUPPRESS_ROLE_SUBSCRIPTION_PURCHASE_NOTIFICATION_REPLIES = (1 << 5);
+    public const int SUPPRESS_ROLE_SUBSCRIPTION_PURCHASE_NOTIFICATION_REPLIES = (1 << 5);
     /** Suppress emoji added notifications. */
-    public const SUPPRESS_UGC_ADDED_NOTIFICATIONS = (1 << 8);
+    public const int SUPPRESS_UGC_ADDED_NOTIFICATIONS = (1 << 8);
 
-    public const HUB_TYPE_DEFAULT = 0;
-    public const HUB_TYPE_HIGH_SCHOOL = 1;
-    public const HUB_TYPE_COLLEGE = 2;
+    public const int HUB_TYPE_DEFAULT = 0;
+    public const int HUB_TYPE_HIGH_SCHOOL = 1;
+    public const int HUB_TYPE_COLLEGE = 2;
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'id',
         'name',
@@ -325,6 +329,7 @@ class Guild extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $visible = [
         'feature_animated_banner',
         'feature_animated_icon',
@@ -364,6 +369,7 @@ class Guild extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $repositories = [
         'roles' => RoleRepository::class,
         'emojis' => EmojiRepository::class,
@@ -457,9 +463,7 @@ class Guild extends Part
         if ($roles instanceof ExCollectionInterface) {
             $roles = $roles->jsonSerialize();
         }
-        if ($roles === null) {
-            $roles = [];
-        }
+        $roles ??= [];
         if (! is_array($roles)) {
             throw new \InvalidArgumentException('Roles must be an array or ExCollectionInterface.');
         }
@@ -1141,6 +1145,7 @@ class Guild extends Part
      *
      * @see Guild::REGION_DEFAULT The default region.
      */
+    #[\Deprecated(message: 'Use `Channel::$rtc_region`.', since: '10.0.0')]
     public function validateRegion(): PromiseInterface
     {
         return $this->getVoiceRegions()->then(function () {
@@ -1185,7 +1190,7 @@ class Guild extends Part
         ->setAllowedTypes('before', ['string', 'int', Entry::class])
         ->setAllowedTypes('after', ['string', 'int', Entry::class])
         ->setAllowedTypes('limit', 'int')
-        ->setAllowedValues('action_type', array_values((new ReflectionClass(Entry::class))->getConstants()))
+        ->setAllowedValues('action_type', array_values(new ReflectionClass(Entry::class)->getConstants()))
         ->setAllowedValues('limit', fn ($value) => ($value >= 1 && $value <= 100))
         ->setNormalizer('user_id', normalizePartId())
         ->setNormalizer('before', normalizePartId())
@@ -1833,7 +1838,7 @@ class Guild extends Part
      */
     public function getWidget(): PromiseInterface
     {
-        return (new Widget($this->discord, ['id' => $this->id]))->fetch();
+        return new Widget($this->discord, ['id' => $this->id])->fetch();
     }
 
     /**
@@ -1955,6 +1960,7 @@ class Guild extends Part
      *
      * @link https://docs.discord.com/developers/resources/guild#create-guild-json-params
      */
+    #[\Override]
     public function getCreatableAttributes(): array
     {
         return [
@@ -1978,6 +1984,7 @@ class Guild extends Part
      *
      * @link https://docs.discord.com/developers/resources/guild#modify-guild-json-params
      */
+    #[\Override]
     public function getUpdatableAttributes(): array
     {
         return $this->makeOptionalAttributes([
@@ -2011,6 +2018,7 @@ class Guild extends Part
      *
      * @return GuildRepository The repository.
      */
+    #[\Override]
     public function getRepository(): GuildRepository
     {
         return $this->discord->guilds;
@@ -2019,6 +2027,7 @@ class Guild extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function save(?string $reason = null): PromiseInterface
     {
         if ($botperms = $this->getBotPermissions()) {

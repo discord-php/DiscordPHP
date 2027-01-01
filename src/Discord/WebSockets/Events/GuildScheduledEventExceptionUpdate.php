@@ -29,6 +29,7 @@ class GuildScheduledEventExceptionUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $oldScheduledEventException = null;

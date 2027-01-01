@@ -28,6 +28,7 @@ class IntegrationUpdate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $integrationPart = $oldIntegration = null;
@@ -44,10 +45,8 @@ class IntegrationUpdate extends Event
             }
         }
 
-        if ($integrationPart === null) {
-            /** @var Integration */
-            $integrationPart = $this->factory->part(Integration::class, (array) $data, true);
-        }
+        /** @var Integration */
+        $integrationPart ??= $this->factory->part(Integration::class, (array) $data, true);
 
         $guild?->integrations->set($data->id, $integrationPart);
 

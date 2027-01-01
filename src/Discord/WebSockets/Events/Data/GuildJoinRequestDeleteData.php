@@ -35,6 +35,7 @@ use Discord\Parts\User\User;
 class GuildJoinRequestDeleteData extends Part
 {
     /** @inheritDoc */
+    #[\Override]
     protected $fillable = [
         'id',
         'guild_id',

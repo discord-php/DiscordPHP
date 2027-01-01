@@ -37,6 +37,7 @@ class AutoModerationRuleRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_AUTO_MODERATION_RULES,
         'get' => Endpoint::GUILD_AUTO_MODERATION_RULE,
@@ -48,5 +49,6 @@ class AutoModerationRuleRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Rule::class;
 }

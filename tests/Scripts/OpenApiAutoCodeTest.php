@@ -75,7 +75,7 @@ final class OpenApiAutoCodeTest extends TestCase
             ],
         ]]]];
 
-        $result = (new OpenApiAutoCode())->generate($before, $after, $this->directory, [
+        $result = new OpenApiAutoCode()->generate($before, $after, $this->directory, [
             'MessageResponse' => ['file' => 'Parts/Message.php'],
         ]);
 
@@ -109,7 +109,7 @@ final class OpenApiAutoCodeTest extends TestCase
         $before = ['components' => ['schemas' => ['MessageResponse' => ['type' => 'object', 'properties' => []]]]];
         $after = ['components' => ['schemas' => ['MessageResponse' => ['type' => 'object', 'properties' => ['extra' => ['type' => 'string']]]]]];
 
-        $result = (new OpenApiAutoCode())->generate($before, $after, $this->directory, [
+        $result = new OpenApiAutoCode()->generate($before, $after, $this->directory, [
             'MessageResponse' => ['file' => 'Parts/Message.php'],
         ]);
 
@@ -137,7 +137,7 @@ final class OpenApiAutoCodeTest extends TestCase
 
         foreach (["\n", "\r\n"] as $newline) {
             $fixture = str_replace("\n", $newline, str_replace("\r\n", "\n", $source));
-            $patched = (new OpenApiAutoCodePatcher())->patchSource($fixture, ['new_field' => 'string|null']);
+            $patched = new OpenApiAutoCodePatcher()->patchSource($fixture, ['new_field' => 'string|null']);
 
             $this->assertStringContainsString("'id',{$newline}        'new_field',{$newline}    ];", $patched);
             $this->assertStringNotContainsString("\r\r\n", $patched);
@@ -149,7 +149,7 @@ final class OpenApiAutoCodeTest extends TestCase
     public function testItRejectsMappingsOutsideTheSourceTree(): void
     {
         $spec = ['components' => ['schemas' => ['MessageResponse' => ['type' => 'object', 'properties' => ['extra' => ['type' => 'string']]]]]];
-        $result = (new OpenApiAutoCode())->generate(['components' => ['schemas' => []]], $spec, $this->directory, [
+        $result = new OpenApiAutoCode()->generate(['components' => ['schemas' => []]], $spec, $this->directory, [
             'MessageResponse' => ['file' => '../outside.php'],
         ]);
 

@@ -34,6 +34,7 @@ class Button extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'label',
         'url',

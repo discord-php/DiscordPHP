@@ -32,6 +32,7 @@ class PollMedia extends Part
     /**
      * @inheritdoc
      */
+    #[\Override]
     protected $fillable = [
         'text',
         'emoji',

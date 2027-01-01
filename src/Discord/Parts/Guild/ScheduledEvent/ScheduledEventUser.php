@@ -41,6 +41,7 @@ class ScheduledEventUser extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'guild_scheduled_event_id',
         'user',

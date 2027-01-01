@@ -42,7 +42,7 @@ class Component extends Part
      *
      * @var array<int, string>
      */
-    public const TYPES = [
+    public const array TYPES = [
         0 => Component::class, // Fallback for unknown types
         ComponentObject::TYPE_ACTION_ROW => ActionRow::class,
         ComponentObject::TYPE_BUTTON => Button::class,
@@ -74,6 +74,7 @@ class Component extends Part
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $fillable = [
         'type',
         'id',

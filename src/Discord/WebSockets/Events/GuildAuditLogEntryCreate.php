@@ -29,6 +29,7 @@ class GuildAuditLogEntryCreate extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         /** @var Entry */

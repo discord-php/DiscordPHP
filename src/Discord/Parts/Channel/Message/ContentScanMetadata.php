@@ -30,12 +30,13 @@ use Discord\Parts\Part;
 class ContentScanMetadata extends Part
 {
     /** Discord flagged the media as explicit. */
-    public const FLAG_IS_EXPLICIT_CONTENT = 1;
+    public const int FLAG_IS_EXPLICIT_CONTENT = 1;
     /** Discord flagged the media as gore. */
-    public const FLAG_IS_GORE_CONTENT = 1 << 1;
+    public const int FLAG_IS_GORE_CONTENT = 1 << 1;
     /** Discord flagged the media as self-harm. */
-    public const FLAG_IS_SELF_HARM_CONTENT = 1 << 2;
+    public const int FLAG_IS_SELF_HARM_CONTENT = 1 << 2;
 
     /** @inheritDoc */
+    #[\Override]
     protected $fillable = ['flags'];
 }

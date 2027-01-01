@@ -37,6 +37,7 @@ class RoleSelect extends SelectMenu
      *
      * @var int
      */
+    #[\Override]
     protected $type = ComponentObject::TYPE_ROLE_SELECT;
 
     /**

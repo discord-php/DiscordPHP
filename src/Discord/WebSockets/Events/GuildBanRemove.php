@@ -27,6 +27,7 @@ class GuildBanRemove extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         $banPart = null;

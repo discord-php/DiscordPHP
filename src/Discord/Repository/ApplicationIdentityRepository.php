@@ -49,16 +49,19 @@ class ApplicationIdentityRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $discrim = 'provider_issued_user_id';
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [];
 
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = ApplicationIdentity::class;
 
     /**
@@ -110,6 +113,7 @@ class ApplicationIdentityRepository extends AbstractRepository
      *
      * @return PromiseInterface<ApplicationIdentity>
      */
+    #[\Override]
     public function delete($part, ?string $reason = null): PromiseInterface
     {
         if (! $part instanceof ApplicationIdentity) {

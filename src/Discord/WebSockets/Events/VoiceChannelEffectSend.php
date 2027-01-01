@@ -30,6 +30,7 @@ class VoiceChannelEffectSend extends Event
     /**
      * @inheritDoc
      */
+    #[\Override]
     public function handle($data)
     {
         return $this->factory->part(VoiceChannelEffect::class, (array) $data, true);

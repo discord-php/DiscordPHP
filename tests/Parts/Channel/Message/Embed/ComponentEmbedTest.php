@@ -113,14 +113,14 @@ final class ComponentEmbedTest extends DiscordTestCase
         return wait(function (Discord $discord, $resolve) {
             $mock = getOfflineDiscord(['loop' => $discord->getLoop(), 'storeMessages' => true, 'intents' => Intents::MESSAGE_CONTENT]);
             $mock->getHttpClient()->setDriver(getMockHttpDriver(fn () => null));
-            promiseFromGenerator((new MessageCreate($mock))->handle($this->fixture()))
+            promiseFromGenerator(new MessageCreate($mock)->handle($this->fixture()))
                 ->then(function (Message $message) use ($mock) {
                     $this->assertPreview($message);
                     $update = $this->fixture();
                     unset($update->type, $update->author);
                     $update->embeds[0]->components[0]->accent_color = 123;
 
-                    return promiseFromGenerator((new MessageUpdate($mock))->handle($update));
+                    return promiseFromGenerator(new MessageUpdate($mock)->handle($update));
                 })->then(function (array $result) use ($mock) {
                     [$message, $old] = $result;
                     $this->assertSame(123, $message->embeds->first()->components->first()->accent_color);

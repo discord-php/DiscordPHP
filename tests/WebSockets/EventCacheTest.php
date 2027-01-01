@@ -41,7 +41,7 @@ use function Discord\promiseFromGenerator;
  */
 final class EventCacheTest extends DiscordTestCase
 {
-    private const FIVE = ['id' => '5', 'username' => 'five'];
+    private const array FIVE = ['id' => '5', 'username' => 'five'];
 
     private Discord $discord;
 

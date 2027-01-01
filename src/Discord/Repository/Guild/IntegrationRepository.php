@@ -38,6 +38,7 @@ class IntegrationRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $endpoints = [
         'all' => Endpoint::GUILD_INTEGRATIONS,
         'delete' => Endpoint::GUILD_INTEGRATION,
@@ -46,6 +47,7 @@ class IntegrationRepository extends AbstractRepository
     /**
      * @inheritDoc
      */
+    #[\Override]
     protected $class = Integration::class;
 
     /**
