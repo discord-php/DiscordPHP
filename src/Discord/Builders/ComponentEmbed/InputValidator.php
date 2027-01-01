@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace Discord\Builders\ComponentEmbed;
 
+use Uri\Rfc3986\Uri;
+
 use function Discord\poly_strlen;
 
 /** @internal Primitive constraints for website preview authoring. */
@@ -21,8 +23,12 @@ final class InputValidator
 {
     public static function url($url, int $max): void
     {
-        if (! is_string($url) || poly_strlen($url) > $max || ! filter_var($url, FILTER_VALIDATE_URL)
-            || ! in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true)) {
+        if (! is_string($url) || poly_strlen($url) > $max || ! filter_var($url, FILTER_VALIDATE_URL)) {
+            throw new \InvalidArgumentException('Website preview URLs must be HTTP(S) and at most '.$max.' characters.');
+        }
+
+        $scheme = Uri::parse($url)?->getScheme();
+        if (! in_array($scheme, ['http', 'https'], true)) {
             throw new \InvalidArgumentException('Website preview URLs must be HTTP(S) and at most '.$max.' characters.');
         }
     }

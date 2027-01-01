@@ -77,7 +77,7 @@ final class TokenRedactionTest extends TestCase
             $this->fail('Expected the options to be rejected.');
         } catch (Throwable $e) {
             $this->assertStringNotContainsString(self::TOKEN, $e->getTraceAsString());
-            $this->assertStringNotContainsString(self::TOKEN, print_r($e->getTrace(), true));
+            $this->assertStringNotContainsString(self::TOKEN, print_r(self::discordFrames($e), true));
         } finally {
             ini_set('zend.exception_ignore_args', (string) $ignoreArgs);
         }
@@ -91,7 +91,7 @@ final class TokenRedactionTest extends TestCase
             new MessageCommandClient(['token' => self::TOKEN, 'internalRejectedPromiseHandler' => 'not-callable-at-all']);
             $this->fail('Expected the options to be rejected.');
         } catch (Throwable $e) {
-            $this->assertStringNotContainsString(self::TOKEN, print_r($e->getTrace(), true));
+            $this->assertStringNotContainsString(self::TOKEN, print_r(self::discordFrames($e), true));
         } finally {
             ini_set('zend.exception_ignore_args', (string) $ignoreArgs);
         }
@@ -145,5 +145,25 @@ final class TokenRedactionTest extends TestCase
             $method = new ReflectionMethod(Factory::class, $methodName);
             $this->assertNotEmpty($method->getAttributes('NoDiscard'), Factory::class."::{$methodName}()");
         }
+    }
+
+    /**
+     * Returns only the frames up to this test class so print_r() does not dump
+     * PHPUnit's own runner/suite object graph when zend.exception_ignore_args=0.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function discordFrames(Throwable $e): array
+    {
+        $frames = [];
+
+        foreach ($e->getTrace() as $frame) {
+            if (($frame['class'] ?? null) === self::class) {
+                break;
+            }
+            $frames[] = $frame;
+        }
+
+        return $frames;
     }
 }

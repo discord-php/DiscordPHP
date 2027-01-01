@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace Discord\Builders\ComponentEmbed;
 
+use Uri\Rfc3986\Uri;
+
 /**
  * @internal Media item shape and supported file suffixes; never fetches assets.
  * Stateless constraints deliberately use static calls.
@@ -54,7 +56,7 @@ final class MediaValidator
 
     private static function format(string $url, int $type): void
     {
-        $extension = strtolower(pathinfo((string) parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION));
+        $extension = strtolower(pathinfo(Uri::parse($url)?->getPath() ?? '', PATHINFO_EXTENSION));
         $formats = ['png', 'gif', 'jpg', 'jpeg', 'webp', 'avif'];
         if ($type === 12) {
             $formats = array_merge($formats, ['mp4', 'webm', 'mov']);

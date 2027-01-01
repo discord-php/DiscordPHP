@@ -67,10 +67,7 @@ final class SecondsTest extends DiscordTestCase
                 return $this->createStub(TimerInterface::class);
             });
 
-        $discord = $this->getMockBuilder(Discord::class)
-            ->disableOriginalConstructor()
-            ->onlyMethods(['getLoop', 'on', 'removeListener'])
-            ->getMock();
+        $discord = $this->createStub(Discord::class);
         $discord->method('getLoop')->willReturn($loop);
 
         Button::new(Button::STYLE_PRIMARY)->setListener(static fn () => null, $discord, false, Duration::fromSeconds(90));

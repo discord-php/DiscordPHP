@@ -22,9 +22,7 @@ final class CommandRegistrationTest extends DiscordTestCase
     {
         $this->expectException(\RuntimeException::class);
 
-        $client = $this->getMockBuilder(MessageCommandClientClass::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $client = $this->createStub(MessageCommandClientClass::class);
         $client->method('getCommandClientOptions')->willReturn(['caseInsensitiveCommands' => true]);
         $client->method('normalizeCommandName')->willReturnCallback(function ($name) use ($client) {
             $ci = $client->getCommandClientOptions()['caseInsensitiveCommands'];
@@ -63,9 +61,7 @@ final class CommandRegistrationTest extends DiscordTestCase
     {
         $this->expectException(\RuntimeException::class);
 
-        $client = $this->getMockBuilder(MessageCommandClientClass::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $client = $this->createStub(MessageCommandClientClass::class);
         $client->method('getCommandClientOptions')->willReturn(['caseInsensitiveCommands' => true]);
         $client->method('normalizeCommandName')->willReturnCallback(function ($name) use ($client) {
             $ci = $client->getCommandClientOptions()['caseInsensitiveCommands'];
@@ -103,9 +99,7 @@ final class CommandRegistrationTest extends DiscordTestCase
 
     public function testCaseSensitiveAllowsCaseVariants()
     {
-        $client = $this->getMockBuilder(MessageCommandClientClass::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $client = $this->createStub(MessageCommandClientClass::class);
         $client->method('getCommandClientOptions')->willReturn(['caseInsensitiveCommands' => false]);
         $client->method('normalizeCommandName')->willReturnCallback(function ($name) use ($client) {
             $ci = $client->getCommandClientOptions()['caseInsensitiveCommands'];

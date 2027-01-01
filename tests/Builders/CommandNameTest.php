@@ -20,7 +20,7 @@ final class CommandNameTest extends DiscordTestCase
 {
     public function testChatInputNamesAcceptDiscordCharacters(): void
     {
-        $discord = $this->createMock(Discord::class);
+        $discord = $this->createStub(Discord::class);
 
         foreach (['foo-bar_123', 'fooʼbar', 'कमान्ड', 'คำสั่ง'] as $name) {
             $this->assertSame($name, CommandBuilder::new()->setName($name)->jsonSerialize()['name']);
