@@ -1,4 +1,4 @@
-FROM php:8.0-cli-alpine
+FROM php:8.6-cli-alpine
 
 RUN apk add --update linux-headers \
   && apk --no-cache add pcre ${PHPIZE_DEPS} \
@@ -13,6 +13,6 @@ RUN wget https://raw.githubusercontent.com/composer/getcomposer.org/f3108f64b4e1
 RUN mv /composer.phar /usr/local/bin/composer
 
 ENV BOTDIR="/root/discord-php"
-LABEL version="10"
+LABEL version="11"
 WORKDIR ${BOTDIR}
 COPY . ${BOTDIR}

@@ -19,7 +19,7 @@
         "chat": "https://discord.gg/dphp"
     },
     "require": {
-        "php": "^8.1.2",
+        "php": "^8.6",
         "nesbot/carbon": "^2.38 || ^3.0",
         "ratchet/pawl": "^0.4.3",
         "react/datagram": "^1.8",
@@ -80,11 +80,7 @@
         "openapi": ["@php scripts/openapi-check.php"],
         "openapi:update": ["@php scripts/openapi-check.php --update"],
         "coverage": ["XDEBUG_MODE=coverage ./vendor/bin/phpunit --coverage-html coverage --testdox"],
-        "php8.0": ["docker-compose run php8.0 sh"],
-        "php8.1": ["docker-compose run php8.1 sh"],
-        "php8.2": ["docker-compose run php8.2 sh"],
-        "php8.3": ["docker-compose run php8.3 sh"],
-        "php8.4": ["docker-compose run php8.4 sh"],
+        "php8.6": ["docker-compose run php8.6 sh"],
         "pest": "pest --parallel"
     },
     "scripts-descriptions": {

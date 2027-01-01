@@ -44,10 +44,11 @@ directly.
 1. Minimum PHP Version Bump
 ---------------------------
 
-- Raise ``composer.json`` ``"php"`` past EOL PHP 8.1–8.3 (targeting PHP **8.4+**
-  or **8.6+**, decided when v11 branches based on ecosystem adoption and active
-  security-support windows).
-- Drop PHP 8.1/8.2 syntax-only CI matrices and fallback polyfills.
+- **Done on the** ``v11`` **branch:** ``composer.json`` requires ``"php": "^8.6"``.
+- CI (PHPUnit, Windows RPC, syntax, style, docs, OpenAPI) runs on PHP 8.6 only;
+  the PHP 8.1/8.2 syntax-only matrices and the 8.0–8.4 Docker images are gone.
+- ``list()`` (deprecated in PHP 8.6) is replaced with short array destructuring,
+  and avatar size bounds use ``clamp()``.
 
 2. Modern PHP 8.4–8.6 Syntax & API Improvements
 -----------------------------------------------

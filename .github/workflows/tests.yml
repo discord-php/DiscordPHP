@@ -24,8 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The dev dependencies (Pest 4, and PHPUnit 12 through it) need PHP 8.3; syntax-check covers 8.1 and 8.2.
-        php: ['8.3', '8.4', '8.5', '8.6']
+        php: ['8.6']
     steps:
       - uses: actions/checkout@v7
         with:
@@ -54,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.3', '8.5', '8.6']
+        php: ['8.6']
     steps:
       - uses: actions/checkout@v7
         with:
@@ -95,11 +94,11 @@ jobs:
       matrix:
         include:
           - line: older
-            php: '8.3'
+            php: '8.6'
             cache: '^6.4'
             pest: '^4.1.2'
           - line: newer
-            php: '8.4'
+            php: '8.6'
             cache: '^8.1'
             pest: '^5.3.4'
     steps:
@@ -137,8 +136,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The oldest versions composer.json allows, where the test tools cannot be installed.
-        php: ['8.1', '8.2']
+        # PHPUnit only loads the files it exercises; this parses every source file on the minimum supported PHP.
+        php: ['8.6']
     steps:
       - uses: actions/checkout@v7
         with:
@@ -169,7 +168,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.6'
           coverage: none
 
       - name: Install dependencies

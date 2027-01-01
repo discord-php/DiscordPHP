@@ -258,7 +258,7 @@ class DiscordCommandClient extends Discord
             throw new \Exception("A command with the name {$command} already exists.");
         }
 
-        list($commandInstance, $options) = $this->buildCommand($command, $callable, $options);
+        [$commandInstance, $options] = $this->buildCommand($command, $callable, $options);
         $this->commands[$command] = $commandInstance;
 
         foreach ($options['aliases'] as $alias) {

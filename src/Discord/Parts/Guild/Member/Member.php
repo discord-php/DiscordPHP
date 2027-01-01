@@ -855,7 +855,7 @@ class Member extends Part implements Stringable
         }
 
         // Clamp size to allowed powers of two between 16 and 4096
-        $size = max(16, min(4096, $size));
+        $size = clamp($size, 16, 4096);
         $size = 2 ** (int) round(log($size, 2));
 
         $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['avatar'], 'a_') === 0) ? '&animated=true' : '';
@@ -900,7 +900,7 @@ class Member extends Part implements Stringable
         }
 
         // Clamp size to allowed powers of two between 16 and 4096
-        $size = max(16, min(4096, $size));
+        $size = clamp($size, 16, 4096);
         $size = 2 ** (int) round(log($size, 2));
 
         $animated = (in_array($format, ['webp', 'avif'], true) && strpos($this->attributes['banner'], 'a_') === 0) ? '&animated=true' : '';
@@ -986,7 +986,7 @@ class Member extends Part implements Stringable
         }
 
         // Clamp size to allowed powers of two between 16 and 4096
-        $size = max(16, min(4096, $size));
+        $size = clamp($size, 16, 4096);
         $size = 2 ** (int) round(log($size, 2));
 
         if (! $asset = $this->avatar_decoration_data->asset ?? null) {

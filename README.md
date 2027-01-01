@@ -33,7 +33,7 @@ Before you start using this Library, you **need** to know how PHP, Event Loops, 
 
 ### Requirements
 
-- [PHP 8.1.2](https://php.net) or higher (latest version recommended)
+- [PHP 8.6](https://php.net) or higher (latest version recommended)
 	- x86 (32-bit) PHP requires [`ext-gmp`](https://www.php.net/manual/en/book.gmp.php) enabled.
 - [`ext-json`](https://www.php.net/manual/en/book.json.php)
 - [`ext-zlib`](https://www.php.net/manual/en/book.zlib.php)
@@ -46,7 +46,7 @@ Before you start using this Library, you **need** to know how PHP, Event Loops, 
 #### Voice Requirements
 
 - [DiscordPHP-Voice](https://github.com/discord-php/DiscordPHP-Voice) (`discord-php-helpers/voice`, installed with DiscordPHP)
-- 64-bit PHP 8.3 or higher
+- 64-bit PHP 8.6 or higher
 - [`ext-ffi`](https://www.php.net/manual/en/book.ffi.php) and [`ext-sodium`](https://www.php.net/manual/en/book.sodium.php)
 - `libdave` (for Discord's end-to-end encrypted voice/video calls)
 - FFmpeg

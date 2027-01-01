@@ -178,7 +178,7 @@ class Command
             $command = strtolower($command);
         }
 
-        list($commandInstance, $options) = $this->client->buildCommand($command, $callable, $options);
+        [$commandInstance, $options] = $this->client->buildCommand($command, $callable, $options);
         $this->subCommands[$command] = $commandInstance;
 
         foreach ($options['aliases'] as $alias) {
