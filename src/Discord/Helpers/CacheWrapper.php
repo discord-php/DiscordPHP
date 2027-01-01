@@ -132,23 +132,35 @@ class CacheWrapper
      */
     public function get($key, $default = null)
     {
-        $handleValue = function ($value) use ($key) {
-            if (null === $value) {
-                unset($this->items[$key]);
-            } else {
-                $value = $this->items[$key] = $this->unserializer($value);
-            }
-
-            return $value;
-        };
-
         try {
             $result = $this->interface->get($this->prefix.$key, $default);
         } catch (Throwable $throwable) {
             return reject($throwable);
         }
 
-        return resolve($result)->then($handleValue);
+        if ($result instanceof PromiseInterface) {
+            return $result->then(function ($value) use ($key) {
+                if (null === $value) {
+                    unset($this->items[$key]);
+                } else {
+                    $value = $this->items[$key] = $this->unserializer($value);
+                }
+
+                return $value;
+            });
+        }
+
+        if (null === $result) {
+            unset($this->items[$key]);
+        } else {
+            try {
+                $result = $this->items[$key] = $this->unserializer($result);
+            } catch (Throwable $throwable) {
+                return reject($throwable);
+            }
+        }
+
+        return resolve($result);
     }
 
     /**
@@ -163,14 +175,6 @@ class CacheWrapper
     {
         $ttl ??= $this->config->ttl;
 
-        $handleValue = function ($success) use ($key, $value) {
-            if ($success) {
-                $this->items[$key] = $value;
-            }
-
-            return $success;
-        };
-
         try {
             $item = $this->serializer($value);
             $result = $this->interface->set($this->prefix.$key, $item, $ttl);
@@ -179,10 +183,20 @@ class CacheWrapper
         }
 
         if ($result instanceof PromiseInterface) {
-            return $result->then($handleValue);
+            return $result->then(function ($success) use ($key, $value) {
+                if ($success) {
+                    $this->items[$key] = $value;
+                }
+
+                return $success;
+            });
         }
 
-        return resolve($handleValue($result));
+        if ($result) {
+            $this->items[$key] = $value;
+        }
+
+        return resolve($result);
     }
 
     /**
@@ -194,14 +208,6 @@ class CacheWrapper
      */
     public function delete($key)
     {
-        $handleValue = function ($success) use ($key) {
-            if ($success) {
-                unset($this->items[$key]);
-            }
-
-            return $success;
-        };
-
         try {
             $result = $this->interface->delete($this->prefix.$key);
         } catch (Throwable $throwable) {
@@ -209,10 +215,20 @@ class CacheWrapper
         }
 
         if ($result instanceof PromiseInterface) {
-            return $result->then($handleValue);
+            return $result->then(function ($success) use ($key) {
+                if ($success) {
+                    unset($this->items[$key]);
+                }
+
+                return $success;
+            });
         }
 
-        return resolve($handleValue($result));
+        if ($result) {
+            unset($this->items[$key]);
+        }
+
+        return resolve($result);
     }
 
     /**

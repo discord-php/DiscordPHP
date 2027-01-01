@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace Discord\Builders\ApplicationIdentityProfile;
 
+use Uri\Rfc3986\Uri;
+
 use function Discord\poly_strlen;
 
 /**
@@ -63,7 +65,7 @@ final class ProfileValueValidator
         if ($url === false) {
             throw new \InvalidArgumentException('Media requires an HTTP(S) url.');
         }
-        if (! in_array(strtolower(parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true)) {
+        if (! in_array(Uri::parse($url)?->getScheme(), ['http', 'https'], true)) {
             throw new \InvalidArgumentException('Media requires an HTTP(S) url.');
         }
     }
