@@ -317,11 +317,34 @@ abstract class Permission extends Part
      */
     public function __construct(Discord $discord, array $attributes = [], bool $created = false)
     {
-        $this->permissions = $this->getPermissions();
-        $this->fillable = array_keys($this->permissions);
-        $this->fillable[] = 'bitwise';
+        static $schemas = [];
+
+        $class = static::class;
+        if (! isset($schemas[$class])) {
+            $permissions = $this->getPermissions();
+            $fillable = array_keys($permissions);
+            $fillable[] = 'bitwise';
+            $defaults = array_fill_keys($fillable, false);
+
+            $schemas[$class] = [$permissions, $fillable, $defaults];
+        }
+
+        [$this->permissions, $this->fillable, $defaults] = $schemas[$class];
+
+        if ($attributes === []) {
+            $this->attributes = $defaults;
+            parent::__construct($discord, [], $created);
+
+            return;
+        }
 
         parent::__construct($discord, $attributes, $created);
+
+        if (count($attributes) === 1 && array_key_exists('bitwise', $attributes)) {
+            $this->attributes['bitwise'] = false;
+
+            return;
+        }
 
         foreach ($this->fillable as $permission) {
             if (! isset($this->attributes[$permission])) {
@@ -378,6 +401,14 @@ abstract class Permission extends Part
     {
         if (PHP_INT_SIZE === 8 && is_string($bitwise)) { // x64
             $bitwise = (int) $bitwise;
+        }
+
+        if (! BigInt::is32BitWithGMP() && is_int($bitwise)) {
+            foreach ($this->permissions as $permission => $value) {
+                $this->attributes[$permission] = (($bitwise & (1 << $value)) !== 0);
+            }
+
+            return;
         }
 
         foreach ($this->permissions as $permission => $value) {

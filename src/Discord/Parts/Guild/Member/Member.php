@@ -487,42 +487,63 @@ class Member extends Part implements Stringable
         }
 
         // Get @everyone role guild permission
-        if (! $everyoneRole = $guild->roles->get('id', $guild->id)) {
+        $guildRoles = $guild->roles;
+        if (! $everyoneRole = $guildRoles->get('id', $guild->id)) {
             return null;
         }
-        $bitwise = $everyoneRole->permissions->bitwise;
 
-        // Prepare array for role ids
-        $roles = [];
+        $isNative64 = PHP_INT_SIZE === 8 && ! BigInt::is32BitWithGMP();
+        static $allRolePermMask = null;
+        if ($isNative64 && $allRolePermMask === null) {
+            $mask = 0;
+            foreach (RolePermission::getPermissions() as $bit) {
+                $mask |= 1 << $bit;
+            }
+            $allRolePermMask = $mask;
+        }
+
+        if ($isNative64 && $everyoneRole::class === Role::class && ! (($rawEveryone = $everyoneRole->getRawAttributes()['permissions'] ?? 0) instanceof Permission)) {
+            $bitwise = ((int) $rawEveryone) & $allRolePermMask;
+        } else {
+            $bitwise = $everyoneRole->permissions->bitwise;
+        }
+
+        // Prepare map for member role IDs
+        $roleMap = [];
 
         // If this member is the guild owner
         if ($guild->owner_id === $this->id) {
             // Add administrator permission
             $bitwise = BigInt::set($bitwise, Permission::ROLE_PERMISSIONS['administrator']);
-        } else {
-            // Iterate all base roles
-            /** @var Role */
-            foreach ($this->roles as $id => $role) {
-                // Remember the role id for later use
-                $roles[] = $id;
-                // Store permission value from this role
-                $bitwise = BigInt::or($bitwise, $role->permissions->bitwise);
+        } elseif (! empty($this->attributes['roles'])) {
+            foreach ($this->attributes['roles'] as $roleId) {
+                /** @var ?Role $role */
+                if (! $role = $guildRoles->get('id', $roleId)) {
+                    continue;
+                }
+
+                $roleMap[$roleId] = true;
+
+                if ($isNative64 && $role::class === Role::class && ! (($rawPerm = $role->getRawAttributes()['permissions'] ?? 0) instanceof Permission)) {
+                    $bitwise |= ((int) $rawPerm) & $allRolePermMask;
+                } else {
+                    $bitwise = BigInt::or($bitwise, $role->permissions->bitwise);
+                }
             }
         }
 
-        // Create from computed base permissions
-        /** @var RolePermission */
-        $newPermission = $guild->createOf(RolePermission::class, ['bitwise' => $bitwise]);
-
         // If computed roles has Administrator permission
-        if ($newPermission->administrator) {
-            // Iterate all permissions of the computed roles
+        if (BigInt::test($bitwise, Permission::ROLE_PERMISSIONS['administrator'])) {
+            if ($isNative64) {
+                return $guild->createOf(RolePermission::class, ['bitwise' => $allRolePermMask]);
+            }
+
+            /** @var RolePermission $newPermission */
+            $newPermission = $guild->createOf(RolePermission::class, ['bitwise' => $bitwise]);
             foreach (RolePermission::getPermissions() as $permission => $_) {
-                // Set permission to true
                 $newPermission->{$permission} = true;
             }
 
-            // Administrators ends here with all permissions
             return $newPermission;
         }
 
@@ -539,41 +560,45 @@ class Member extends Part implements Stringable
 
         // If channel is specified (overwrites)
         if ($channel) {
+            $overwrites = $channel->overwrites;
+
             // Get @everyone role channel permission
             /** @var Overwrite */
-            if ($overwrite = $channel->overwrites->get('id', $guild->id)) {
+            if ($overwrite = $overwrites->get('id', $guild->id)) {
                 // Set "DENY" overwrites
                 $bitwise = BigInt::and($bitwise, BigInt::not($overwrite->deny->bitwise));
                 // Set "ALLOW" overwrites
                 $bitwise = BigInt::or($bitwise, $overwrite->allow->bitwise);
             }
 
-            // Prepare Allow and Deny buffers for role overwrite
-            $allow = $deny = 0;
+            if ($roleMap !== []) {
+                // Prepare Allow and Deny buffers for role overwrite
+                $allow = $deny = 0;
 
-            // Iterate all roles channel permission
-            /** @var Overwrite */
-            foreach ($channel->overwrites as $overwrite) {
-                // Check for Role overwrite or invalid roles
-                if ($overwrite->type !== Overwrite::TYPE_ROLE || ! in_array($overwrite->id, $roles)) {
-                    // Skip
-                    continue;
+                // Iterate all roles channel permission
+                /** @var Overwrite */
+                foreach ($overwrites as $overwrite) {
+                    // Check for Role overwrite or invalid roles
+                    if ($overwrite->type !== Overwrite::TYPE_ROLE || ! isset($roleMap[$overwrite->id])) {
+                        // Skip
+                        continue;
+                    }
+
+                    // Get "ALLOW" permissions
+                    $allow = BigInt::or($allow, $overwrite->allow->bitwise);
+                    // Get "DENY" permissions
+                    $deny = BigInt::or($deny, $overwrite->deny->bitwise);
                 }
 
-                // Get "ALLOW" permissions
-                $allow = BigInt::or($allow, $overwrite->allow->bitwise);
-                // Get "DENY" permissions
-                $deny = BigInt::or($deny, $overwrite->deny->bitwise);
+                // Set role "DENY" permissions overwrite
+                $bitwise = BigInt::and($bitwise, BigInt::not($deny));
+                // Set role "ALLOW" permissions overwrite
+                $bitwise = BigInt::or($bitwise, $allow);
             }
-
-            // Set role "DENY" permissions overwrite
-            $bitwise = BigInt::and($bitwise, BigInt::not($deny));
-            // Set role "ALLOW" permissions overwrite
-            $bitwise = BigInt::or($bitwise, $allow);
 
             // Get this member specific overwrite
             /** @var Overwrite */
-            if ($overwrite = $channel->overwrites->get('id', $this->id)) {
+            if ($overwrite = $overwrites->get('id', $this->id)) {
                 // Set member "DENY" permissions overwrite
                 $bitwise = BigInt::and($bitwise, BigInt::not($overwrite->deny->bitwise));
                 // Set member "ALLOW" permissions overwrite
@@ -766,14 +791,12 @@ class Member extends Part implements Stringable
         }
 
         if (isset($this->attributes['user'])) {
-            return (function () {
-                if (! $this->attributes['user'] instanceof User) {
-                    $this->attributes['user'] = $this->createOf(User::class, ((array) $this->attributes['user']));
-                    $this->attributes['id'] = $this->attributes['user']->id;
-                }
+            if (! $this->attributes['user'] instanceof User) {
+                $this->attributes['user'] = $this->createOf(User::class, ((array) $this->attributes['user']));
+                $this->attributes['id'] = $this->attributes['user']->id;
+            }
 
-                return $this->attributes['user'];
-            })();
+            return $this->attributes['user'];
         }
 
         return null;
@@ -806,8 +829,9 @@ class Member extends Part implements Stringable
         $roles->fill(array_fill_keys($this->attributes['roles'], null));
 
         if ($guild = $this->guild) {
+            $memberRoleIds = array_flip($this->attributes['roles']);
             foreach ($guild->roles as $id => $role) {
-                if (in_array($id, $this->attributes['roles'])) {
+                if (isset($memberRoleIds[$id])) {
                     $roles->pushItem($role);
                 }
             }

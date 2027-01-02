@@ -16,8 +16,6 @@ namespace Discord\Helpers;
 
 use Stringable;
 
-use function Discord\poly_strlen;
-
 /**
  * Builds a multipart request.
  *
@@ -45,6 +43,13 @@ class Multipart implements Stringable
      * @var string
      */
     protected $boundary;
+
+    /**
+     * Cached rendered multipart payload and boundary it was built for.
+     */
+    private ?string $cachedBody = null;
+    private ?string $cachedBoundary = null;
+    private int $cachedFieldCount = -1;
 
     /**
      * Multipart constructor.
@@ -83,6 +88,7 @@ class Multipart implements Stringable
         foreach ($fields as $field) {
             $this->fields[] = $field;
         }
+        $this->cachedBody = null;
 
         return $this;
     }
@@ -96,7 +102,7 @@ class Multipart implements Stringable
     {
         return [
             'Content-Type' => $this->getContentType(),
-            'Content-Length' => poly_strlen((string) $this),
+            'Content-Length' => strlen((string) $this),
         ];
     }
 
@@ -117,6 +123,11 @@ class Multipart implements Stringable
      */
     public function __toString(): string
     {
+        $fieldCount = count($this->fields);
+        if ($this->cachedBody !== null && $this->cachedBoundary === $this->boundary && $this->cachedFieldCount === $fieldCount) {
+            return $this->cachedBody;
+        }
+
         $body = '';
 
         foreach ($this->fields as $field) {
@@ -140,6 +151,9 @@ class Multipart implements Stringable
 
         $body .= $this->boundary."--\n";
 
-        return $body;
+        $this->cachedBoundary = $this->boundary;
+        $this->cachedFieldCount = $fieldCount;
+
+        return $this->cachedBody = $body;
     }
 }

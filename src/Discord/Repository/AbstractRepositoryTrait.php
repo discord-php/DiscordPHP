@@ -174,7 +174,9 @@ trait AbstractRepositoryTrait
      */
     public function create(array|object $attributes = [], bool $created = false): Part
     {
-        $attributes = array_merge((array) $attributes, $this->vars);
+        $attributes = $this->vars === []
+            ? (array) $attributes
+            : array_merge((array) $attributes, $this->vars);
 
         return $this->factory->part($this->class, $attributes, $created);
     }
@@ -428,7 +430,7 @@ trait AbstractRepositoryTrait
     public function set($offset, $value)
     {
         // Don't insert elements that are not of type class.
-        if (! is_a($value, $this->class)) {
+        if (! ($value instanceof $this->class)) {
             return;
         }
 
@@ -484,7 +486,7 @@ trait AbstractRepositoryTrait
      */
     public function pushItem($item): self
     {
-        if (is_a($item, $this->class)) {
+        if ($item instanceof $this->class) {
             $key = $item->{$this->discrim} ?? null;
 
             // A part with no discriminator cannot be addressed later; caching it
@@ -531,6 +533,19 @@ trait AbstractRepositoryTrait
      */
     public function last()
     {
+        $lastOffset = array_key_last($this->items);
+        if ($lastOffset === null) {
+            return null;
+        }
+
+        $lastItem = $this->items[$lastOffset];
+        if ($lastItem instanceof WeakReference) {
+            $lastItem = $lastItem->get() ?: nowait($this->cache->get($lastOffset));
+        }
+        if ($lastItem) {
+            return $lastItem;
+        }
+
         $items = array_reverse($this->items, true);
 
         foreach ($items as $offset => $item) {
@@ -780,7 +795,7 @@ trait AbstractRepositoryTrait
      */
     public function __get(string $key)
     {
-        if (in_array($key, ['discrim', 'cache'])) {
+        if ($key === 'discrim' || $key === 'cache') {
             return $this->$key;
         }
     }

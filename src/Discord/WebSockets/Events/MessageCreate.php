@@ -38,12 +38,14 @@ class MessageCreate extends Event
         /** @var Message */
         $messagePart = $this->factory->part(Message::class, (array) $data, true);
 
-        $channel = $messagePart->channel;
-        if ($channel->type === Channel::TYPE_DM || $channel->type === Channel::TYPE_GROUP_DM) {
-            $channel->last_message_id = $data->id;
-            $this->discord->private_channels->set($channel->id, $channel);
-        } else {
-            unset($channel); // Force reload below
+        if (! isset($data->guild_id)) {
+            $channel = $messagePart->channel;
+            if ($channel->type === Channel::TYPE_DM || $channel->type === Channel::TYPE_GROUP_DM) {
+                $channel->last_message_id = $data->id;
+                $this->discord->private_channels->set($channel->id, $channel);
+            } else {
+                unset($channel);
+            }
         }
 
         /** @var ?Guild */

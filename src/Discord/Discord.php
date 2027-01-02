@@ -137,7 +137,7 @@ class Discord
      *
      * @var string Version.
      */
-    public const VERSION = 'v10.79.3';
+    public const VERSION = 'v10.79.4';
 
     public const REFERRER = 'https://github.com/discord-php/DiscordPHP';
 
@@ -1133,12 +1133,7 @@ class Discord
         /** @var Event */
         $handler = new $hData['class']($this);
 
-        $parse = [
-            Event::GUILD_CREATE,
-            Event::GUILD_DELETE,
-        ];
-
-        if (! $this->emittedInit && ! in_array($data->t, $parse, true)) {
+        if (! $this->emittedInit && $data->t !== Event::GUILD_CREATE && $data->t !== Event::GUILD_DELETE) {
             $this->unparsedPackets[] = fn () => $this->runDispatchHandler($handler, $data, $hData);
 
             return;
@@ -2576,9 +2571,16 @@ class Discord
      */
     public function __get(string $name)
     {
-        static $allowed = ['loop', 'options', 'logger', 'http', 'application_commands', 'sessions'];
+        static $allowed = [
+            'loop' => true,
+            'options' => true,
+            'logger' => true,
+            'http' => true,
+            'application_commands' => true,
+            'sessions' => true,
+        ];
 
-        if (in_array($name, $allowed)) {
+        if (isset($allowed[$name])) {
             return $this->{$name};
         }
 
