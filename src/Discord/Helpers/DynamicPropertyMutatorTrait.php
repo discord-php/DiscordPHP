@@ -28,7 +28,9 @@ trait DynamicPropertyMutatorTrait
      */
     protected function checkForGetMutator(string $key)
     {
-        return method_exists($this, $str = 'get'.self::studly($key))
+        static $mutators = [];
+
+        return $mutators[static::class][$key] ??= method_exists($this, $str = 'get'.self::studly($key))
             ? $str
             : false;
     }
@@ -42,7 +44,9 @@ trait DynamicPropertyMutatorTrait
      */
     protected function checkForSetMutator(string $key)
     {
-        return method_exists($this, $str = 'set'.self::studly($key))
+        static $mutators = [];
+
+        return $mutators[static::class][$key] ??= method_exists($this, $str = 'set'.self::studly($key))
             ? $str
             : false;
     }
@@ -92,15 +96,7 @@ trait DynamicPropertyMutatorTrait
     {
         static $studlyCache = [];
 
-        if (isset($studlyCache[$string])) {
-            return $studlyCache[$string];
-        }
-
-        $words = explode(' ', str_replace(['-', '_'], ' ', $string));
-
-        $studlyWords = array_map('ucfirst', $words);
-
-        return $studlyCache[$string] = implode($studlyWords);
+        return $studlyCache[$string] ??= str_replace(' ', '', ucwords(str_replace(['-', '_'], ' ', $string)));
     }
 
     /**

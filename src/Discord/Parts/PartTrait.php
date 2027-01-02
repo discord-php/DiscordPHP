@@ -106,16 +106,116 @@ trait PartTrait
      */
     public function fill(array $attributes): void
     {
+        static $plans = [];
+
+        $class = static::class;
+        $plan = $plans[$class] ??= $this->buildHydrationPlan();
+
+        if ($attributes === []) {
+            return;
+        }
+
+        if ($plan[0] !== count($this->fillable)) {
+            foreach ($this->fillable as $key) {
+                if (array_key_exists($key, $attributes)) {
+                    // This is like setAttribute() but without fillable membership checks
+                    if ($str = $this->checkForSetMutator($key)) {
+                        $this->{$str}($attributes[$key]);
+                    } else {
+                        $this->attributes[$key] = $attributes[$key];
+                    }
+                }
+            }
+
+            return;
+        }
+
+        $fillableMap = $plan[1];
+        $setMutators = $plan[2];
+        $attrCount = count($attributes);
+
+        if ($attrCount === 1) {
+            $key = array_key_first($attributes);
+            if (isset($fillableMap[$key])) {
+                if (isset($setMutators[$key])) {
+                    $this->{$setMutators[$key]}($attributes[$key]);
+                } else {
+                    $this->attributes[$key] = $attributes[$key];
+                }
+            }
+
+            return;
+        }
+
+        if ($setMutators === []) {
+            if ($attrCount * 2 < $plan[0]) {
+                foreach ($attributes as $key => $value) {
+                    if (isset($fillableMap[$key])) {
+                        $this->attributes[$key] = $value;
+                    }
+                }
+
+                return;
+            }
+
+            foreach ($this->fillable as $key) {
+                if (isset($attributes[$key]) || array_key_exists($key, $attributes)) {
+                    $this->attributes[$key] = $attributes[$key];
+                }
+            }
+
+            return;
+        }
+
+        if ($attrCount * 2 < $plan[0]) {
+            $hasTriggeredMutator = false;
+            foreach ($setMutators as $mutatorKey => $_) {
+                if (isset($attributes[$mutatorKey]) || array_key_exists($mutatorKey, $attributes)) {
+                    $hasTriggeredMutator = true;
+                    break;
+                }
+            }
+
+            if (! $hasTriggeredMutator) {
+                foreach ($attributes as $key => $value) {
+                    if (isset($fillableMap[$key])) {
+                        $this->attributes[$key] = $value;
+                    }
+                }
+
+                return;
+            }
+        }
+
         foreach ($this->fillable as $key) {
-            if (array_key_exists($key, $attributes)) {
-                // This is like setAttribute() but without fillable membership checks
-                if ($str = $this->checkForSetMutator($key)) {
-                    $this->{$str}($attributes[$key]);
+            if (isset($attributes[$key]) || array_key_exists($key, $attributes)) {
+                if (isset($setMutators[$key])) {
+                    $this->{$setMutators[$key]}($attributes[$key]);
                 } else {
                     $this->attributes[$key] = $attributes[$key];
                 }
             }
         }
+    }
+
+    /**
+     * Builds the default per-class hydration metadata (`[fillableCount, fillableMap, setMutators]`).
+     *
+     * @return array{0: int, 1: array<string, int>, 2: array<string, string>}
+     */
+    private function buildHydrationPlan(): array
+    {
+        $fillableMap = [];
+        $setMutators = [];
+
+        foreach ($this->fillable as $index => $key) {
+            $fillableMap[$key] = $index;
+            if ($mutator = $this->checkForSetMutator($key)) {
+                $setMutators[$key] = $mutator;
+            }
+        }
+
+        return [count($this->fillable), $fillableMap, $setMutators];
     }
 
     /**
@@ -197,7 +297,9 @@ trait PartTrait
 
         static $fillableMaps = [];
 
-        if (isset(($fillableMaps[static::class] ??= array_flip($this->fillable))[$key])) {
+        $cached = $fillableMaps[static::class] ??= [count($this->fillable), array_flip($this->fillable)];
+
+        if ($cached[0] === count($this->fillable) ? isset($cached[1][$key]) : in_array($key, $this->fillable, true)) {
             $this->attributes[$key] = $value;
         }
     }
@@ -598,9 +700,9 @@ trait PartTrait
      */
     public function getConstants(): array
     {
-        $reflection = new \ReflectionClass($this::class);
+        static $constants = [];
 
-        return $reflection->getConstants();
+        return $constants[$this::class] ??= (new \ReflectionClass($this::class))->getConstants();
     }
 
     /**

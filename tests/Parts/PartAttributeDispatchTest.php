@@ -84,7 +84,12 @@ final class PartAttributeDispatchTest extends DiscordTestCase
         $extended->fill($data);
         $this->assertSame(['name' => 'set:a', 'topic' => 'b', 'extra' => 'set:c'], $extended->getRawAttributes());
 
+        $extended->allow('dynamic_raw');
+        $extended->dynamic_raw = 'd';
+        $this->assertSame('d', $extended->dynamic_raw);
+
         $part->fill($data);
+        $part->dynamic_raw = 'ignored';
         $this->assertSame(['name' => 'set:a', 'topic' => 'b'], $part->getRawAttributes());
     }
 }

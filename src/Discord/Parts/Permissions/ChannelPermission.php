@@ -47,6 +47,8 @@ class ChannelPermission extends Permission
      */
     public static function getPermissions(): array
     {
-        return array_merge(parent::ALL_PERMISSIONS, parent::TEXT_PERMISSIONS, parent::VOICE_PERMISSIONS, parent::STAGE_PERMISSIONS);
+        static $permissions = null;
+
+        return $permissions ??= array_merge(parent::ALL_PERMISSIONS, parent::TEXT_PERMISSIONS, parent::VOICE_PERMISSIONS, parent::STAGE_PERMISSIONS);
     }
 }

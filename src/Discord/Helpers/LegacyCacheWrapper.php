@@ -29,6 +29,13 @@ use function React\Promise\resolve;
 final class LegacyCacheWrapper extends CacheWrapper
 {
     /**
+     * Shared immutable resolved promises for common scalar outcomes.
+     */
+    private static ?PromiseInterface $resolvedTrue = null;
+    private static ?PromiseInterface $resolvedFalse = null;
+    private static ?PromiseInterface $resolvedNull = null;
+
+    /**
      * Repository items array reference.
      *
      * @var ?Part[] Cache Key => Cache Part.
@@ -66,7 +73,13 @@ final class LegacyCacheWrapper extends CacheWrapper
      */
     public function get($key, $default = null)
     {
-        return resolve($this->items[$key] ?? $default);
+        $value = $this->items[$key] ?? $default;
+
+        if ($value === null) {
+            return self::$resolvedNull ??= resolve(null);
+        }
+
+        return resolve($value);
     }
 
     /**
@@ -81,7 +94,7 @@ final class LegacyCacheWrapper extends CacheWrapper
     {
         $this->items[$key] = $value;
 
-        return resolve(true);
+        return self::$resolvedTrue ??= resolve(true);
     }
 
     /**
@@ -94,12 +107,12 @@ final class LegacyCacheWrapper extends CacheWrapper
     public function delete($key)
     {
         if (! array_key_exists($key, $this->items)) {
-            return resolve(false);
+            return self::$resolvedFalse ??= resolve(false);
         }
 
         unset($this->items[$key]);
 
-        return resolve(true);
+        return self::$resolvedTrue ??= resolve(true);
     }
 
     /**
@@ -133,7 +146,7 @@ final class LegacyCacheWrapper extends CacheWrapper
             $this->items[$key] = $value;
         }
 
-        return resolve(true);
+        return self::$resolvedTrue ??= resolve(true);
     }
 
     /**
@@ -149,7 +162,7 @@ final class LegacyCacheWrapper extends CacheWrapper
             unset($this->items[$key]);
         }
 
-        return resolve(true);
+        return self::$resolvedTrue ??= resolve(true);
     }
 
     /**
@@ -161,7 +174,7 @@ final class LegacyCacheWrapper extends CacheWrapper
     {
         $this->items = [];
 
-        return resolve(true);
+        return self::$resolvedTrue ??= resolve(true);
     }
 
     /**
@@ -173,7 +186,9 @@ final class LegacyCacheWrapper extends CacheWrapper
      */
     public function has($key)
     {
-        return resolve(array_key_exists($key, $this->items));
+        return array_key_exists($key, $this->items)
+            ? (self::$resolvedTrue ??= resolve(true))
+            : (self::$resolvedFalse ??= resolve(false));
     }
 
     /**

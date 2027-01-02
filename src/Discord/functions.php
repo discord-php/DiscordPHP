@@ -113,14 +113,23 @@ function getColor(int|string $color = 0): int
         return $color;
     }
 
-    if (preg_match('/^([a-z]+)$/ui', $color, $match)) {
-        $colorName = strtolower($match[1]);
-
-        return COLORTABLE[$colorName] ?? 0;
+    if ($color === '') {
+        return 0;
     }
 
-    if (preg_match('/^(#|0x|)([0-9a-f]{6})$/ui', $color, $match)) {
-        return hexdec($match[2]);
+    if (ctype_alpha($color)) {
+        return COLORTABLE[strtolower($color)] ?? 0;
+    }
+
+    $hex = $color;
+    if ($hex[0] === '#') {
+        $hex = substr($hex, 1);
+    } elseif ($hex[0] === '0' && isset($hex[1]) && ($hex[1] === 'x' || $hex[1] === 'X')) {
+        $hex = substr($hex, 2);
+    }
+
+    if (strlen($hex) === 6 && ctype_xdigit($hex)) {
+        return hexdec($hex);
     }
 
     return 0;
@@ -138,7 +147,13 @@ function getColor(int|string $color = 0): int
  */
 function contains(string $string, array $matches): bool
 {
-    return array_reduce($matches, fn ($carry, $match) => $carry || str_contains($string, $match), false);
+    foreach ($matches as $match) {
+        if (str_contains($string, $match)) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 /**
@@ -351,8 +366,22 @@ function nowait(PromiseInterface $promiseInterface)
  */
 function promiseFromGenerator(\Generator $generator): PromiseInterface
 {
-    return new Promise(function ($resolve, $reject) use ($generator) {
-        promiseFromGeneratorStep($generator, false, null, $resolve, $reject);
+    try {
+        $generator->rewind();
+    } catch (\Throwable $e) {
+        return \React\Promise\reject($e);
+    }
+
+    if (! $generator->valid()) {
+        try {
+            return resolve($generator->getReturn());
+        } catch (\Throwable $e) {
+            return \React\Promise\reject($e);
+        }
+    }
+
+    return new Promise(static function ($resolve, $reject) use ($generator): void {
+        promiseFromGeneratorYield($generator, $resolve, $reject);
     });
 }
 
@@ -367,7 +396,6 @@ function promiseFromGeneratorStep(\Generator $generator, bool $started, $send, $
         if (! $started) {
             // Only attempt to start the generator once
             $generator->rewind();
-            $started = true;
         } else {
             $generator->send($send);
         }
@@ -379,7 +407,7 @@ function promiseFromGeneratorStep(\Generator $generator, bool $started, $send, $
 
     if (! $generator->valid()) {
         try {
-            $resolve(method_exists($generator, 'getReturn') ? $generator->getReturn() : null);
+            $resolve($generator->getReturn());
         } catch (\Throwable $e) {
             $reject($e);
         }
@@ -387,6 +415,16 @@ function promiseFromGeneratorStep(\Generator $generator, bool $started, $send, $
         return;
     }
 
+    promiseFromGeneratorYield($generator, $resolve, $reject);
+}
+
+/**
+ * Internal continuation step after advancing a valid generator.
+ *
+ * @internal
+ */
+function promiseFromGeneratorYield(\Generator $generator, $resolve, $reject): void
+{
     try {
         $yielded = $generator->current();
     } catch (\Throwable $e) {
@@ -400,7 +438,7 @@ function promiseFromGeneratorStep(\Generator $generator, bool $started, $send, $
         : resolve($yielded);
 
     $promise->then(
-        function ($v) use ($generator, $resolve, $reject) {
+        static function ($v) use ($generator, $resolve, $reject) {
             promiseFromGeneratorStep($generator, true, $v, $resolve, $reject);
         },
         $reject
